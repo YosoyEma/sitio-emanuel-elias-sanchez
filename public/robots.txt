@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://sitio-emanuel-elias-sanchez.vercel.app/sitemap-index.xml
+Sitemap: https://yosoyema.vercel.app/sitemap-index.xml
