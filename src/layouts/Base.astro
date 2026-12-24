@@ -1,0 +1,81 @@
+---
+// Molde común: cabecera, menú, pie y datos para buscadores.
+import '@fontsource/source-serif-4/latin-400.css';
+import '@fontsource/source-serif-4/latin-ext-400.css';
+import '@fontsource/source-serif-4/latin-500.css';
+import '@fontsource/source-serif-4/latin-ext-500.css';
+import '@fontsource/source-serif-4/latin-600.css';
+import '@fontsource/source-serif-4/latin-ext-600.css';
+import '@fontsource/source-serif-4/latin-400-italic.css';
+import '@fontsource/source-serif-4/latin-ext-400-italic.css';
+import '@fontsource/source-serif-4/latin-500-italic.css';
+import '@fontsource/source-serif-4/latin-ext-500-italic.css';
+import '@fontsource/jetbrains-mono/latin-400.css';
+import '@fontsource/jetbrains-mono/latin-ext-400.css';
+import '@fontsource/jetbrains-mono/latin-500.css';
+import '@fontsource/jetbrains-mono/latin-ext-500.css';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;            // ruta de la página, p. ej. '/mapa'
+  css?: string;            // estilos propios de la página
+  bodyClass?: string;
+  dupBrand?: boolean;      // el título de la página ya es el nombre: la marca del menú no se repite a la vista
+  contact?: boolean;       // correo e Instagram en el pie
+  foot?: string;           // líneas propias del pie
+  jsonld?: object | object[];
+  scripts?: { src?: string; code?: string }[];
+  ogImage?: string;
+}
+const { title, description, path, css = '', bodyClass, dupBrand = false, contact = true, foot = '', jsonld, scripts = [], ogImage = '/fotos/og.jpg' } = Astro.props;
+const site = Astro.site ? Astro.site.href.replace(/\/$/, '') : '';
+const canonical = site + (path === '/' ? '/' : path);
+const NAV = [
+  ['/', 'Inicio'], ['/autor', 'Autor'], ['/mapa', 'Mapa de obra'], ['/libros', 'Libros'],
+  ['/cyber-naufrago', 'Cyber Náufrago'], ['/leer', 'Leer en línea'], ['/novedades', 'Novedades'],
+];
+const current = (href: string) => href === '/' ? path === '/' : (path === href || path.startsWith(href + '/'));
+const ld = jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [];
+---
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<script is:inline>document.documentElement.classList.add('js')</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title>
+<meta name="description" content={description}>
+<link rel="canonical" href={canonical}>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="Emanuel Elías Sánchez">
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:url" content={canonical}>
+<meta property="og:image" content={site + ogImage}>
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/estilo.css">
+{css && <style is:inline set:html={css}></style>}
+{ld.map((o) => <script type="application/ld+json" is:inline set:html={JSON.stringify(o)}></script>)}
+</head>
+<body class={bodyClass}>
+<a class="skip" href="#main">Saltar al contenido</a>
+<nav class="nav" aria-label="Principal">
+  <a class={dupBrand ? 'home dup' : 'home'} href="/">Emanuel Elías Sánchez</a>
+  <button class="nav-t" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+  <ul id="menu">
+    {NAV.map(([href, label]) => <li><a href={href} aria-current={current(href) ? 'page' : undefined}>{label}</a></li>)}
+  </ul>
+</nav>
+<slot />
+<footer class="foot">
+  {contact && <p class="contacto"><a href="mailto:emanueldejuncal@gmail.com">emanueldejuncal@gmail.com</a> · <a href="https://www.instagram.com/yosoyelprincipemestizo/" rel="me noopener" target="_blank">Instagram</a> · <a href="/prensa">Prensa</a></p>}
+  {foot && <Fragment set:html={foot} />}
+  <p><a href="/notas">Notas: cómo se armó este sitio</a></p>
+</footer>
+{scripts.map((s) => s.src ? <script is:inline src={s.src}></script> : <script is:inline set:html={s.code}></script>)}
+<script is:inline src="/motion.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+---
+// Una página por obra, generada desde la base (src/obras.json).
+import Base from '../../layouts/Base.astro';
+import O from '../../obras.json';
+
+const LIBROS: Record<string, string> = {
+  'hijos-de-algo': '/libros/hijos-de-algo',
+  'inventario-de-lo-que-permanece': '/libros/inventario-de-lo-que-permanece',
+  'sector-de-solo-lectura': '/libros/sector-de-solo-lectura',
+  'siete-dias-para-no-ser-lobizon': '/libros/siete-dias-para-no-ser-lobizon',
+};
+export function getStaticPaths() {
+  return O.map((o: any) => ({ params: { id: o.id }, props: { o } }));
+}
+const { o } = Astro.props as any;
+const libro = LIBROS[o.id];
+const LBL: Record<string, string> = { obra: 'Leer la obra', publicacion: 'Ver la publicación', fallo: 'Ver el fallo', organizador: 'Sitio del organizador' };
+const FT: Record<string, string> = { fallo: 'Fallo', aviso: 'Resultado', seleccion: 'Selección', entrega: 'Entrega de premios' };
+const MES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const fecha = (f: string) => { const [a, m, d] = f.split('-').map(Number); return `${d} de ${MES[m - 1]} de ${a}`; };
+const where = (x: any) => x.lugar ? x.lugar + (x.lugar.includes(x.pais) ? '' : ', ' + x.pais) : (x.pais === 'Sin dato' ? 'Lugar sin dato' : x.pais + ' (sin ciudad declarada)');
+const rel = (O as any[]).filter((x) => x.id !== o.id && (x.cer === o.cer || (o.cn && x.cn) || (x.pais === o.pais && x.g === o.g))).slice(0, 4);
+const href = (x: any) => LIBROS[x.id] || `/obras/${x.id}`;
+const lang = o.lang || undefined;
+const desc = `${o.t}, ${o.g.toLowerCase()} de Emanuel Elías Sánchez. ${o.r} · ${o.cer}${o.inst ? ', ' + o.inst : ''}. ${where(o)}, ${o.anio}.`;
+const jsonld = {
+  '@context': 'https://schema.org', '@type': 'CreativeWork', name: o.t, inLanguage: o.lang || 'es', genre: o.g,
+  author: { '@type': 'Person', name: 'Emanuel Elías Sánchez' }, dateCreated: String(o.anio),
+  award: `${o.r} · ${o.cer}`, ...(o.url && o.ut === 'obra' ? { url: o.url } : {}),
+};
+const css = `
+.ob{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:48px;padding:44px 0 8px}
+@media(max-width:860px){.ob{grid-template-columns:minmax(0,1fr);gap:28px;padding-top:30px}}
+.ob h1{font-size:clamp(36px,6vw,68px);margin:4px 0 18px}
+.ob .rec{font-size:18px;margin:0 0 26px}
+.ob .frag{font-size:clamp(19px,2vw,23px);max-width:56ch}
+.facts{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 16px;font-size:15px;border-top:1px solid var(--line);padding-top:16px}
+.facts dt{color:var(--mute)}
+.facts dd{margin:0}
+.map{margin-top:22px;aspect-ratio:2/1;padding:6px;border:1px solid var(--line);border-radius:2px;background:var(--bg);position:relative;overflow:hidden}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.back{display:inline-block;margin-top:30px;font-size:15px}
+.rel{padding:34px 0 0;border-top:1px solid var(--line);margin-top:40px}
+.rel h2{font-size:26px;margin-bottom:16px}
+.rel ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+@media(max-width:860px){.rel ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.rel a{text-decoration:none;display:block}
+.rel b{font-family:var(--serif);font-size:19px;font-weight:500;display:block}
+.rel a:hover b{text-decoration:underline}
+.rel span{font-size:13px;color:var(--mute)}`;
+const mapa = `
+{const el=document.getElementById('mm');if(el){const lon=+el.dataset.lon,lat=+el.dataset.lat,pre=el.dataset.pre==='1';
+const P=([a,b])=>(a+180).toFixed(1)+','+(90-b).toFixed(1);
+fetch('/paises.json').then(r=>r.json()).then(g=>{let d='';for(const f of g.features){const q=f.geometry;if(!q)continue;const ps=q.type==='Polygon'?[q.coordinates]:q.coordinates;for(const p of ps)for(const r of p)d+='M'+r.map(P).join('L')+'Z'}
+const x=lon+180,y=90-lat;el.innerHTML='<svg viewBox="0 0 360 180" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path d="'+d+'" fill="none" stroke="var(--land)" stroke-width=".35"/><circle cx="'+x+'" cy="'+y+'" r="6" fill="var(--bg)" fill-opacity=".6" stroke="var(--acc)" stroke-width="1.2"'+(pre?'':' stroke-dasharray="2.4 2"')+'/><circle cx="'+x+'" cy="'+y+'" r="2" fill="var(--acc)"/></svg>'}).catch(()=>{})}}
+/* Si se llegó desde el mapa, volver conserva los filtros */
+{const b=document.querySelector('.back');try{if(b&&document.referrer&&new URL(document.referrer).pathname.replace(/\\.html$/,'')==='/mapa'&&history.length>1){b.addEventListener('click',e=>{e.preventDefault();history.back()})}}catch(e){}}`;
+---
+{libro ? (
+<html lang="es"><head><meta charset="utf-8"><meta http-equiv="refresh" content={`0; url=${libro}`}><link rel="canonical" href={libro}><title>{o.t}</title></head><body><p><a href={libro}>{o.t}</a></p></body></html>
+) : (
+<Base title={`${o.t} · Emanuel Elías Sánchez`} description={desc} path={`/obras/${o.id}`} css={css} jsonld={jsonld} scripts={[{ code: mapa }]}>
+<main class="wrap" id="main" tabindex="-1">
+  <article class="ob">
+    <div>
+      <p class="eyebrow">{o.g}{o.cn && <> · <a href="/cyber-naufrago">Ciclo Cyber Náufrago</a></>}</p>
+      <h1 lang={lang}>{o.t}</h1>
+      <p class="rec"><span class="k">{o.r}</span> · {o.anio}</p>
+      {o.frag && <blockquote class="frag" lang={lang}>{o.frag}</blockquote>}
+      <div class="links">
+        {o.url && <a class="btn" href={o.url} target="_blank" rel="noopener">{LBL[o.ut] || 'Ver enlace'} ↗</a>}
+        {o.cert && <a class="btn ghost" href={o.cert} target="_blank" rel="noopener">Ver el certificado ↗</a>}
+      </div>
+      <a class="back" href={`/mapa#${o.id}`}>← Volver al mapa de obra</a>
+    </div>
+    <aside>
+      <dl class="facts">
+        <dt>Reconocimiento</dt><dd>{o.r}</dd>
+        <dt>{o.r === 'Revista' ? 'Publicación' : 'Certamen'}</dt><dd>{o.cer}</dd>
+        {o.inst && <><dt>Organiza</dt><dd>{o.inst}</dd></>}
+        {o.ff ? <><dt>{FT[o.ft]}</dt><dd>{fecha(o.ff)}</dd></> : <><dt>Año</dt><dd>{o.anio}</dd></>}
+        {o.part && <><dt>Participación</dt><dd>{o.part}</dd></>}
+        <dt>Lugar</dt><dd>{where(o)}{o.ded && ' · ubicación deducida'}</dd>
+        <dt>Género</dt><dd>{o.g}</dd>
+      </dl>
+      {o.lat != null && <div class="map" id="mm" data-lon={o.lon} data-lat={o.lat} data-pre={o.preciso ? '1' : '0'} role="img" aria-label={`Ubicación: ${where(o)}`}></div>}
+    </aside>
+  </article>
+  {rel.length > 0 && (
+  <section class="rel" aria-labelledby="h-rel">
+    <h2 id="h-rel">{o.cn ? 'Más del ciclo Cyber Náufrago' : 'Obras relacionadas'}</h2>
+    <ul>{rel.map((x: any) => <li><a href={href(x)}><b lang={x.lang || undefined}>{x.t}</b><span>{x.r} · {x.lugar || x.pais}</span></a></li>)}</ul>
+  </section>)}
+</main>
+</Base>
+)}
