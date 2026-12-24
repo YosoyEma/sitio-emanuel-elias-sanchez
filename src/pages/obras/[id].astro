@@ -2,6 +2,7 @@
 // Una página por obra, generada desde la base (src/obras.json).
 import Base from '../../layouts/Base.astro';
 import O from '../../obras.json';
+import IMP from '../../impresos.json';
 
 const LIBROS: Record<string, string> = {
   'hijos-de-algo': '/libros/hijos-de-algo',
@@ -22,6 +23,8 @@ const where = (x: any) => x.lugar ? x.lugar + (x.lugar.includes(x.pais) ? '' : '
 const rel = (O as any[]).filter((x) => x.id !== o.id && (x.cer === o.cer || (o.cn && x.cn) || (x.pais === o.pais && x.g === o.g))).slice(0, 4);
 const href = (x: any) => LIBROS[x.id] || `/obras/${x.id}`;
 const lang = o.lang || undefined;
+const imp = (IMP as any[]).find((b) => b.obras.some((x: any) => x.id === o.id));
+const impo = imp && imp.obras.find((x: any) => x.id === o.id);
 const desc = `${o.t}, ${o.g.toLowerCase()} de Emanuel Elías Sánchez. ${o.r} · ${o.cer}${o.inst ? ', ' + o.inst : ''}. ${where(o)}, ${o.anio}.`;
 const jsonld = {
   '@context': 'https://schema.org', '@type': 'CreativeWork', name: o.t, inLanguage: o.lang || 'es', genre: o.g,
@@ -47,7 +50,18 @@ const css = `
 .rel a{text-decoration:none;display:block}
 .rel b{font-family:var(--serif);font-size:19px;font-weight:500;display:block}
 .rel a:hover b{text-decoration:underline}
-.rel span{font-size:13px;color:var(--mute)}`;
+.rel span{font-size:13px;color:var(--mute)}
+.imp{margin-top:34px;border-top:1px solid var(--line);padding-top:20px;max-width:620px}
+.imp h2{font-size:22px;margin:0 0 14px}
+.imp-g{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;align-items:start}
+.imp-g>a img{width:120px;height:auto;aspect-ratio:2/3;object-fit:cover;display:block;border:1px solid var(--line);border-radius:2px}
+.imp-t{margin:0;font-family:var(--serif);font-size:20px}
+.imp-m{margin:4px 0 0;font-size:14px;color:var(--mute)}
+.pgs{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.pgs img{height:120px;width:auto;display:block;border:1px solid var(--line);background:#fff}
+.pgs a{display:block}
+.pgs span{display:block;font-size:12px;color:var(--mute);margin-top:4px;text-align:center}
+@media(max-width:520px){.imp-g{grid-template-columns:90px minmax(0,1fr)}.imp-g>a img{width:90px}.pgs img{height:100px}}`;
 const mapa = `
 {const el=document.getElementById('mm');if(el){const lon=+el.dataset.lon,lat=+el.dataset.lat,pre=el.dataset.pre==='1';
 const P=([a,b])=>(a+180).toFixed(1)+','+(90-b).toFixed(1);
@@ -72,6 +86,19 @@ const x=lon+180,y=90-lat;el.innerHTML='<svg viewBox="0 0 360 180" preserveAspect
         {o.cert && <a class="btn ghost" href={o.cert} target="_blank" rel="noopener">Ver el certificado ↗</a>}
       </div>
       <a class="back" href={`/mapa#${o.id}`}>← Volver al mapa de obra</a>
+      {imp && (
+      <section class="imp" aria-labelledby="h-imp">
+        <h2 id="h-imp">Edición impresa</h2>
+        <div class="imp-g">
+          <a href={imp.tapa}><img src={imp.mini} alt={`Tapa de ${imp.t}`} loading="lazy" width="360" height="520"></a>
+          <div>
+            <p class="imp-t"><i>{imp.t}</i></p>
+            <p class="imp-m">{[imp.sub, imp.ed, (impo.pags.includes('–') ? 'pp. ' : 'p. ') + impo.pags].filter(Boolean).join(' · ')}</p>
+            {imp.extra && <p class="imp-m">{imp.extra}</p>}
+            {impo.imgs.length > 0 && <ul class="pgs">{impo.imgs.map((i: any) => <li><a href={i.img}><img src={i.mini} alt={`Página ${i.n} de ${imp.t}`} loading="lazy"></a><span>p. {i.n}</span></li>)}</ul>}
+          </div>
+        </div>
+      </section>)}
     </div>
     <aside>
       <dl class="facts">

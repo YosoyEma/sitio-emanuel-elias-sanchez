@@ -1,0 +1,234 @@
+[
+ {
+  "id": "donde-nacen-las-historias",
+  "t": "Donde nacen las historias",
+  "sub": "I Certamen Literario Océanos de Tinta",
+  "ed": "Art Literum · Asociación Océanos de Tinta",
+  "extra": "Primera edición, abril de 2026 · ISBN 979-13-991631-6-2",
+  "obras": [
+   {
+    "id": "treinta-y-dos",
+    "pags": "87",
+    "imgs": [
+     {
+      "n": 87,
+      "img": "/impresos/donde-nacen-las-historias-p87.jpg",
+      "mini": "/impresos/donde-nacen-las-historias-p87-mini.jpg"
+     }
+    ]
+   }
+  ],
+  "tapa": "/impresos/donde-nacen-las-historias.jpg",
+  "mini": "/impresos/donde-nacen-las-historias-mini.jpg"
+ },
+ {
+  "id": "poemas-en-espera",
+  "t": "Poemas en espera",
+  "sub": "antología poética",
+  "ed": "PuertaBlanca · Colección Aura",
+  "extra": "",
+  "obras": [
+   {
+    "id": "tres-haikus-en-poemas-en-espera",
+    "pags": "44–46",
+    "imgs": [
+     {
+      "n": 44,
+      "img": "/impresos/poemas-en-espera-p44.jpg",
+      "mini": "/impresos/poemas-en-espera-p44-mini.jpg"
+     },
+     {
+      "n": 46,
+      "img": "/impresos/poemas-en-espera-p46.jpg",
+      "mini": "/impresos/poemas-en-espera-p46-mini.jpg"
+     }
+    ]
+   }
+  ],
+  "tapa": "/impresos/poemas-en-espera.jpg",
+  "mini": "/impresos/poemas-en-espera-mini.jpg"
+ },
+ {
+  "id": "rumbos-de-papel",
+  "t": "Rumbos de papel",
+  "sub": "antología de narrativa breve",
+  "ed": "PuertaBlanca · Colección Ficcionaria",
+  "extra": "",
+  "obras": [
+   {
+    "id": "trenza-torcida",
+    "pags": "31–32",
+    "imgs": [
+     {
+      "n": 31,
+      "img": "/impresos/rumbos-de-papel-p31.jpg",
+      "mini": "/impresos/rumbos-de-papel-p31-mini.jpg"
+     },
+     {
+      "n": 32,
+      "img": "/impresos/rumbos-de-papel-p32.jpg",
+      "mini": "/impresos/rumbos-de-papel-p32-mini.jpg"
+     }
+    ]
+   },
+   {
+    "id": "con-o-sin-laurel",
+    "pags": "33–34",
+    "imgs": [
+     {
+      "n": 33,
+      "img": "/impresos/rumbos-de-papel-p33.jpg",
+      "mini": "/impresos/rumbos-de-papel-p33-mini.jpg"
+     },
+     {
+      "n": 34,
+      "img": "/impresos/rumbos-de-papel-p34.jpg",
+      "mini": "/impresos/rumbos-de-papel-p34-mini.jpg"
+     }
+    ]
+   }
+  ],
+  "tapa": "/impresos/rumbos-de-papel.jpg",
+  "mini": "/impresos/rumbos-de-papel-mini.jpg"
+ },
+ {
+  "id": "las-horas-del-alba",
+  "t": "Las horas del alba",
+  "sub": "antología literaria",
+  "ed": "La Hora del Cuento · Colección Letras Mediterráneas",
+  "extra": "",
+  "obras": [
+   {
+    "id": "lo-que-dicen-las-tijeras",
+    "pags": "35",
+    "imgs": [
+     {
+      "n": 35,
+      "img": "/impresos/las-horas-del-alba-p35.jpg",
+      "mini": "/impresos/las-horas-del-alba-p35-mini.jpg"
+     }
+    ]
+   },
+   {
+    "id": "el-vuelto-exacto",
+    "pags": "36",
+    "imgs": []
+   }
+  ],
+  "tapa": "/impresos/las-horas-del-alba.jpg",
+  "mini": "/impresos/las-horas-del-alba-mini.jpg"
+ },
+ {
+  "id": "amores-naufragos",
+  "t": "Amores náufragos",
+  "sub": "antología literaria",
+  "ed": "La Hora del Cuento · Colección Dualidad",
+  "extra": "",
+  "obras": [
+   {
+    "id": "a-su-izquierda",
+    "pags": "31",
+    "imgs": [
+     {
+      "n": 31,
+      "img": "/impresos/amores-naufragos-p31.jpg",
+      "mini": "/impresos/amores-naufragos-p31-mini.jpg"
+     }
+    ]
+   },
+   {
+    "id": "lo-que-tambien-se-pierde",
+    "pags": "32",
+    "imgs": []
+   }
+  ],
+  "tapa": "/impresos/amores-naufragos.jpg",
+  "mini": "/impresos/amores-naufragos-mini.jpg"
+ },
+ {
+  "id": "poemas-para-el-camino",
+  "t": "Poemas para el camino",
+  "sub": "",
+  "ed": "La Hora del Cuento · Colección Poesía Viva",
+  "extra": "",
+  "obras": [
+   {
+    "id": "telegrama-de-renuncia-y-las-paralelas",
+    "pags": "31–32",
+    "imgs": [
+     {
+      "n": 31,
+      "img": "/impresos/poemas-para-el-camino-p31.jpg",
+      "mini": "/impresos/poemas-para-el-camino-p31-mini.jpg"
+     },
+     {
+      "n": 32,
+      "img": "/impresos/poemas-para-el-camino-p32.jpg",
+      "mini": "/impresos/poemas-para-el-camino-p32-mini.jpg"
+     }
+    ]
+   }
+  ],
+  "tapa": "/impresos/poemas-para-el-camino.jpg",
+  "mini": "/impresos/poemas-para-el-camino-mini.jpg"
+ },
+ {
+  "id": "breve-90-cuentos-argentinos",
+  "t": "Breve. 90 cuentos argentinos",
+  "sub": "",
+  "ed": "Camalote · Monte",
+  "extra": "",
+  "obras": [
+   {
+    "id": "despertar",
+    "pags": "33",
+    "imgs": [
+     {
+      "n": 33,
+      "img": "/impresos/breve-p33.jpg",
+      "mini": "/impresos/breve-p33-mini.jpg"
+     }
+    ]
+   }
+  ],
+  "tapa": "/impresos/breve-90-cuentos-argentinos.jpg",
+  "mini": "/impresos/breve-90-cuentos-argentinos-mini.jpg"
+ },
+ {
+  "id": "antologia-de-terror-conurbano",
+  "t": "Antología de terror conurbano",
+  "sub": "",
+  "ed": "",
+  "extra": "",
+  "obras": [
+   {
+    "id": "nadie-la-pinto",
+    "pags": "19–22",
+    "imgs": [
+     {
+      "n": 19,
+      "img": "/impresos/antologia-de-terror-conurbano-p19.jpg",
+      "mini": "/impresos/antologia-de-terror-conurbano-p19-mini.jpg"
+     },
+     {
+      "n": 20,
+      "img": "/impresos/antologia-de-terror-conurbano-p20.jpg",
+      "mini": "/impresos/antologia-de-terror-conurbano-p20-mini.jpg"
+     },
+     {
+      "n": 21,
+      "img": "/impresos/antologia-de-terror-conurbano-p21.jpg",
+      "mini": "/impresos/antologia-de-terror-conurbano-p21-mini.jpg"
+     },
+     {
+      "n": 22,
+      "img": "/impresos/antologia-de-terror-conurbano-p22.jpg",
+      "mini": "/impresos/antologia-de-terror-conurbano-p22-mini.jpg"
+     }
+    ]
+   }
+  ],
+  "tapa": "/impresos/antologia-de-terror-conurbano.jpg",
+  "mini": "/impresos/antologia-de-terror-conurbano-mini.jpg"
+ }
+]
