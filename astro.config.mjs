@@ -2,7 +2,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 // Cambiar SITE por el dominio definitivo cuando exista (paso 7, Vercel).
-const SITE = process.env.SITE || 'https://emanuel-elias-sanchez.vercel.app';
+const SITE = process.env.SITE || 'https://sitio-emanuel-elias-sanchez.vercel.app';
 
 export default defineConfig({
   site: SITE,
