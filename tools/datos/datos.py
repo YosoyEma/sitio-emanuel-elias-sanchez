@@ -191,7 +191,6 @@ for d in out:
 assert len({d["id"] for d in out})==len(out)
 for o in out:
     if o["id"]=="ti-scrivo-in-una-lingua-che-non-capisci": o["lang"]="it"  # 'lang': idioma de la obra cuando no es español
-json.dump(out,open(os.path.join(D,"obras.json"),"w"),ensure_ascii=False)
 import collections
 print(len(out), collections.Counter(d["pais"] for d in out).most_common())
 print(collections.Counter(d["g"] for d in out)); print(collections.Counter(d["n"] for d in out))

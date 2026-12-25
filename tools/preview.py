@@ -1,7 +1,7 @@
 """Copia dist/ a preview/ con rutas relativas, para verlo como artifact (sin servidor con URLs limpias).
 En Vercel no hace falta: vercel.json usa cleanUrls."""
 import re, shutil, pathlib
-D = pathlib.Path('/home/claude/sitio/dist'); P = pathlib.Path('/home/claude/sitio/preview')
+R = pathlib.Path(__file__).resolve().parent.parent; D = R / 'dist'; P = R / 'preview'
 if P.exists(): shutil.rmtree(P)
 shutil.copytree(D, P)
 def fix(u, root):
