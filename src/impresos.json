@@ -478,6 +478,27 @@
   "mini": "/impresos/explorando-3-mini.jpg"
  },
  {
+  "id": "pactum-in-sulfur-we-trust",
+  "tipo": "revista",
+  "t": "PACTUM: In Sulfur We Trust",
+  "sub": "Edición de aniversario",
+  "ed": "Revista digital",
+  "extra": "Noviembre de 2026 · Año 3, n.º 3",
+  "obras": [
+   {
+    "id": "endoparasito",
+    "pags": "16",
+    "imgs": []
+   }
+  ],
+  "tapa": "/impresos/pactum-in-sulfur-we-trust.jpg",
+  "mini": "/impresos/pactum-in-sulfur-we-trust-mini.jpg",
+  "link": {
+   "label": "Calaméo",
+   "href": "https://www.calameo.com/read/007505240803be825eacc?page=22"
+  }
+ },
+ {
   "id": "el-cochayuyo-2",
   "tipo": "revista",
   "t": "El Cochayuyo, tomo II",
@@ -534,6 +555,28 @@
   "mini": "/impresos/el-nahual-errante-23-mini.jpg"
  },
  {
+  "id": "pactum-fleshunger",
+  "tipo": "revista",
+  "t": "PACTUM: Fleshunger",
+  "sub": "",
+  "ed": "Revista digital",
+  "extra": "Agosto de 2026 · Año 3, n.º 2",
+  "obras": [
+   {
+    "id": "memoria-muscular",
+    "pags": "",
+    "imgs": []
+   },
+   {
+    "id": "el-cuerpo-no-distingue",
+    "pags": "",
+    "imgs": []
+   }
+  ],
+  "tapa": "/impresos/pactum-fleshunger.jpg",
+  "mini": "/impresos/pactum-fleshunger-mini.jpg"
+ },
+ {
   "id": "en-sentido-figurado-131",
   "tipo": "revista",
   "t": "En sentido figurado n.º 131",
@@ -585,6 +628,23 @@
   "mini": "/impresos/el-cochayuyo-1-mini.jpg"
  },
  {
+  "id": "dogevena-silentia",
+  "tipo": "revista",
+  "t": "Dogevena: Silentia",
+  "sub": "",
+  "ed": "Revista digital",
+  "extra": "Julio de 2026 · Año 3, n.º 1",
+  "obras": [
+   {
+    "id": "nadie-apago",
+    "pags": "",
+    "imgs": []
+   }
+  ],
+  "tapa": "/impresos/dogevena-silentia.jpg",
+  "mini": "/impresos/dogevena-silentia-mini.jpg"
+ },
+ {
   "id": "gaceta-queer-12",
   "tipo": "revista",
   "t": "Gaceta Queer n.º 12",
@@ -619,6 +679,32 @@
   "mini": "/impresos/koma-1-mini.jpg"
  },
  {
+  "id": "pactum-war-post-mortem",
+  "tipo": "revista",
+  "t": "PACTUM: War Post-Mortem",
+  "sub": "",
+  "ed": "Revista digital",
+  "extra": "Abril de 2026 · Año 3, n.º 1",
+  "obras": [
+   {
+    "id": "latencia",
+    "pags": "",
+    "imgs": []
+   },
+   {
+    "id": "endoparasito",
+    "pags": "",
+    "imgs": []
+   }
+  ],
+  "tapa": "/impresos/pactum-war-post-mortem.jpg",
+  "mini": "/impresos/pactum-war-post-mortem-mini.jpg",
+  "link": {
+   "label": "Calaméo",
+   "href": "https://www.calameo.com/read/007505240a6a26b5a68f7"
+  }
+ },
+ {
   "id": "distancia-6",
   "tipo": "revista",
   "t": "Distancia n.º 6",
@@ -634,66 +720,5 @@
   ],
   "tapa": "/impresos/distancia-6.jpg",
   "mini": "/impresos/distancia-6-mini.jpg"
- },
- {
-  "id": "pactum-fleshunger",
-  "tipo": "revista",
-  "t": "PACTUM: Fleshunger",
-  "sub": "",
-  "ed": "Revista digital",
-  "extra": "Año 3, n.º 2 · 2026",
-  "obras": [
-   {
-    "id": "memoria-muscular",
-    "pags": "",
-    "imgs": []
-   },
-   {
-    "id": "el-cuerpo-no-distingue",
-    "pags": "",
-    "imgs": []
-   }
-  ],
-  "tapa": "/impresos/pactum-fleshunger.jpg",
-  "mini": "/impresos/pactum-fleshunger-mini.jpg"
- },
- {
-  "id": "pactum-war-post-mortem",
-  "tipo": "revista",
-  "t": "PACTUM: War Post-Mortem",
-  "sub": "",
-  "ed": "Revista digital",
-  "extra": "Año 3, n.º 1 · 2026",
-  "obras": [
-   {
-    "id": "latencia",
-    "pags": "",
-    "imgs": []
-   },
-   {
-    "id": "endoparasito",
-    "pags": "",
-    "imgs": []
-   }
-  ],
-  "tapa": "/impresos/pactum-war-post-mortem.jpg",
-  "mini": "/impresos/pactum-war-post-mortem-mini.jpg"
- },
- {
-  "id": "dogevena-silentia",
-  "tipo": "revista",
-  "t": "Dogevena: Silentia",
-  "sub": "",
-  "ed": "Revista digital",
-  "extra": "Año 3, n.º 1 · 2026",
-  "obras": [
-   {
-    "id": "nadie-apago",
-    "pags": "",
-    "imgs": []
-   }
-  ],
-  "tapa": "/impresos/dogevena-silentia.jpg",
-  "mini": "/impresos/dogevena-silentia-mini.jpg"
  }
 ]

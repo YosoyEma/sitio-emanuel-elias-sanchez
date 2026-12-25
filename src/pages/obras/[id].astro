@@ -26,8 +26,8 @@ const ciclo = (x: any) => x.cn && !FIRMA.has(x.id);
 const rel = (O as any[]).filter((x) => x.id !== o.id && (ciclo(o) ? ciclo(x) : (x.cer === o.cer || (x.pais === o.pais && x.g === o.g)))).slice(0, 4);
 const href = (x: any) => LIBROS[x.id] || `/obras/${x.id}`;
 const lang = o.lang || undefined;
-const imp = (IMP as any[]).find((b) => b.obras.some((x: any) => x.id === o.id));
-const impo = imp && imp.obras.find((x: any) => x.id === o.id);
+const imps = (IMP as any[]).filter((b) => b.obras.some((x: any) => x.id === o.id)).map((imp) => ({ imp, impo: imp.obras.find((x: any) => x.id === o.id) }));
+const imp0 = imps[0]?.imp;
 const desc = `${o.t}, ${o.g.toLowerCase()} de Emanuel Elías Sánchez. ${o.r} · ${o.cer}${o.inst ? ', ' + o.inst : ''}. ${where(o)}, ${o.anio}.`;
 const jsonld = {
   '@context': 'https://schema.org', '@type': 'CreativeWork', name: o.t, inLanguage: o.lang || 'es', genre: o.g,
@@ -57,6 +57,7 @@ const css = `
 .imp{margin-top:34px;border-top:1px solid var(--line);padding-top:20px;max-width:620px}
 .imp h2{font-size:22px;margin:0 0 14px}
 .imp-g{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;align-items:start}
+.imp-g+.imp-g{margin-top:22px}
 .imp-c{display:grid;gap:12px}
 .imp-c a{display:block}
 .imp-c img{width:120px;height:auto;aspect-ratio:2/3;object-fit:cover;display:block;border:1px solid var(--line);border-radius:2px}
@@ -120,9 +121,10 @@ d.addEventListener('close',()=>{im.removeAttribute('src');if(back)back.focus()})
         {o.url && <a class="btn" href={o.url} target="_blank" rel="noopener">{LBL[o.ut] || 'Ver enlace'} ↗</a>}
         {o.cert && <a class="btn ghost" href={o.cert} target="_blank" rel="noopener">Ver el certificado ↗</a>}
       </div>
-      {imp && (
-      <section class="imp" data-sec={imp.tipo === 'revista' ? 'h-rev' : 'h-ant'} aria-labelledby="h-imp">
-        <h2 id="h-imp">{imp.tipo === 'revista' ? 'En la revista' : imp.tipo === 'antologia' ? 'En la antología' : 'Edición impresa'}</h2>
+      {imp0 && (
+      <section class="imp" data-sec={imp0.tipo === 'revista' ? 'h-rev' : 'h-ant'} aria-labelledby="h-imp">
+        <h2 id="h-imp">{imp0.tipo === 'revista' ? (imps.length > 1 ? 'En las revistas' : 'En la revista') : imp0.tipo === 'antologia' ? 'En la antología' : 'Edición impresa'}</h2>
+        {imps.map(({ imp, impo }) => (
         <div class="imp-g">
           <div class:list={['imp-c', imp.tipo && 'ent']}>
             <div><a href={imp.tapa} data-lb={`Tapa de ${imp.t}`}><img src={imp.mini} alt={`Tapa de ${imp.t}`} loading="lazy" width="360" height="520"></a><span>Tapa</span></div>
@@ -135,7 +137,7 @@ d.addEventListener('close',()=>{im.removeAttribute('src');if(back)back.focus()})
             {imp.link && <p class="imp-m"><a href={imp.link.href} target="_blank" rel="noopener">Ver en {imp.link.label}</a>{imp.link2 && <> · <a href={imp.link2.href} target="_blank" rel="noopener">{imp.link2.label}</a></>}</p>}
             {impo.imgs.length > 0 && <ul class="pgs">{impo.imgs.map((i: any) => <li><a href={i.img} data-lb={`Página ${i.n} de ${imp.t}`}><img src={i.mini} alt={`Página ${i.n} de ${imp.t}`} loading="lazy"></a><span>p. {i.n}</span></li>)}</ul>}
           </div>
-        </div>
+        </div>))}
       </section>)}
       <a class="back" href={`/mapa#${o.id}`}>← Volver al mapa de obra</a>
     </div>
