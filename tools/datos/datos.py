@@ -29,7 +29,7 @@ L = {
  "Chile":(-33.4,-70.6,"Chile",0),"México":(23.0,-102.0,"México",0),
  "Uruguay":(-32.8,-56.0,"Uruguay",0),"España":(40.0,-3.7,"España",0),
  "Martínez (San Isidro)":(-34.49,-58.51,"Argentina",1),"Paraná":(-31.73,-60.53,"Argentina",1),"Chihuahua":(28.63,-106.07,"México",1),
- "Venezuela":(8.0,-66.0,"Venezuela",0),"Brasil":(-14.2,-51.9,"Brasil",0),
+ "Venezuela":(8.0,-66.0,"Venezuela",0),"Brasil":(-14.2,-51.9,"Brasil",0),"Rumania":(45.9,25.0,"Rumania",0),
 }
 
 # (título, género, nivel, reconocimiento, certamen/medio, lugar, sección, cyber, url)
@@ -52,6 +52,7 @@ O = [
 ("Ceniza de tilo","Cuento",P1,"Ganadora","XIX Concurso de Cuento Breve y Poesía · Biblioteca Popular Alejo Iglesias.","Villa Elisa","Premios",0,""),
 ("Archivo muerto","Poesía",P1,"Ganadora, poesía adultos","XIX Concurso de Cuento Breve y Poesía · Biblioteca Popular Alejo Iglesias.","Villa Elisa","Premios",0,""),
 ("Haiku (KOMA)","Haiku y formas breves",P1,"Uno de los tres ganadores","Concurso de Ediciones Japonistas. Publicado en la revista KOMA n.º 1.","Chile","Premios",0,"https://heyzine.com/flip-book/36c0c862eb.html"),
+("A contraluz","Poesía",P1,"Uno de los tres ganadores","The November Three · revista The Poetry Elite. Para el número especial Noel Obscura (diciembre de 2026).","Rumania","Premios",0,""),
 ("Ceniza y malla","Cuento",PR,"2.º premio","II Concurso de Relato Breve «Yeleina Acosta Acosta» · Colectivo Violetas LGTBI.","La Palma (Canarias)","Premios",0,""),
 ("Romance de las dos cuerdas","Poesía",PR,"2.º premio","XII Certamen de Poesía «El Señor de Bembibre».","Bembibre","Premios",0,""),
 ("Ti scrivo in una lingua che non capisci","Poesía",PR,"2.º premio, italiano","XVIII Premio «José Carlos Capparelli» · ASBAN. 652 obras de 23 países.","Martínez (San Isidro)","Premios",0,""),

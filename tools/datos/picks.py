@@ -75,6 +75,10 @@ add("El peso de la galena",T+"cn8_galena.txt","""—¿Pesa mucho el trono?
 —No es el trono lo que pesa. Es otra cosa. Pero cuando lo llevas, te hace liviano.""")
 add("República Olvidada",T+"cn5_republica.txt","""—Las cambiamos cada tanto —dice señalando las zapatillas que siguen sonando—. Cuando el agua se las lleva con las crecidas, venimos y ponemos otras. Siempre tienen que ser 194, ni una más ni una menos.""")
 N='txt/new/'
+add("A contraluz","A_contraluz.pdf","""Se fue la luz. Calló el ventilador
+de techo. Todos te gritan Teresa
+mientras, a contraluz, mi seña cesa.
+Tres señas de mi madre y qué calor.""")
 add("Haiku (KOMA)",N+"haiku_koma.txt","""Techo de invierno —
 lleno el balde, ya mudo.
 Sigue cayendo.""")

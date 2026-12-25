@@ -19,6 +19,7 @@ C = {
 "a-sotavento": ("Certamen Literario «Matria, por la Igualdad de Género» 2026", "Matria Associació de Dones", "2026-06-08", "aviso", "", None),
 "ceniza-de-tilo": ("XIX Concurso Literario de Cuento Breve y Poesía", "Biblioteca Popular Alejo Iglesias", "2026-05-30", "aviso", "", None),
 "archivo-muerto": ("XIX Concurso Literario de Cuento Breve y Poesía", "Biblioteca Popular Alejo Iglesias", "2026-05-30", "aviso", "", None),
+"a-contraluz": ("The November Three", "The Poetry Elite", "2026-12-03", "aviso", "", None),
 "haiku-koma": ("Primera edición del Concurso de Haiku", "Ediciones Japonistas", "2026-04-14", "aviso", "", None),
 "ceniza-y-malla": ("II Concurso de Relato Breve LGTBIQA+ «Yeleina Acosta Acosta»", "Colectivo Violetas LGTBI", "2026-07-24", "aviso", "", None),
 "romance-de-las-dos-cuerdas": ("XII Certamen de Poesía «El Último Templario del Bierzo, el Señor de Bembibre»", "Caballeros Bergidum Templi", "2026-11-07", "aviso", "", None),
