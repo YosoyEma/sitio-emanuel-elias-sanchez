@@ -21,7 +21,7 @@ const MES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','
 const fecha = (f: string) => { const [a, m, d] = f.split('-').map(Number); return `${d} de ${MES[m - 1]} de ${a}`; };
 const where = (x: any) => x.lugar ? x.lugar + (x.lugar.includes(x.pais) ? '' : ', ' + x.pais) : (x.pais === 'Sin dato' ? 'Lugar sin dato' : x.pais + ' (sin ciudad declarada)');
 // Firmadas como Cyber Náufrago, pero ajenas a la historia del ciclo
-const FIRMA = new Set(['latencia']);
+const FIRMA = new Set(['latencia', 'endoparasito']);
 const ciclo = (x: any) => x.cn && !FIRMA.has(x.id);
 const rel = (O as any[]).filter((x) => x.id !== o.id && (ciclo(o) ? ciclo(x) : (x.cer === o.cer || (x.pais === o.pais && x.g === o.g)))).slice(0, 4);
 const href = (x: any) => LIBROS[x.id] || `/obras/${x.id}`;
@@ -134,6 +134,7 @@ d.addEventListener('close',()=>{im.removeAttribute('src');if(back)back.focus()})
             <p class="imp-t"><i>{imp.t}</i></p>
             <p class="imp-m">{[imp.sub, imp.ed, impo.pags && (impo.pags.includes('–') ? 'pp. ' : 'p. ') + impo.pags].filter(Boolean).join(' · ')}</p>
             {imp.extra && <p class="imp-m">{imp.extra}</p>}
+            {imp.nota && <p class="imp-m">{imp.nota}</p>}
             {imp.link && <p class="imp-m"><a href={imp.link.href} target="_blank" rel="noopener">Ver en {imp.link.label}</a>{imp.link2 && <> · <a href={imp.link2.href} target="_blank" rel="noopener">{imp.link2.label}</a></>}</p>}
             {impo.imgs.length > 0 && <ul class="pgs">{impo.imgs.map((i: any) => <li><a href={i.img} data-lb={`Página ${i.n} de ${imp.t}`}><img src={i.mini} alt={`Página ${i.n} de ${imp.t}`} loading="lazy"></a><span>p. {i.n}</span></li>)}</ul>}
           </div>

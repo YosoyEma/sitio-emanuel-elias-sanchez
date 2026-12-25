@@ -130,7 +130,7 @@ O = [
 ("Haiku (Hotaru)","Haiku y formas breves",PU,"Antología","«Flores en la acera» · II Certamen de Haiku Hotaru.","Córdoba (Andalucía)","Poesía",0,""),
 ("El caldo","Poesía",PU,"Antología","Antología Poesía Postal 2027 · Almas Viejas Editorial.","Chihuahua","Poesía",0,""),
 ("Talle único","Poesía",PU,"Revista","Revista Explorando Arte y Cultura de Latinoamérica n.º 3.","Cali","Poesía",0,""),
-("Endoparásito","Poesía",PU,"Revista","PACTUM «War: Post Mortem» y «In Sulfur We Trust».","Ciudad de México","Poesía",0,"https://www.calameo.com/read/007505240a6a26b5a68f7"),
+("Endoparásito","Poesía",PU,"Revista","PACTUM «War: Post Mortem» y selección anual «In Sulfur We Trust». Firmado como Cyber Náufrago.","Ciudad de México","Poesía",CN,"https://www.calameo.com/read/007505240a6a26b5a68f7"),
 ("El cuerpo no distingue","Poesía",PU,"Revista","PACTUM «Fleshunger».","Ciudad de México","Poesía",0,"https://www.calameo.com/read/007505240d6ae926e9f46"),
 ("Aura","Poesía",PU,"Revista","Revista Cuerpescritura n.º 5 · Universidad Nacional de San Juan.","San Juan","Poesía",0,""),
 ("El primer borrador","Poesía",PU,"Revista","El Cochayuyo, tomo I.","Santiago de Chile","Poesía",0,"https://elcochayuyo.com/ediciones/#flipbook-df_1435/1/"),
