@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+const css = `.nf{padding:72px 0 96px;max-width:640px}
+.nf h1{font-size:clamp(36px,6vw,64px);margin:4px 0 18px;line-height:1}
+.nf .lead{font-size:clamp(18px,2vw,20px);margin:0 0 28px}
+.nf ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.nf li{border-bottom:1px solid var(--line)}
+.nf li a{display:block;padding:14px 0;font-family:var(--serif);font-size:20px}`;
+---
+<Base title="Página no encontrada · Emanuel Elías Sánchez" description="La dirección no existe en el sitio de Emanuel Elías Sánchez." path="/404" css={css}>
+<main class="wrap" id="main" tabindex="-1">
+  <div class="nf">
+  <p class="eyebrow">Error 404</p>
+  <h1>Esta página no existe</h1>
+  <p class="lead">Puede que la dirección esté mal escrita o que haya cambiado.</p>
+  <ul>
+    <li><a href="/">Inicio</a></li>
+    <li><a href="/mapa">Mapa de obra</a></li>
+    <li><a href="/libros">Libros</a></li>
+    <li><a href="/leer">Leer en línea</a></li>
+  </ul>
+  </div>
+</main>
+</Base>

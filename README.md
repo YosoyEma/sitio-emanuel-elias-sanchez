@@ -5,7 +5,7 @@ Sitio estático hecho con Astro 5. Publicado en https://yosoyema.vercel.app (Ver
 ## Comandos
 - `npm install` (o `npm ci`): instala las dependencias.
 - `npm run dev`: abre el sitio en la computadora para probarlo.
-- `npm run build`: arma el sitio final en `dist/` (116 páginas).
+- `npm run build`: arma el sitio final en `dist/` (117 páginas).
 - `python3 tools/datos/datos.py`: regenera la base de obras (ver abajo).
 
 ## Dónde está cada cosa

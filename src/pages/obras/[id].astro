@@ -20,7 +20,10 @@ const FT: Record<string, string> = { fallo: 'Fallo', aviso: 'Resultado', selecci
 const MES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const fecha = (f: string) => { const [a, m, d] = f.split('-').map(Number); return `${d} de ${MES[m - 1]} de ${a}`; };
 const where = (x: any) => x.lugar ? x.lugar + (x.lugar.includes(x.pais) ? '' : ', ' + x.pais) : (x.pais === 'Sin dato' ? 'Lugar sin dato' : x.pais + ' (sin ciudad declarada)');
-const rel = (O as any[]).filter((x) => x.id !== o.id && (o.cn ? x.cn : (x.cer === o.cer || (x.pais === o.pais && x.g === o.g)))).slice(0, 4);
+// Firmadas como Cyber Náufrago, pero ajenas a la historia del ciclo
+const FIRMA = new Set(['latencia']);
+const ciclo = (x: any) => x.cn && !FIRMA.has(x.id);
+const rel = (O as any[]).filter((x) => x.id !== o.id && (ciclo(o) ? ciclo(x) : (x.cer === o.cer || (x.pais === o.pais && x.g === o.g)))).slice(0, 4);
 const href = (x: any) => LIBROS[x.id] || `/obras/${x.id}`;
 const lang = o.lang || undefined;
 const imp = (IMP as any[]).find((b) => b.obras.some((x: any) => x.id === o.id));
@@ -100,7 +103,7 @@ d.addEventListener('close',()=>{im.removeAttribute('src');if(back)back.focus()})
 <main class="wrap" id="main" tabindex="-1">
   <article class="ob">
     <div>
-      <p class="eyebrow">{o.g}{o.cn && <> · <a href="/cyber-naufrago">Ciclo Cyber Náufrago</a></>}</p>
+      <p class="eyebrow">{o.g}{o.cn && <> · <a href="/cyber-naufrago">{ciclo(o) ? 'Ciclo Cyber Náufrago' : 'Firmado como Cyber Náufrago'}</a></>}</p>
       <h1 lang={lang}>{o.t}</h1>
       <p class="rec"><span class="k">{o.r}</span> · {o.anio}</p>
       {o.frag && <blockquote class="frag" lang={lang}>{o.frag}</blockquote>}
@@ -139,7 +142,7 @@ d.addEventListener('close',()=>{im.removeAttribute('src');if(back)back.focus()})
   </article>
   {rel.length > 0 && (
   <section class="rel" aria-labelledby="h-rel">
-    <h2 id="h-rel">{o.cn ? 'Más del ciclo Cyber Náufrago' : 'Obras relacionadas'}</h2>
+    <h2 id="h-rel">{ciclo(o) ? 'Más del ciclo Cyber Náufrago' : 'Obras relacionadas'}</h2>
     <ul>{rel.map((x: any) => <li><a href={href(x)}><b lang={x.lang || undefined}>{x.t}</b><span>{x.r} · {x.lugar || x.pais}</span></a></li>)}</ul>
   </section>)}
 </main>
