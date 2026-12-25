@@ -1,6 +1,6 @@
 # Sitio de autor · Emanuel Elías Sánchez
 
-Sitio estático hecho con Astro 5. Publicado en https://yosoyema.vercel.app (Vercel; cada cambio en `main` se publica solo).
+Sitio estático hecho con Astro 7. Publicado en https://yosoyema.vercel.app (Vercel; cada cambio en `main` se publica solo).
 
 ## Comandos
 - `npm install` (o `npm ci`): instala las dependencias.
@@ -31,5 +31,4 @@ Sitio estático hecho con Astro 5. Publicado en https://yosoyema.vercel.app (Ver
 - Crédito de las fotos: «Fotógrafo: Luis Quiroz».
 
 ## Notas
-- `tools/convertir.py` se usó una vez para pasar el demo a Astro. No volver a correrlo: pisa los cambios hechos en `src/pages`.
 - `tools/preview.py` arma `preview/`, una copia con rutas relativas para ver el sitio como artifact.

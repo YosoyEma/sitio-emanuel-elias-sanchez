@@ -142,10 +142,8 @@ add("Raíz nueva",N+"raiz_nueva.txt","""No dice apretá fuerte,
 no dice bien hecho.
 Aprieta apenas más
 la mano sobre la mano.""")
-add("El diario secreto",N+"treinta_y_dos_el_diario_secreto.txt","""En el último cuaderno encontré el nombre de mi madre,
-tachado tres veces, escrito de nuevo al margen.""")
 add("Treinta y dos",N+"treinta_y_dos_el_diario_secreto.txt","""«Qué bien que la cuidas», decían, con el tono que se usa para los perros leales.""")
-add("Lo que dicen las tijeras",N+"lo_que_dicen_las_tijeras.txt","""El segundo cuenta del ternero que se le murió
+add("Lo que dicen las tijeras",N+"lo_que_dicen_las_tijeras.txt","""El segundo cuenta del ternero que se le murió,
 mirando el espejo, no a ella.""")
 add("El vuelto exacto",N+"el_vuelto_exacto.txt","""El hombre lo tomó con los dedos flojos, sin
 cerrar el puño, y lo dejó ahí, sobre el mostrador, al lado de la máquina

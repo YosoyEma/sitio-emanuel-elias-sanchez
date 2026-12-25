@@ -23,7 +23,7 @@ L = {
  "Montevideo":(-34.90,-56.16,"Uruguay",1),"León (Guanajuato)":(21.12,-101.68,"México",1),
  "Mar del Plata":(-38.00,-57.56,"Argentina",1),"Fonfría (Zamora)":(41.62,-6.13,"España",1),
  "Nueva York":(40.71,-74.01,"Estados Unidos",1),"San Juan":(-31.54,-68.52,"Argentina",1),
- "Alcalá de Henares":(40.48,-3.36,"España",1),"Ciudad de México":(19.43,-99.13,"México",1),"Santiago de Chile":(-33.45,-70.67,"Chile",1),"Río Cuarto":(-33.13,-64.35,"Argentina",1),"Tampa":(27.95,-82.46,"Estados Unidos",1),"Cali":(3.45,-76.53,"Colombia",1),
+ "Bogotá":(4.71,-74.07,"Colombia",1),"Alcalá de Henares":(40.48,-3.36,"España",1),"Ciudad de México":(19.43,-99.13,"México",1),"Santiago de Chile":(-33.45,-70.67,"Chile",1),"Río Cuarto":(-33.13,-64.35,"Argentina",1),"Tampa":(27.95,-82.46,"Estados Unidos",1),"Cali":(3.45,-76.53,"Colombia",1),
  # solo país (centro aproximado)
  "Colombia":(4.6,-74.1,"Colombia",0),"Argentina":(-34.0,-63.0,"Argentina",0),
  "Chile":(-33.4,-70.6,"Chile",0),"México":(23.0,-102.0,"México",0),
@@ -63,9 +63,9 @@ O = [
 ("Raíz nueva","Poesía",PR,"3.er puesto","Concurso «Ecos del pasado, voces del presente» · Museo y Archivo de Vicente López.","Vicente López","Premios",0,""),
 ("Bruxismo","Poesía",PR,"3.er lugar, poesía","X Premio «Letras de Iberoamérica» · revista En sentido figurado. 1.044 textos.","México","Premios",0,""),
 ("El loro","Otras formas",PR,"3.er premio","VIII Concurso «Epitafios para el Cementerio de Torrero» · Ayuntamiento de Zaragoza.","Zaragoza","Premios",0,""),
-("Arqueología Recursiva","Cuento",PR,"4.º puesto","I Concurso de Ciencia Ficción «Umbral» · Ghazal Editorial. Finalista de «Errores del tiempo».","Colombia","Premios",CN,""),
+("Arqueología Recursiva","Cuento",PR,"4.º puesto","I Concurso de Ciencia Ficción «Umbral» · Ghazal Editorial. Finalista de «Errores del tiempo».","Bogotá","Premios",CN,""),
 ("Devolución","Cuento",PR,"Accésit","V Certamen «Agustín Sánchez Rodrigo» · Villa de Serradilla.","Serradilla","Premios",0,""),
-("Las instrucciones de mi padre","Cuento",ME,"Mención de honor (6.º puesto)","II Concurso de Escritura «Relato Vivo» · Ghazal Editorial.","Colombia","Premios",0,""),
+("Las instrucciones de mi padre","Cuento",ME,"Mención de honor (6.º puesto)","II Concurso de Escritura «Relato Vivo» · Ghazal Editorial.","Bogotá","Premios",0,""),
 ("Bye","Poesía",ME,"1.ª mención de honor","1.° Concurso Provincial de Poesía y Ajedrez «GM Sandro Mareco» · UNLP.","La Plata","Premios",0,"https://ajedrezunlp.blogspot.com/2026/12/obras-ganadoras-del-primer-concurso.html"),
 ("Pintura fresca","Cuento",ME,"Mención","«Escritos al primer amor» · Belgrano Cultura. Más de 150 escritores de 11 países.","Córdoba","Premios",0,""),
 ("Despertar","Cuento",PU,"Antología","Concurso «Cortito y al pie» · Editorial Camalote.","Paraná","Cyber Náufrago",CN,""),
@@ -103,14 +103,14 @@ O = [
 ("El vuelto exacto","Cuento",PU,"Antología","«Las horas del alba» · La Hora del Cuento.","Río Cuarto","Narrativa",0,""),
 ("Cinco y cuarenta","Cuento",PU,"Antología","«Pequeñas anomalías» · La Hora del Cuento.","Río Cuarto","Narrativa",0,""),
 ("Pausa de hidratación","Cuento",PU,"Antología","«Goles que cuentan: Mujeres en el fútbol» · Universidad Iberoamericana León.","León (Guanajuato)","Narrativa",0,""),
-("Pronunciación","Cuento",PU,"Antología","II Concurso de Escritura «Relato Vivo».","Colombia","Narrativa",0,""),
+("Pronunciación","Cuento",PU,"Antología","II Concurso de Escritura «Relato Vivo».","Bogotá","Narrativa",0,""),
 ("Una vez","Cuento",PU,"Antología","«90 años de memoria y relatos» · Editorial Una Página Propia.","España","Narrativa",0,""),
 ("La fiesta ajena","Cuento",PU,"Antología","Concurso «22 de junio de 1986» · Revista Meta-Sentidos en juego.","Argentina","Narrativa",0,""),
 ("Nadie la pintó","Cuento",PU,"Antología","Antología de terror del conurbano · Obrador Editorial Artesanal.","Argentina","Narrativa",0,""),
 ("El remedio no autorizado","Cuento",PU,"Antología","«Huellas de Mujer 2» · Mujeres para el Diálogo y la Educación.","España","Narrativa",0,""),
 ("Fondeo","Cuento",PU,"Antología","Concurso «Con vista al mar» · Cepes Ediciones.","Mar del Plata","Narrativa",0,""),
-("El inventario","Microrrelato",PU,"Antología","«Lo hermoso es vivir» · Trazo Lunar Editora.","Río Cuarto","Narrativa",0,""),
-("La deuda del panadero","Microrrelato",PU,"Antología","«Lo hermoso es vivir» · Trazo Lunar Editora.","Río Cuarto","Narrativa",0,""),
+("El inventario","Microrrelato",PU,"Antología","«Lo hermoso es vivir» · Trazo Lunar Editora.","Córdoba","Narrativa",0,""),
+("La deuda del panadero","Microrrelato",PU,"Antología","«Lo hermoso es vivir» · Trazo Lunar Editora.","Córdoba","Narrativa",0,""),
 ("A su izquierda","Cuento",PU,"Antología","«Amores Náufragos» · La Hora del Cuento.","Río Cuarto","Narrativa",0,""),
 ("Lo que también se pierde","Cuento",PU,"Antología","«Amores Náufragos» · La Hora del Cuento.","Río Cuarto","Narrativa",0,""),
 ("Agua a la cabeza","Cuento",PU,"Antología","«Se busca futuro» (Cyberpunk / Hopepunk) · revista Fragmentos del Sur. Edición digital.","","Narrativa",CN,""),
@@ -119,8 +119,8 @@ O = [
 ("Trenza torcida","Cuento",PU,"Antología","«Rumbos de papel» · PuertaBlanca Ediciones.","Río Cuarto","Narrativa",0,""),
 ("Con o sin laurel","Cuento",PU,"Antología","«Rumbos de papel» · PuertaBlanca Ediciones.","Río Cuarto","Narrativa",0,""),
 ("Antoce","Cuento",PU,"Antología","III Premio Memoria Escolar Rural · Ayuntamiento de Fonfría y Universidad de Salamanca.","Fonfría (Zamora)","Narrativa",0,"https://laenciclopediaalvarez.com/2026_08_23-disponible-la-version-electronica-del-libro-iii-premio-memoria-escolar-rural/"),
-("Aire prestado","Cuento",PU,"Antología","«Mientras algo comienza» · Trazo Lunar Editora.","Río Cuarto","Narrativa",0,""),
-("Dice que sos muy lista","Cuento",PU,"Antología","«Mientras algo comienza» · Trazo Lunar Editora.","Río Cuarto","Narrativa",0,""),
+("Aire prestado","Cuento",PU,"Antología","«Mientras algo comienza» · Trazo Lunar Editora.","Córdoba","Narrativa",0,""),
+("Dice que sos muy lista","Cuento",PU,"Antología","«Mientras algo comienza» · Trazo Lunar Editora.","Córdoba","Narrativa",0,""),
 ("Costado","Poesía",FI,"Finalista","I Concurso Nacional de Poesía · Biblioteca Popular Manuel Belgrano.","Pinamar","Poesía",0,""),
 ("Te lo digo con las manos","Poesía",PU,"Antología","11.º Concurso Versos Compartidos, libro «El Amor».","Montevideo","Poesía",0,""),
 ("Cicatriz, Custodio y Testosterona","Haiku y formas breves",PU,"Antología","12.º Certamen de Siglema 575 · Scriba NYC.","Nueva York","Poesía",0,""),
@@ -136,9 +136,9 @@ O = [
 ("Tres poemas en «Gritos en Susurros»","Poesía",PU,"Antología","Sello Editorial Poesía Increíble.","Venezuela","Poesía",0,""),
 ("Lo que dicen las tijeras","Poesía",PU,"Antología","«Las horas del alba» · La Hora del Cuento.","Río Cuarto","Poesía",0,""),
 ("Telegrama de renuncia y Las paralelas","Poesía",PU,"Antología","«Poemas para el camino» · La Hora del Cuento.","Río Cuarto","Poesía",0,""),
-("Lo que dura la ropa de alguien que se fue","Poesía",PU,"Antología","«Lo hermoso es vivir» · Trazo Lunar Editora.","Río Cuarto","Poesía",0,""),
+("Lo que dura la ropa de alguien que se fue","Poesía",PU,"Antología","«Lo hermoso es vivir» · Trazo Lunar Editora.","Córdoba","Poesía",0,""),
 ("Tres haikus en «Poemas en espera»","Haiku y formas breves",PU,"Antología","PuertaBlanca Ediciones.","Río Cuarto","Poesía",0,""),
-("Nenito","Poesía",PU,"Antología","«Mientras algo comienza» · Trazo Lunar Editora.","Río Cuarto","Poesía",0,""),
+("Nenito","Poesía",PU,"Antología","«Mientras algo comienza» · Trazo Lunar Editora.","Córdoba","Poesía",0,""),
 ("Diez poemas","Poesía",PU,"Revista","Revista digital Flor de Ave.","Buenos Aires","Poesía",0,""),
 ]
 
@@ -155,7 +155,7 @@ for t,g,n,r,c,lug,sec,cn,url in O:
     else:
         d.update(lugar="",pais="Sin dato",lat=None,lon=None,preciso=False)
     out.append(d)
-DED={"surmenage","el-caldo","cria","el-remate"}
+DED={"surmenage","cria","el-remate"}
 for d in out:
     if d["id"] in DED: d["ded"]=True
 import unicodedata
