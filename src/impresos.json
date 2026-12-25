@@ -38,6 +38,11 @@
       "mini": "/impresos/poemas-en-espera-p44-mini.jpg"
      },
      {
+      "n": 45,
+      "img": "/impresos/poemas-en-espera-p45.jpg",
+      "mini": "/impresos/poemas-en-espera-p45-mini.jpg"
+     },
+     {
       "n": 46,
       "img": "/impresos/poemas-en-espera-p46.jpg",
       "mini": "/impresos/poemas-en-espera-p46-mini.jpg"
@@ -112,7 +117,13 @@
    {
     "id": "el-vuelto-exacto",
     "pags": "36",
-    "imgs": []
+    "imgs": [
+     {
+      "n": 36,
+      "img": "/impresos/las-horas-del-alba-p36.jpg",
+      "mini": "/impresos/las-horas-del-alba-p36-mini.jpg"
+     }
+    ]
    }
   ],
   "tapa": "/impresos/las-horas-del-alba.jpg",
@@ -139,7 +150,13 @@
    {
     "id": "lo-que-tambien-se-pierde",
     "pags": "32",
-    "imgs": []
+    "imgs": [
+     {
+      "n": 32,
+      "img": "/impresos/amores-naufragos-p32.jpg",
+      "mini": "/impresos/amores-naufragos-p32-mini.jpg"
+     }
+    ]
    }
   ],
   "tapa": "/impresos/amores-naufragos.jpg",
