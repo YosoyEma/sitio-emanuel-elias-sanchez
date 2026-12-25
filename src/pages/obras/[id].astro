@@ -84,8 +84,13 @@ const mapa = `
 const P=([a,b])=>(a+180).toFixed(1)+','+(90-b).toFixed(1);
 fetch('/paises.json').then(r=>r.json()).then(g=>{let d='';for(const f of g.features){const q=f.geometry;if(!q)continue;const ps=q.type==='Polygon'?[q.coordinates]:q.coordinates;for(const p of ps)for(const r of p)d+='M'+r.map(P).join('L')+'Z'}
 const x=lon+180,y=90-lat;el.innerHTML='<svg viewBox="0 0 360 180" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path d="'+d+'" fill="none" stroke="var(--land)" stroke-width=".35"/><circle cx="'+x+'" cy="'+y+'" r="6" fill="var(--bg)" fill-opacity=".6" stroke="var(--acc)" stroke-width="1.2"'+(pre?'':' stroke-dasharray="2.4 2"')+'/><circle cx="'+x+'" cy="'+y+'" r="2" fill="var(--acc)"/></svg>'}).catch(()=>{})}}
-/* Si se llegó desde el mapa, volver conserva los filtros */
-{const b=document.querySelector('.back');try{if(b&&document.referrer&&new URL(document.referrer).pathname.replace(/\\.html$/,'')==='/mapa'&&history.length>1){b.addEventListener('click',e=>{e.preventDefault();history.back()})}}catch(e){}}
+/* El enlace de volver lleva a la sección de la que se vino; entre fichas se recuerda la primera */
+{const b=document.querySelector('.back');if(b){const S={'/':'Volver al inicio','/libros':'Volver a Libros','/libros/sector-de-solo-lectura':'Volver a Sector de sólo lectura','/leer':'Volver a Leer en línea','/novedades':'Volver a Novedades','/cyber-naufrago':'Volver a Cyber Náufrago','/autor':'Volver a Autor','/notas':'Volver a Notas','/prensa':'Volver a Prensa','/mapa':'Volver al mapa de obra'};
+let ref='';try{const u=new URL(document.referrer);if(u.origin===location.origin)ref=u.pathname.replace(/\\.html$/,'').replace(/^\\/index$/,'/')}catch(e){}
+let from=S[ref]?ref:'';try{if(from)sessionStorage.setItem('volver',from);else if(ref.startsWith('/obras/'))from=sessionStorage.getItem('volver')||'';else sessionStorage.removeItem('volver')}catch(e){}
+if(S[from]){b.textContent='← '+S[from];if(from!=='/mapa')b.setAttribute('href',from==='/libros'&&document.querySelector('.imp')?'/libros#h-ant':from)}
+/* Volver atrás de verdad conserva los filtros y el lugar de la página */
+if(S[ref]&&history.length>1)b.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();history.back()})}}
 /* Visor de tapas y páginas: se abre encima, se cierra con Esc, la X o tocando afuera */
 {const ls=[...document.querySelectorAll('a[data-lb]')];if(ls.length&&window.HTMLDialogElement){
 const d=document.createElement('dialog');d.className='lb';d.setAttribute('aria-label','Visor de imágenes');
@@ -114,7 +119,6 @@ d.addEventListener('close',()=>{im.removeAttribute('src');if(back)back.focus()})
         {o.url && <a class="btn" href={o.url} target="_blank" rel="noopener">{LBL[o.ut] || 'Ver enlace'} ↗</a>}
         {o.cert && <a class="btn ghost" href={o.cert} target="_blank" rel="noopener">Ver el certificado ↗</a>}
       </div>
-      <a class="back" href={`/mapa#${o.id}`}>← Volver al mapa de obra</a>
       {imp && (
       <section class="imp" aria-labelledby="h-imp">
         <h2 id="h-imp">Edición impresa</h2>
@@ -132,6 +136,7 @@ d.addEventListener('close',()=>{im.removeAttribute('src');if(back)back.focus()})
           </div>
         </div>
       </section>)}
+      <a class="back" href={`/mapa#${o.id}`}>← Volver al mapa de obra</a>
     </div>
     <aside>
       <dl class="facts">
