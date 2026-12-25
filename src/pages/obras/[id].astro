@@ -95,7 +95,7 @@ const x=lon+180,y=90-lat;el.innerHTML='<svg viewBox="0 0 360 180" preserveAspect
             <p class="imp-t"><i>{imp.t}</i></p>
             <p class="imp-m">{[imp.sub, imp.ed, (impo.pags.includes('–') ? 'pp. ' : 'p. ') + impo.pags].filter(Boolean).join(' · ')}</p>
             {imp.extra && <p class="imp-m">{imp.extra}</p>}
-            {imp.link && <p class="imp-m"><a href={imp.link.href} target="_blank" rel="noopener">Ver en {imp.link.label}</a></p>}
+            {imp.link && <p class="imp-m"><a href={imp.link.href} target="_blank" rel="noopener">Ver en {imp.link.label}</a>{imp.link2 && <> · <a href={imp.link2.href} target="_blank" rel="noopener">{imp.link2.label}</a></>}</p>}
             {impo.imgs.length > 0 && <ul class="pgs">{impo.imgs.map((i: any) => <li><a href={i.img}><img src={i.mini} alt={`Página ${i.n} de ${imp.t}`} loading="lazy"></a><span>p. {i.n}</span></li>)}</ul>}
           </div>
         </div>

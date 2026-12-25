@@ -223,7 +223,7 @@
   "t": "Breve. 90 cuentos argentinos",
   "sub": "",
   "ed": "Camalote · Monte",
-  "extra": "",
+  "extra": "Cuento, 2025 · 122 páginas",
   "obras": [
    {
     "id": "despertar",
@@ -238,7 +238,15 @@
    }
   ],
   "tapa": "/impresos/breve-90-cuentos-argentinos.jpg",
-  "mini": "/impresos/breve-90-cuentos-argentinos-mini.jpg"
+  "mini": "/impresos/breve-90-cuentos-argentinos-mini.jpg",
+  "link": {
+   "href": "https://www.instagram.com/camalote.ed/",
+   "label": "Camalote (Instagram)"
+  },
+  "link2": {
+   "href": "https://www.dropbox.com/scl/fo/l0fsqcy154neqdf5sa0c9/ANv6igtD147CJqEYCSICktc?rlkey=cgma34euhf6nrrp2z8sihpoy0&dl=0",
+   "label": "Catálogo de Camalote (PDF)"
+  }
  },
  {
   "id": "antologia-de-terror-conurbano",
