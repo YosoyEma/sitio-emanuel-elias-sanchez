@@ -1,20 +1,34 @@
 # Sitio de autor · Emanuel Elías Sánchez
 
-Sitio estático hecho con Astro.
+Sitio estático hecho con Astro 5. Publicado en https://yosoyema.vercel.app (Vercel; cada cambio en `main` se publica solo).
 
 ## Comandos
-- `npm install`: instala las dependencias (una sola vez).
+- `npm install` (o `npm ci`): instala las dependencias.
 - `npm run dev`: abre el sitio en la computadora para probarlo.
-- `npm run build`: arma el sitio final en `dist/`.
+- `npm run build`: arma el sitio final en `dist/` (116 páginas).
+- `python3 tools/datos/datos.py`: regenera la base de obras (ver abajo).
 
 ## Dónde está cada cosa
-- `src/obras.json` y `public/obras.json`: la base de obras (104). Se generan con `datos.py` del demo; el campo `cert` lleva `/` adelante.
-- `src/pages/obras/[id].astro`: molde de la página de cada obra (`/obras/ajo-blando`).
-- `src/pages/libros.astro` y `src/pages/libros/*.astro`: la página de Libros y una por libro.
+- `src/obras.json` y `public/obras.json`: la base de obras (103). Las genera `tools/datos/datos.py`; el campo `cert` lleva `/` adelante.
+- `tools/datos/`: lo que arma la base.
+  - `datos.py`: obras, lugares, géneros y reconocimientos.
+  - `picks.py`: el fragmento de cada obra.
+  - `enlaces.tsv`: el enlace de cada ficha (orden: obra, publicación, fallo, organizador).
+  - `certificados.tsv`: qué ficha muestra «Ver el certificado».
+  - `certamenes.py`: certamen, institución, fecha del resultado y participación pública. La columna de cifras que solo figuran en correos va vacía: el repositorio es público.
+- `src/impresos.json`: las antologías impresas (tapa, editorial, páginas por obra, enlaces). Imágenes en `public/impresos/`.
+- `src/pages/obras/[id].astro`: molde de la página de cada obra (`/obras/ajo-blando`), con el bloque «Edición impresa» y el visor de tapas y páginas.
+- `src/pages/libros.astro` y `src/pages/libros/*.astro`: la página de Libros (con «En antologías impresas») y una por libro.
+- `src/pages/prensa.astro`: bios para copiar y las cuatro fotos de Luis Quiroz en alta.
 - `src/layouts/Base.astro`: cabecera, menú, pie y datos para buscadores, comunes a todas las páginas.
 - `public/`: estilos (`estilo.css`), scripts (`motion.js`, `cubierta.js`), fotos, tapas, certificados, contornos del mapa.
-- `astro.config.mjs`: la dirección del sitio (`SITE`) para el mapa del sitio; cambiarla cuando haya dominio.
+- `astro.config.mjs` y `public/robots.txt`: la dirección del sitio (`SITE`). Cambiarla en los dos cuando haya dominio propio.
 - `vercel.json`: direcciones limpias, sin `.html`.
+
+## Reglas
+- Domicilio, teléfonos y nombres de terceros que salgan de correos no van ni en el sitio ni en el repositorio.
+- Seudónimo público: solo Cyber Náufrago.
+- Crédito de las fotos: «Fotógrafo: Luis Quiroz».
 
 ## Notas
 - `tools/convertir.py` se usó una vez para pasar el demo a Astro. No volver a correrlo: pisa los cambios hechos en `src/pages`.
