@@ -16,7 +16,7 @@ republica-olvidada	organizador	https://derechoshumanos.mjus.gba.gob.ar/concurso-
 ceniza-y-malla	organizador	https://www.violetaslapalma.org/	Colectivo Violetas LGTBI
 ceniza-de-tilo	organizador	https://web.facebook.com/photo?fbid=1230742199043503&set=pcb.1230742219043501	Facebook de la Biblioteca Alejo Iglesias
 archivo-muerto	organizador	https://web.facebook.com/photo?fbid=1230742199043503&set=pcb.1230742219043501	Facebook de la Biblioteca Alejo Iglesias
-el-remedio-no-autorizado	organizador	https://mujeresypatrimonio.org/	MDE · Mujeres y Patrimonio
+el-remedio-no-autorizado	publicacion	https://mde.org.es/actividades/llevate-un-pedazo-de-historia-viva-adquiere-huellas-de-mujer/	MDE: cómo conseguir «Huellas de Mujer 2» (24/11/2026)
 cicatriz-custodio-y-testosterona	organizador	https://siglema575.blogspot.com/	Blog de Siglema 575
 fe-de-erratas	organizador	https://editorial.unah.edu.hn/convocatorias/convocatoria-altoparlante/	Editorial UNAH
 nueva-venecia	organizador	https://perio.unlp.edu.ar/litin/contenido/perfil-institucional	LITIN · Periodismo UNLP
@@ -57,8 +57,8 @@ devolucion	fallo	https://www.facebook.com/ayuntamientodeserradilla/posts/ganador
 pintura-fresca	fallo	https://belgrano.com.ar/2026/11/12/premiacion2026/	Club Atlético Belgrano (aportado por Ema)
 el-peso-de-la-galena	fallo	https://www.facebook.com/ondabailen.es/posts/linares-concurso-literario-la-cofrad%C3%ADa-santo-entierro-linares-entreg%C3%B3-los-premio/1743971126849965/	Onda Bailén, nota de la entrega (aportado por Ema)
 la-dispensa	fallo	https://buenosaires.gob.ar/gcaba_historico/noticias/el-concurso-de-cuento-e-ilustracion-un-cafe-una-historia-ya-tiene-sus	Gobierno de la Ciudad (aportado por Ema)
-cria	organizador	https://elnahualerrante.com/	Sitio de El Nahual Errante
-el-curriculum-del-infiltrado	organizador	https://blogs.sindominio.net/lacinetika/	Blog de La Cinètika
+cria	publicacion	https://elnahualerrante.com/2026/08/24/el-nahual-errante-23-body-horror/	El Nahual Errante n.º 23, presentación del número
+el-curriculum-del-infiltrado	publicacion	https://blogs.sindominio.net/lacinetika/2026/05/14/aixo-es-avui-14-05-26-club-de-lectura-de-novel-la-llegim-antologia-de-relats-narra-karcelona/	Club de lectura de la antología en La Cinètika (14/5/2026)
 la-correccion	organizador	https://www.instagram.com/sadetresdefebrero/	Instagram de SADE Tres de Febrero (ahí publicaron los finalistas)
 ajo-blando	organizador	https://turismocarcelen.com/	Asociación de Turismo de Carcelén (todavía sin acta 2026)
 simulacro	organizador	https://quedeque.barcelona/entitats/casal-de-barri-trinitat-nova-somlapera	Casal de Barri Trinitat Nova
@@ -84,3 +84,5 @@ pronunciacion	publicacion	https://www.instagram.com/p/DYyaoDylkBh/	Anuncio de la
 lo-que-aprendio-a-no-decir	organizador	https://trazolunar.com.ar/	Trazo Lunar Editora
 fe-de-erratas-trazo-lunar	organizador	https://trazolunar.com.ar/	Trazo Lunar Editora
 talle-unico-alma-en-letras	obra	https://www.instagram.com/p/DfpTP4Nguu9/	Instagram de la Academia Argentina de Literatura Moderna: diploma y texto completo (12/11/2026)
+haiku-koma	obra	https://heyzine.com/flip-book/6de45e0013.html#page/26	KOMA n.º 1, p. 26 (el visor anterior, 36c0c862eb, dejó de funcionar; dirección nueva desde japonistaschile.com)
+una-vez	publicacion	https://www.unapaginapropia.com/t%C3%ADtulos	Catálogo de la editorial: «90 años de memoria»

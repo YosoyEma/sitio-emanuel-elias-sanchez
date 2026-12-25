@@ -60,6 +60,7 @@ const css = `
 .imp-c{display:grid;gap:12px}
 .imp-c a{display:block}
 .imp-c img{width:120px;height:auto;aspect-ratio:2/3;object-fit:cover;display:block;border:1px solid var(--line);border-radius:2px}
+.imp-c.ent img{aspect-ratio:auto}
 .imp-c span{display:block;font-size:13px;color:var(--mute);margin-top:4px;text-align:center}
 .imp-t{margin:0;font-family:var(--serif);font-size:20px}
 .imp-m{margin:4px 0 0;font-size:14px;color:var(--mute)}
@@ -88,7 +89,7 @@ const x=lon+180,y=90-lat;el.innerHTML='<svg viewBox="0 0 360 180" preserveAspect
 {const b=document.querySelector('.back');if(b){const S={'/':'Volver al inicio','/libros':'Volver a Libros','/libros/sector-de-solo-lectura':'Volver a Sector de sólo lectura','/leer':'Volver a Leer en línea','/novedades':'Volver a Novedades','/cyber-naufrago':'Volver a Cyber Náufrago','/autor':'Volver a Autor','/notas':'Volver a Notas','/prensa':'Volver a Prensa','/mapa':'Volver al mapa de obra'};
 let ref='';try{const u=new URL(document.referrer);if(u.origin===location.origin)ref=u.pathname.replace(/\\.html$/,'').replace(/^\\/index$/,'/')}catch(e){}
 let from=S[ref]?ref:'';try{if(from)sessionStorage.setItem('volver',from);else if(ref.startsWith('/obras/'))from=sessionStorage.getItem('volver')||'';else sessionStorage.removeItem('volver')}catch(e){}
-if(S[from]){b.textContent='← '+S[from];if(from!=='/mapa')b.setAttribute('href',from==='/libros'&&document.querySelector('.imp')?'/libros#h-ant':from)}
+if(S[from]){b.textContent='← '+S[from];if(from!=='/mapa')b.setAttribute('href',from==='/libros'&&document.querySelector('.imp')?'/libros#'+document.querySelector('.imp').dataset.sec:from)}
 /* Volver atrás de verdad conserva los filtros y el lugar de la página */
 if(S[ref]&&history.length>1)b.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();history.back()})}}
 /* Visor de tapas y páginas: se abre encima, se cierra con Esc, la X o tocando afuera */
@@ -120,16 +121,16 @@ d.addEventListener('close',()=>{im.removeAttribute('src');if(back)back.focus()})
         {o.cert && <a class="btn ghost" href={o.cert} target="_blank" rel="noopener">Ver el certificado ↗</a>}
       </div>
       {imp && (
-      <section class="imp" aria-labelledby="h-imp">
-        <h2 id="h-imp">Edición impresa</h2>
+      <section class="imp" data-sec={imp.tipo === 'revista' ? 'h-rev' : 'h-ant'} aria-labelledby="h-imp">
+        <h2 id="h-imp">{imp.tipo === 'revista' ? 'En la revista' : imp.tipo === 'antologia' ? 'En la antología' : 'Edición impresa'}</h2>
         <div class="imp-g">
-          <div class="imp-c">
+          <div class:list={['imp-c', imp.tipo && 'ent']}>
             <div><a href={imp.tapa} data-lb={`Tapa de ${imp.t}`}><img src={imp.mini} alt={`Tapa de ${imp.t}`} loading="lazy" width="360" height="520"></a><span>Tapa</span></div>
             {imp.contra && <div><a href={imp.contra} data-lb={`Contratapa de ${imp.t}`}><img src={imp.contraMini} alt={`Contratapa de ${imp.t}`} loading="lazy" width="360" height="520"></a><span>Contratapa</span></div>}
           </div>
           <div>
             <p class="imp-t"><i>{imp.t}</i></p>
-            <p class="imp-m">{[imp.sub, imp.ed, (impo.pags.includes('–') ? 'pp. ' : 'p. ') + impo.pags].filter(Boolean).join(' · ')}</p>
+            <p class="imp-m">{[imp.sub, imp.ed, impo.pags && (impo.pags.includes('–') ? 'pp. ' : 'p. ') + impo.pags].filter(Boolean).join(' · ')}</p>
             {imp.extra && <p class="imp-m">{imp.extra}</p>}
             {imp.link && <p class="imp-m"><a href={imp.link.href} target="_blank" rel="noopener">Ver en {imp.link.label}</a>{imp.link2 && <> · <a href={imp.link2.href} target="_blank" rel="noopener">{imp.link2.label}</a></>}</p>}
             {impo.imgs.length > 0 && <ul class="pgs">{impo.imgs.map((i: any) => <li><a href={i.img} data-lb={`Página ${i.n} de ${imp.t}`}><img src={i.mini} alt={`Página ${i.n} de ${imp.t}`} loading="lazy"></a><span>p. {i.n}</span></li>)}</ul>}

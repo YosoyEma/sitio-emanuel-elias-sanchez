@@ -304,5 +304,343 @@
   },
   "contra": "/impresos/antologia-de-terror-conurbano-contratapa.jpg",
   "contraMini": "/impresos/antologia-de-terror-conurbano-contratapa-mini.jpg"
+ },
+ {
+  "id": "antologia-capparelli-2026",
+  "tipo": "antologia",
+  "t": "Antología 2026",
+  "sub": "XVIII Encuentro de Poesía y Cuento «José Carlos Capparelli»",
+  "ed": "ASBAN",
+  "extra": "Edición digital, diciembre de 2026 · 223 páginas",
+  "obras": [
+   {
+    "id": "ti-scrivo-in-una-lingua-che-non-capisci",
+    "pags": "180",
+    "imgs": []
+   }
+  ],
+  "tapa": "/impresos/antologia-capparelli-2026.jpg",
+  "mini": "/impresos/antologia-capparelli-2026-mini.jpg"
+ },
+ {
+  "id": "iii-premio-memoria-escolar-rural",
+  "tipo": "antologia",
+  "t": "III Premio Memoria Escolar Rural",
+  "sub": "",
+  "ed": "Arsenio Dacosta, José Ignacio Monteagudo y José Delgado (eds.)",
+  "extra": "2026 · 188 páginas · ISBN 978-84-09-89720-9",
+  "obras": [
+   {
+    "id": "antoce",
+    "pags": "115",
+    "imgs": []
+   }
+  ],
+  "tapa": "/impresos/iii-premio-memoria-escolar-rural.jpg",
+  "mini": "/impresos/iii-premio-memoria-escolar-rural-mini.jpg"
+ },
+ {
+  "id": "la-barricada",
+  "tipo": "antologia",
+  "t": "La barricada y 11 fabulosos relatos",
+  "sub": "III Concurso de Relatos Históricos Fábulis",
+  "ed": "Fábulis",
+  "extra": "",
+  "obras": [
+   {
+    "id": "surmenage",
+    "pags": "",
+    "imgs": []
+   }
+  ],
+  "tapa": "/impresos/la-barricada.jpg",
+  "mini": "/impresos/la-barricada-mini.jpg"
+ },
+ {
+  "id": "flores-en-la-acera",
+  "tipo": "antologia",
+  "t": "Flores en la acera",
+  "sub": "antología benéfica, II Certamen de Haiku Hotaru",
+  "ed": "La senda del haiku · Asociación Cultural Yume",
+  "extra": "",
+  "obras": [
+   {
+    "id": "haiku-hotaru",
+    "pags": "",
+    "imgs": []
+   }
+  ],
+  "tapa": "/impresos/flores-en-la-acera.jpg",
+  "mini": "/impresos/flores-en-la-acera-mini.jpg"
+ },
+ {
+  "id": "ficciones",
+  "tipo": "antologia",
+  "t": "Ficciones",
+  "sub": "antología de cuentos, II Concurso de Escritura «Relato Vivo»",
+  "ed": "Ghazal Editorial",
+  "extra": "2026 · 250 páginas",
+  "obras": [
+   {
+    "id": "pronunciacion",
+    "pags": "",
+    "imgs": []
+   }
+  ],
+  "tapa": "/impresos/ficciones.jpg",
+  "mini": "/impresos/ficciones-mini.jpg"
+ },
+ {
+  "id": "90-anos-de-memoria-y-relatos",
+  "tipo": "antologia",
+  "t": "90 años de memoria y relatos",
+  "sub": "",
+  "ed": "Una Página Propia Editorial",
+  "extra": "",
+  "obras": [
+   {
+    "id": "una-vez",
+    "pags": "",
+    "imgs": []
+   }
+  ],
+  "tapa": "/impresos/90-anos-de-memoria-y-relatos.jpg",
+  "mini": "/impresos/90-anos-de-memoria-y-relatos-mini.jpg"
+ },
+ {
+  "id": "explorando-3",
+  "tipo": "revista",
+  "t": "Explorando Arte y Cultura de Latinoamérica n.º 3",
+  "sub": "«Horizontes que nos unen»",
+  "ed": "Cali, Colombia",
+  "extra": "17 de diciembre de 2026",
+  "obras": [
+   {
+    "id": "talle-unico",
+    "pags": "92",
+    "imgs": []
+   }
+  ],
+  "tapa": "/impresos/explorando-3.jpg",
+  "mini": "/impresos/explorando-3-mini.jpg"
+ },
+ {
+  "id": "el-cochayuyo-2",
+  "tipo": "revista",
+  "t": "El Cochayuyo, tomo II",
+  "sub": "Primavera: «La fiesta»",
+  "ed": "Ediciones Nueva Documentas",
+  "extra": "Octubre de 2026",
+  "obras": [
+   {
+    "id": "apagon",
+    "pags": "",
+    "imgs": []
+   },
+   {
+    "id": "para-toda-ocasion-y-mejoria",
+    "pags": "",
+    "imgs": []
+   }
+  ],
+  "tapa": "/impresos/el-cochayuyo-2.jpg",
+  "mini": "/impresos/el-cochayuyo-2-mini.jpg"
+ },
+ {
+  "id": "letraheridos-48",
+  "tipo": "revista",
+  "t": "Letraheridos n.º 48",
+  "sub": "especial VI Concurso de Relatos",
+  "ed": "Revista de libros y cultura",
+  "extra": "Agosto de 2026",
+  "obras": [
+   {
+    "id": "el-ojo-que-parpadea",
+    "pags": "",
+    "imgs": []
+   }
+  ],
+  "tapa": "/impresos/letraheridos-48.jpg",
+  "mini": "/impresos/letraheridos-48-mini.jpg"
+ },
+ {
+  "id": "el-nahual-errante-23",
+  "tipo": "revista",
+  "t": "El Nahual Errante n.º 23",
+  "sub": "«Body Horror»",
+  "ed": "Ciudad de México",
+  "extra": "Agosto de 2026",
+  "obras": [
+   {
+    "id": "cria",
+    "pags": "",
+    "imgs": []
+   }
+  ],
+  "tapa": "/impresos/el-nahual-errante-23.jpg",
+  "mini": "/impresos/el-nahual-errante-23-mini.jpg"
+ },
+ {
+  "id": "en-sentido-figurado-131",
+  "tipo": "revista",
+  "t": "En sentido figurado n.º 131",
+  "sub": "con los ganadores del X Premio «Letras de Iberoamérica»",
+  "ed": "Revista literaria",
+  "extra": "Julio-agosto de 2026",
+  "obras": [
+   {
+    "id": "bruxismo",
+    "pags": "",
+    "imgs": []
+   }
+  ],
+  "tapa": "/impresos/en-sentido-figurado-131.jpg",
+  "mini": "/impresos/en-sentido-figurado-131-mini.jpg"
+ },
+ {
+  "id": "mordedor-10",
+  "tipo": "revista",
+  "t": "Mordedor n.º 10",
+  "sub": "«Lo que viene a cobrarse»",
+  "ed": "Revista de ficción sobrenatural",
+  "extra": "Julio de 2026",
+  "obras": [
+   {
+    "id": "el-que-volvio-del-continente",
+    "pags": "",
+    "imgs": []
+   }
+  ],
+  "tapa": "/impresos/mordedor-10.jpg",
+  "mini": "/impresos/mordedor-10-mini.jpg"
+ },
+ {
+  "id": "el-cochayuyo-1",
+  "tipo": "revista",
+  "t": "El Cochayuyo, tomo I",
+  "sub": "Invierno: «El viaje»",
+  "ed": "Ediciones Nueva Documentas",
+  "extra": "Julio de 2026",
+  "obras": [
+   {
+    "id": "el-primer-borrador",
+    "pags": "",
+    "imgs": []
+   }
+  ],
+  "tapa": "/impresos/el-cochayuyo-1.jpg",
+  "mini": "/impresos/el-cochayuyo-1-mini.jpg"
+ },
+ {
+  "id": "gaceta-queer-12",
+  "tipo": "revista",
+  "t": "Gaceta Queer n.º 12",
+  "sub": "«Colectividad»",
+  "ed": "Ciudad de México",
+  "extra": "Junio de 2026",
+  "obras": [
+   {
+    "id": "el-jardin-de-las-plantas-sin-nombre",
+    "pags": "",
+    "imgs": []
+   }
+  ],
+  "tapa": "/impresos/gaceta-queer-12.jpg",
+  "mini": "/impresos/gaceta-queer-12-mini.jpg"
+ },
+ {
+  "id": "koma-1",
+  "tipo": "revista",
+  "t": "KOMA, tomo 1",
+  "sub": "«Japón y el mundo»",
+  "ed": "Ediciones Japonistas",
+  "extra": "Mayo de 2026",
+  "obras": [
+   {
+    "id": "haiku-koma",
+    "pags": "26",
+    "imgs": []
+   }
+  ],
+  "tapa": "/impresos/koma-1.jpg",
+  "mini": "/impresos/koma-1-mini.jpg"
+ },
+ {
+  "id": "distancia-6",
+  "tipo": "revista",
+  "t": "Distancia n.º 6",
+  "sub": "Entrega de otoño",
+  "ed": "Revista de creación literaria · Ojuelos de Jalisco",
+  "extra": "2026",
+  "obras": [
+   {
+    "id": "ruidos-molestos",
+    "pags": "",
+    "imgs": []
+   }
+  ],
+  "tapa": "/impresos/distancia-6.jpg",
+  "mini": "/impresos/distancia-6-mini.jpg"
+ },
+ {
+  "id": "pactum-fleshunger",
+  "tipo": "revista",
+  "t": "PACTUM: Fleshunger",
+  "sub": "",
+  "ed": "Revista digital",
+  "extra": "Año 3, n.º 2 · 2026",
+  "obras": [
+   {
+    "id": "memoria-muscular",
+    "pags": "",
+    "imgs": []
+   },
+   {
+    "id": "el-cuerpo-no-distingue",
+    "pags": "",
+    "imgs": []
+   }
+  ],
+  "tapa": "/impresos/pactum-fleshunger.jpg",
+  "mini": "/impresos/pactum-fleshunger-mini.jpg"
+ },
+ {
+  "id": "pactum-war-post-mortem",
+  "tipo": "revista",
+  "t": "PACTUM: War Post-Mortem",
+  "sub": "",
+  "ed": "Revista digital",
+  "extra": "Año 3, n.º 1 · 2026",
+  "obras": [
+   {
+    "id": "latencia",
+    "pags": "",
+    "imgs": []
+   },
+   {
+    "id": "endoparasito",
+    "pags": "",
+    "imgs": []
+   }
+  ],
+  "tapa": "/impresos/pactum-war-post-mortem.jpg",
+  "mini": "/impresos/pactum-war-post-mortem-mini.jpg"
+ },
+ {
+  "id": "dogevena-silentia",
+  "tipo": "revista",
+  "t": "Dogevena: Silentia",
+  "sub": "",
+  "ed": "Revista digital",
+  "extra": "Año 3, n.º 1 · 2026",
+  "obras": [
+   {
+    "id": "nadie-apago",
+    "pags": "",
+    "imgs": []
+   }
+  ],
+  "tapa": "/impresos/dogevena-silentia.jpg",
+  "mini": "/impresos/dogevena-silentia-mini.jpg"
  }
 ]
