@@ -32,7 +32,7 @@ const { title, description, path, css = '', bodyClass, dupBrand = false, contact
 const site = Astro.site ? Astro.site.href.replace(/\/$/, '') : '';
 const canonical = site + (path === '/' ? '/' : path);
 const NAV = [
-  ['/', 'Inicio'], ['/autor', 'Autor'], ['/mapa', 'Mapa de obra'], ['/libros', 'Libros'],
+  ['/', 'Inicio'], ['/autor', 'Autor'], ['/mapa', 'Mapa de obra'], ['/libros', 'Publicaciones'],
   ['/cyber-naufrago', 'Cyber Náufrago'], ['/leer', 'Leer en línea'], ['/novedades', 'Novedades'],
 ];
 const current = (href: string) => href === '/' ? path === '/' : (path === href || path.startsWith(href + '/'));

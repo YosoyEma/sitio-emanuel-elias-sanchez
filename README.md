@@ -18,7 +18,7 @@ Sitio estático hecho con Astro 7. Publicado en https://yosoyema.vercel.app (Ver
   - `certamenes.py`: certamen, institución, fecha del resultado y participación pública. La columna de cifras que solo figuran en correos va vacía: el repositorio es público.
 - `src/impresos.json`: las antologías impresas (tapa, contratapa, editorial, datos legales, páginas por obra, enlaces). Imágenes en `public/impresos/`.
 - `src/pages/obras/[id].astro`: molde de la página de cada obra (`/obras/ajo-blando`), con el bloque «Edición impresa» y el visor de tapas y páginas.
-- `src/pages/libros.astro` y `src/pages/libros/*.astro`: la página de Libros (con «En antologías» y «En revistas», que salen de `src/impresos.json`) y una por libro.
+- `src/pages/libros.astro` y `src/pages/libros/*.astro`: la página de Publicaciones (con «En antologías» y «En revistas», que salen de `src/impresos.json`) y una por libro.
 - `src/pages/prensa.astro`: bios para copiar y las cuatro fotos de Luis Quiroz en alta.
 - `src/layouts/Base.astro`: cabecera, menú, pie y datos para buscadores, comunes a todas las páginas.
 - `public/`: estilos (`estilo.css`), scripts (`motion.js`, `cubierta.js`), fotos, tapas, certificados, contornos del mapa.
