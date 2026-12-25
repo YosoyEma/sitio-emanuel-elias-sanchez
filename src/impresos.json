@@ -4,7 +4,7 @@
   "t": "Donde nacen las historias",
   "sub": "I Certamen Literario Océanos de Tinta",
   "ed": "Art Literum · Asociación Océanos de Tinta",
-  "extra": "Primera edición, abril de 2026 · ISBN 979-13-991631-6-2",
+  "extra": "1.ª edición, abril de 2026 · ISBN 979-13-991631-6-2",
   "obras": [
    {
     "id": "treinta-y-dos",
@@ -23,14 +23,16 @@
   "link": {
    "href": "https://www.artliterum.com/",
    "label": "Art Literum"
-  }
+  },
+  "contra": "/impresos/donde-nacen-las-historias-contratapa.jpg",
+  "contraMini": "/impresos/donde-nacen-las-historias-contratapa-mini.jpg"
  },
  {
   "id": "poemas-en-espera",
   "t": "Poemas en espera",
   "sub": "antología poética",
   "ed": "PuertaBlanca · Colección Aura",
-  "extra": "",
+  "extra": "1.ª edición, 2026 · 70 páginas · ISBN 978-631-91880-1-1",
   "obras": [
    {
     "id": "tres-haikus-en-poemas-en-espera",
@@ -64,14 +66,16 @@
   "link": {
    "href": "https://puertablanca.com.ar/libros/",
    "label": "PuertaBlanca"
-  }
+  },
+  "contra": "/impresos/poemas-en-espera-contratapa.jpg",
+  "contraMini": "/impresos/poemas-en-espera-contratapa-mini.jpg"
  },
  {
   "id": "rumbos-de-papel",
   "t": "Rumbos de papel",
   "sub": "antología de narrativa breve",
   "ed": "PuertaBlanca · Colección Ficcionaria",
-  "extra": "",
+  "extra": "1.ª edición, 2026 · 70 páginas · ISBN 978-631-91880-2-8",
   "obras": [
    {
     "id": "trenza-torcida",
@@ -111,14 +115,16 @@
   "link": {
    "href": "https://puertablanca.com.ar/libros/",
    "label": "PuertaBlanca"
-  }
+  },
+  "contra": "/impresos/rumbos-de-papel-contratapa.jpg",
+  "contraMini": "/impresos/rumbos-de-papel-contratapa-mini.jpg"
  },
  {
   "id": "las-horas-del-alba",
   "t": "Las horas del alba",
   "sub": "antología literaria",
   "ed": "La Hora del Cuento · Colección Letras Mediterráneas",
-  "extra": "",
+  "extra": "1.ª edición, 2026 · 68 páginas · ISBN 978-987-8917-88-7",
   "obras": [
    {
     "id": "lo-que-dicen-las-tijeras",
@@ -148,14 +154,16 @@
   "link": {
    "href": "https://lahoradelcuento.ar/antologias/",
    "label": "La Hora del Cuento"
-  }
+  },
+  "contra": "/impresos/las-horas-del-alba-contratapa.jpg",
+  "contraMini": "/impresos/las-horas-del-alba-contratapa-mini.jpg"
  },
  {
   "id": "amores-naufragos",
   "t": "Amores náufragos",
   "sub": "antología literaria",
   "ed": "La Hora del Cuento · Colección Dualidad",
-  "extra": "",
+  "extra": "1.ª edición, 2026 · 64 páginas · ISBN 978-987-8917-85-6",
   "obras": [
    {
     "id": "a-su-izquierda",
@@ -185,14 +193,16 @@
   "link": {
    "href": "https://lahoradelcuento.ar/",
    "label": "La Hora del Cuento"
-  }
+  },
+  "contra": "/impresos/amores-naufragos-contratapa.jpg",
+  "contraMini": "/impresos/amores-naufragos-contratapa-mini.jpg"
  },
  {
   "id": "poemas-para-el-camino",
   "t": "Poemas para el camino",
   "sub": "",
   "ed": "La Hora del Cuento · Colección Poesía Viva",
-  "extra": "",
+  "extra": "1.ª edición, 2026 · 72 páginas · ISBN 978-987-8917-79-5",
   "obras": [
    {
     "id": "telegrama-de-renuncia-y-las-paralelas",
@@ -216,14 +226,16 @@
   "link": {
    "href": "https://lahoradelcuento.ar/",
    "label": "La Hora del Cuento"
-  }
+  },
+  "contra": "/impresos/poemas-para-el-camino-contratapa.jpg",
+  "contraMini": "/impresos/poemas-para-el-camino-contratapa-mini.jpg"
  },
  {
   "id": "breve-90-cuentos-argentinos",
   "t": "Breve. 90 cuentos argentinos",
   "sub": "",
   "ed": "Camalote · Monte",
-  "extra": "Cuento, 2025 · 122 páginas · ISBN 978-631-90272-6-6",
+  "extra": "1.ª edición, 2025 · ISBN 978-631-90272-6-6",
   "obras": [
    {
     "id": "despertar",
@@ -246,14 +258,16 @@
   "link2": {
    "href": "https://www.dropbox.com/scl/fo/l0fsqcy154neqdf5sa0c9/ANv6igtD147CJqEYCSICktc?rlkey=cgma34euhf6nrrp2z8sihpoy0&dl=0",
    "label": "Catálogo de Camalote (PDF)"
-  }
+  },
+  "contra": "/impresos/breve-90-cuentos-argentinos-contratapa.jpg",
+  "contraMini": "/impresos/breve-90-cuentos-argentinos-contratapa-mini.jpg"
  },
  {
   "id": "antologia-de-terror-conurbano",
   "t": "Antología de terror conurbano",
   "sub": "",
   "ed": "Obrador Editorial Artesanal",
-  "extra": "",
+  "extra": "2.ª edición, noviembre de 2026 · 96 páginas · 100 ejemplares · edición artesanal, sin ISBN",
   "obras": [
    {
     "id": "nadie-la-pinto",
@@ -287,6 +301,8 @@
   "link": {
    "href": "https://www.instagram.com/p/DfHrRPPERil/",
    "label": "Obrador Editorial Artesanal"
-  }
+  },
+  "contra": "/impresos/antologia-de-terror-conurbano-contratapa.jpg",
+  "contraMini": "/impresos/antologia-de-terror-conurbano-contratapa-mini.jpg"
  }
 ]

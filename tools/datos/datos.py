@@ -23,7 +23,7 @@ L = {
  "Montevideo":(-34.90,-56.16,"Uruguay",1),"León (Guanajuato)":(21.12,-101.68,"México",1),
  "Mar del Plata":(-38.00,-57.56,"Argentina",1),"Fonfría (Zamora)":(41.62,-6.13,"España",1),
  "Nueva York":(40.71,-74.01,"Estados Unidos",1),"San Juan":(-31.54,-68.52,"Argentina",1),
- "Resistencia (Chaco)":(-27.45,-58.99,"Argentina",1),"Córdoba (Andalucía)":(37.89,-4.78,"España",1),"Bogotá":(4.71,-74.07,"Colombia",1),"Alcalá de Henares":(40.48,-3.36,"España",1),"Ciudad de México":(19.43,-99.13,"México",1),"Santiago de Chile":(-33.45,-70.67,"Chile",1),"Río Cuarto":(-33.13,-64.35,"Argentina",1),"Tampa":(27.95,-82.46,"Estados Unidos",1),"Cali":(3.45,-76.53,"Colombia",1),
+ "Resistencia (Chaco)":(-27.45,-58.99,"Argentina",1),"Córdoba (Andalucía)":(37.89,-4.78,"España",1),"José León Suárez":(-34.53,-58.58,"Argentina",1),"Bogotá":(4.71,-74.07,"Colombia",1),"Alcalá de Henares":(40.48,-3.36,"España",1),"Ciudad de México":(19.43,-99.13,"México",1),"Santiago de Chile":(-33.45,-70.67,"Chile",1),"Río Cuarto":(-33.13,-64.35,"Argentina",1),"Tampa":(27.95,-82.46,"Estados Unidos",1),"Cali":(3.45,-76.53,"Colombia",1),
  # solo país (centro aproximado)
  "Colombia":(4.6,-74.1,"Colombia",0),"Argentina":(-34.0,-63.0,"Argentina",0),
  "Chile":(-33.4,-70.6,"Chile",0),"México":(23.0,-102.0,"México",0),
@@ -107,7 +107,7 @@ O = [
 ("Pronunciación","Cuento",PU,"Antología","II Concurso de Escritura «Relato Vivo».","Bogotá","Narrativa",0,""),
 ("Una vez","Cuento",PU,"Antología","«90 años de memoria y relatos» · Editorial Una Página Propia.","España","Narrativa",0,""),
 ("La fiesta ajena","Cuento",PU,"Antología","Concurso «22 de junio de 1986» · Revista Meta-Sentidos en juego.","Argentina","Narrativa",0,""),
-("Nadie la pintó","Cuento",PU,"Antología","Antología de terror del conurbano · Obrador Editorial Artesanal.","Argentina","Narrativa",0,""),
+("Nadie la pintó","Cuento",PU,"Antología","Antología de terror del conurbano · Obrador Editorial Artesanal.","José León Suárez","Narrativa",0,""),
 ("El remedio no autorizado","Cuento",PU,"Antología","«Huellas de Mujer 2» · Mujeres para el Diálogo y la Educación.","España","Narrativa",0,""),
 ("Fondeo","Cuento",PU,"Antología","Concurso «Con vista al mar» · Cepes Ediciones.","Mar del Plata","Narrativa",0,""),
 ("El inventario","Microrrelato",PU,"Antología","«Lo hermoso es vivir» · Trazo Lunar Editora.","Córdoba","Narrativa",0,""),
