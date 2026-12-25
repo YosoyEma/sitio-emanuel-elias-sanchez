@@ -47,7 +47,7 @@ O = [
 ("El verde que quedó ciego","Cuento",P1,"1.er premio","Certamen «A la Luz de Rusiñol». Publicado en el diario MÁS.","Aranjuez","Premios",0,""),
 ("Duramen","Haiku y formas breves",PR,"Accésit, tanka","III Certamen «Ávila Vuela» · Feria del Libro de Ávila 2026. Publicado en el libro colectivo.","Ávila","Premios",0,""),
 ("La sombra prohibida","Cuento",P1,"1.er puesto","I Certamen Literario «Letras al Sol» · SADE Delegación Güemes.","Güemes (Salta)","Premios",0,""),
-("Talle único (Alma en Letras)","Poesía",P1,"1.er puesto, poesía","IV Certamen Literario Internacional «Alma en Letras» · Academia Argentina de Literatura Moderna.","Resistencia (Chaco)","Premios",0,""),
+("Talle único (Alma en Letras)","Poesía",P1,"1.er premio","IV Certamen Literario Internacional «Alma en Letras» · Academia Argentina de Literatura Moderna.","Resistencia (Chaco)","Premios",0,""),
 ("Ajo blando","Microrrelato",P1,"1.er premio, microrrelato","V Certamen «El Conde de Casal» · Carcelén. Publicado en el Libro de Fiestas.","Carcelén","Premios",0,""),
 ("A Sotavento","Microrrelato",P1,"Ganador","Certamen Literario Matria · Matria Associació de Dones. Publicado en Canfali Marina Alta.","Dénia","Premios",0,""),
 ("Ceniza de tilo","Cuento",P1,"Ganadora","XIX Concurso de Cuento Breve y Poesía · Biblioteca Popular Alejo Iglesias.","Villa Elisa","Premios",0,""),
