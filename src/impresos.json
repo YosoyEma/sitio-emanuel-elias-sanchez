@@ -408,6 +408,59 @@
   "mini": "/impresos/90-anos-de-memoria-y-relatos-mini.jpg"
  },
  {
+  "id": "huellas-de-mujer-2",
+  "tipo": "antologia",
+  "t": "Huellas de Mujer 2",
+  "sub": "III Certamen de Relatos «Descubre las mujeres en la historia de tu lugar de veraneo»",
+  "ed": "Mujeres para el Diálogo y la Educación",
+  "extra": "2026",
+  "obras": [
+   {
+    "id": "el-remedio-no-autorizado",
+    "pags": "",
+    "imgs": []
+   }
+  ],
+  "tapa": "/impresos/huellas-de-mujer-2.jpg",
+  "mini": "/impresos/huellas-de-mujer-2-mini.jpg"
+ },
+ {
+  "id": "di-lo-que-quieres-decir-2026",
+  "tipo": "antologia",
+  "t": "Di lo que quieres decir 2026",
+  "sub": "antología de siglemas 575",
+  "ed": "Ediciones Scriba NYC",
+  "extra": "2026",
+  "obras": [
+   {
+    "id": "cicatriz-custodio-y-testosterona",
+    "pags": "",
+    "imgs": []
+   }
+  ],
+  "tapa": "/impresos/di-lo-que-quieres-decir-2026.jpg",
+  "mini": "/impresos/di-lo-que-quieres-decir-2026-mini.jpg"
+ },
+ {
+  "id": "narra-karcelona",
+  "tipo": "antologia",
+  "t": "Narra Karcelona",
+  "sub": "antología de relatos, «10 anys revoltant el Palomar»",
+  "ed": "La Cinètika",
+  "extra": "2026 · 164 páginas",
+  "obras": [
+   {
+    "id": "el-curriculum-del-infiltrado",
+    "pags": "56",
+    "imgs": []
+   }
+  ],
+  "tapa": "/impresos/narra-karcelona.jpg",
+  "mini": "/impresos/narra-karcelona-mini.jpg",
+  "contra": "/impresos/narra-karcelona-contratapa.jpg",
+  "contraMini": "/impresos/narra-karcelona-contratapa-mini.jpg"
+ },
+ {
   "id": "explorando-3",
   "tipo": "revista",
   "t": "Explorando Arte y Cultura de Latinoamérica n.º 3",
