@@ -95,7 +95,7 @@ C = {
 "costado": ("I Concurso Nacional de Poesía", "Biblioteca Popular Manuel Belgrano de Pinamar", "2026-06-05", "aviso", "", None),
 "te-lo-digo-con-las-manos": ("11.º Concurso Internacional Versos Compartidos (libro «El Amor»)", "Comunidad Literaria Versos Compartidos", "2026-10-18", "aviso", "", None),
 "cicatriz-custodio-y-testosterona": ("12.º Certamen Internacional de Siglema 575", "Scriba NYC", "2026-08-13", "seleccion", "", None),
-"haiku-hotaru": ("II Certamen de Haiku Hotaru (antología «Flores en la acera»)", "", "2026-10-23", "seleccion", "", None),
+"haiku-hotaru": ("II Certamen de Haiku Hotaru (antología «Flores en la acera»)", "La senda del haiku y Asociación Cultural Yume", "2026-10-23", "seleccion", "", None),
 "el-caldo": ("VI Certamen Literario Poesía Postal (Antología Poesía Postal 2027)", "Almas Viejas Editorial", "2026-05-17", "seleccion", "", None),
 "talle-unico": ("Revista Explorando Arte y Cultura de Latinoamérica", "Fundación Artes Multicap", "", "", "", None),
 "endoparasito": ("PACTUM «War: Post Mortem» y «In Sulfur We Trust»", "", "", "", "", None),

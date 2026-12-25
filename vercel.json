@@ -1,1 +1,17 @@
-{ "cleanUrls": true, "trailingSlash": false }
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/:path(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "sitio-emanuel-elias-sanchez.vercel.app"
+        }
+      ],
+      "destination": "https://yosoyema.vercel.app/:path",
+      "permanent": true
+    }
+  ]
+}

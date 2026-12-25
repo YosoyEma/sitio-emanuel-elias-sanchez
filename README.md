@@ -23,7 +23,8 @@ Sitio estático hecho con Astro 7. Publicado en https://yosoyema.vercel.app (Ver
 - `src/layouts/Base.astro`: cabecera, menú, pie y datos para buscadores, comunes a todas las páginas.
 - `public/`: estilos (`estilo.css`), scripts (`motion.js`, `cubierta.js`), fotos, tapas, certificados, contornos del mapa.
 - `astro.config.mjs` y `public/robots.txt`: la dirección del sitio (`SITE`). Cambiarla en los dos cuando haya dominio propio.
-- `vercel.json`: direcciones limpias, sin `.html`.
+- `vercel.json`: direcciones limpias, sin `.html`, y redirección de la dirección vieja (`sitio-emanuel-elias-sanchez.vercel.app`) a la actual.
+- Las visitas se cuentan con Vercel Web Analytics (`src/layouts/Base.astro`); se ven en el panel de Vercel.
 
 ## Reglas
 - Domicilio, teléfonos y nombres de terceros que salgan de correos no van ni en el sitio ni en el repositorio.

@@ -77,5 +77,11 @@ const ld = jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [];
 </footer>
 {scripts.map((s) => s.src ? <script is:inline src={s.src}></script> : <script is:inline set:html={s.code}></script>)}
 <script is:inline src="/motion.js" defer></script>
+<script>
+  // Estadísticas de visitas (Vercel Web Analytics). Se usa inject() y no el componente de Astro,
+  // porque ese registra las direcciones con ".html".
+  import { inject } from '@vercel/analytics';
+  inject({ framework: 'astro' }, import.meta.env.PUBLIC_VERCEL_OBSERVABILITY_CLIENT_CONFIG);
+</script>
 </body>
 </html>
