@@ -24,7 +24,7 @@ const libros = "<div class=\"books\">\n      <a class=\"book\" href=\"/libros/hi
     <ul>{(IMP as any[]).map((b) => (
       <li>
         <a href={`/obras/${b.obras[0].id}`}><img src={b.mini} alt={`Tapa de ${b.t}`} loading="lazy" width="360" height="520"></a>
-        <b>{b.t}</b>{b.ed && <small>{b.ed}</small>}
+        <b>{b.t}</b>{b.ed && <small>{b.ed}</small>}{b.link && <small><a href={b.link.href} target="_blank" rel="noopener">Sitio de la editorial</a></small>}
         <div class="ob">{b.obras.map((x: any) => <a href={`/obras/${x.id}`}>{T[x.id]}</a>)}</div>
       </li>))}
     </ul>

@@ -19,7 +19,11 @@
    }
   ],
   "tapa": "/impresos/donde-nacen-las-historias.jpg",
-  "mini": "/impresos/donde-nacen-las-historias-mini.jpg"
+  "mini": "/impresos/donde-nacen-las-historias-mini.jpg",
+  "link": {
+   "href": "https://www.artliterum.com/",
+   "label": "Art Literum"
+  }
  },
  {
   "id": "poemas-en-espera",
@@ -30,8 +34,13 @@
   "obras": [
    {
     "id": "tres-haikus-en-poemas-en-espera",
-    "pags": "44–46",
+    "pags": "43–46",
     "imgs": [
+     {
+      "n": 43,
+      "img": "/impresos/poemas-en-espera-p43.jpg",
+      "mini": "/impresos/poemas-en-espera-p43-mini.jpg"
+     },
      {
       "n": 44,
       "img": "/impresos/poemas-en-espera-p44.jpg",
@@ -51,7 +60,11 @@
    }
   ],
   "tapa": "/impresos/poemas-en-espera.jpg",
-  "mini": "/impresos/poemas-en-espera-mini.jpg"
+  "mini": "/impresos/poemas-en-espera-mini.jpg",
+  "link": {
+   "href": "https://puertablanca.com.ar/libros/",
+   "label": "PuertaBlanca"
+  }
  },
  {
   "id": "rumbos-de-papel",
@@ -94,7 +107,11 @@
    }
   ],
   "tapa": "/impresos/rumbos-de-papel.jpg",
-  "mini": "/impresos/rumbos-de-papel-mini.jpg"
+  "mini": "/impresos/rumbos-de-papel-mini.jpg",
+  "link": {
+   "href": "https://puertablanca.com.ar/libros/",
+   "label": "PuertaBlanca"
+  }
  },
  {
   "id": "las-horas-del-alba",
@@ -127,7 +144,11 @@
    }
   ],
   "tapa": "/impresos/las-horas-del-alba.jpg",
-  "mini": "/impresos/las-horas-del-alba-mini.jpg"
+  "mini": "/impresos/las-horas-del-alba-mini.jpg",
+  "link": {
+   "href": "https://lahoradelcuento.ar/antologias/",
+   "label": "La Hora del Cuento"
+  }
  },
  {
   "id": "amores-naufragos",
@@ -160,7 +181,11 @@
    }
   ],
   "tapa": "/impresos/amores-naufragos.jpg",
-  "mini": "/impresos/amores-naufragos-mini.jpg"
+  "mini": "/impresos/amores-naufragos-mini.jpg",
+  "link": {
+   "href": "https://lahoradelcuento.ar/",
+   "label": "La Hora del Cuento"
+  }
  },
  {
   "id": "poemas-para-el-camino",
@@ -187,7 +212,11 @@
    }
   ],
   "tapa": "/impresos/poemas-para-el-camino.jpg",
-  "mini": "/impresos/poemas-para-el-camino-mini.jpg"
+  "mini": "/impresos/poemas-para-el-camino-mini.jpg",
+  "link": {
+   "href": "https://lahoradelcuento.ar/",
+   "label": "La Hora del Cuento"
+  }
  },
  {
   "id": "breve-90-cuentos-argentinos",
@@ -215,7 +244,7 @@
   "id": "antologia-de-terror-conurbano",
   "t": "Antología de terror conurbano",
   "sub": "",
-  "ed": "",
+  "ed": "Obrador Editorial Artesanal",
   "extra": "",
   "obras": [
    {
@@ -246,6 +275,10 @@
    }
   ],
   "tapa": "/impresos/antologia-de-terror-conurbano.jpg",
-  "mini": "/impresos/antologia-de-terror-conurbano-mini.jpg"
+  "mini": "/impresos/antologia-de-terror-conurbano-mini.jpg",
+  "link": {
+   "href": "https://www.instagram.com/p/DfHrRPPERil/",
+   "label": "Obrador Editorial Artesanal"
+  }
  }
 ]
