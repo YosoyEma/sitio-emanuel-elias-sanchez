@@ -129,7 +129,7 @@ O = [
 ("Cicatriz, Custodio y Testosterona","Haiku y formas breves",PU,"Antología","12.º Certamen de Siglema 575 · Scriba NYC.","Nueva York","Poesía",0,""),
 ("Haiku (Hotaru)","Haiku y formas breves",PU,"Antología","«Flores en la acera» · II Certamen de Haiku Hotaru.","Córdoba (Andalucía)","Poesía",0,""),
 ("El caldo","Poesía",PU,"Antología","Antología Poesía Postal 2027 · Almas Viejas Editorial.","Chihuahua","Poesía",0,""),
-("Talle único","Poesía",PU,"Revista","Revista Explorando Arte y Cultura de Latinoamérica.","Cali","Poesía",0,""),
+("Talle único","Poesía",PU,"Revista","Revista Explorando Arte y Cultura de Latinoamérica n.º 3.","Cali","Poesía",0,""),
 ("Endoparásito","Poesía",PU,"Revista","PACTUM «War: Post Mortem» y «In Sulfur We Trust».","Ciudad de México","Poesía",0,"https://www.calameo.com/read/007505240a6a26b5a68f7"),
 ("El cuerpo no distingue","Poesía",PU,"Revista","PACTUM «Fleshunger».","Ciudad de México","Poesía",0,"https://www.calameo.com/read/007505240d6ae926e9f46"),
 ("Aura","Poesía",PU,"Revista","Revista Cuerpescritura n.º 5 · Universidad Nacional de San Juan.","San Juan","Poesía",0,""),
