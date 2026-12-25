@@ -66,7 +66,7 @@ C = {
 "sin-figura": ("Gaceta Queer n.º 13", "", "", "", "", None),
 "memoria-muscular": ("PACTUM «Fleshunger»", "", "", "", "", None),
 "latencia": ("PACTUM «War: Post Mortem»", "", "", "", "", None),
-"las-mujeres-que-no-lloraban": ("Revista Integración", "Asociación Peruano China", "", "", "", None),
+"las-mujeres-que-no-lloraban": ("IV Concurso de Cuentos de la APCH", "Asociación Peruano China", "2026-09-07", "fallo", "", None),
 "nunca-olvides-que-no-fue-debilidad": ("11.º Concurso Internacional Versos Compartidos (libro «Nunca olvides»)", "Comunidad Literaria Versos Compartidos", "2026-10-18", "aviso", "", None),
 "el-vuelto-exacto": ("Antología «Las horas del alba»", "La Hora del Cuento", "2026-08-31", "seleccion", "", None),
 "cinco-y-cuarenta": ("Antología «Pequeñas anomalías»", "La Hora del Cuento", "2026-11-20", "seleccion", "", None),

@@ -98,7 +98,7 @@ O = [
 ("Sin figura","Cuento",PU,"Revista","Gaceta Queer n.º 13.","Ciudad de México","Narrativa",0,""),
 ("Memoria muscular","Cuento",PU,"Revista","PACTUM «Fleshunger».","Ciudad de México","Narrativa",0,"https://www.calameo.com/read/007505240d6ae926e9f46"),
 ("Latencia","Cuento",PU,"Revista","PACTUM «War: Post Mortem». Firmado como Cyber Náufrago.","Ciudad de México","Narrativa",CN,"https://www.calameo.com/read/007505240a6a26b5a68f7"),
-("Las mujeres que no lloraban","Cuento",PU,"Revista","Revista Integración · Asociación Peruano China.","Lima","Narrativa",0,""),
+("Las mujeres que no lloraban","Cuento",ME,"Mención honrosa","IV Concurso de Cuentos de la Asociación Peruano China (APCH).","Lima","Premios",0,""),
 ("En cómodas cuotas","Cuento",PU,"Revista","Revista Periferias n.º IV, convocatoria «Imaginar desde los márgenes».","Brasil","Narrativa",0,""),
 ("Nunca olvides que no fue debilidad","Otras formas",PU,"Antología","11.º Concurso Internacional Versos Compartidos, libro «Nunca Olvides».","Montevideo","Narrativa",0,""),
 ("El vuelto exacto","Cuento",PU,"Antología","«Las horas del alba» · La Hora del Cuento.","Río Cuarto","Narrativa",0,""),
