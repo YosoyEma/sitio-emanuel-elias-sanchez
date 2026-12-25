@@ -5,11 +5,11 @@ Sitio estático hecho con Astro 7. Publicado en https://yosoyema.vercel.app (Ver
 ## Comandos
 - `npm install` (o `npm ci`): instala las dependencias.
 - `npm run dev`: abre el sitio en la computadora para probarlo.
-- `npm run build`: arma el sitio final en `dist/` (118 páginas).
+- `npm run build`: arma el sitio final en `dist/` (121 páginas).
 - `python3 tools/datos/datos.py`: regenera la base de obras (ver abajo).
 
 ## Dónde está cada cosa
-- `src/obras.json` y `public/obras.json`: la base de obras (104). Las genera `tools/datos/datos.py`; el campo `cert` lleva `/` adelante.
+- `src/obras.json` y `public/obras.json`: la base de obras (107). Las genera `tools/datos/datos.py`; el campo `cert` lleva `/` adelante.
 - `tools/datos/`: lo que arma la base.
   - `datos.py`: obras, lugares, géneros y reconocimientos.
   - `picks.py`: el fragmento de cada obra.

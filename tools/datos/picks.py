@@ -126,6 +126,9 @@ add("Costado",N+"costado.txt","""Hay palabras que nunca circularon
 entre los dos metros de ese colchón:
 frío. Dame. Quedate.""")
 add("El inventario",N+"el_inventario.txt","""Los objetos de los muertos pesan distinto. No más, no menos. Distinto. Como si todavía estuvieran esperando que alguien los moviera de lugar.""")
+add("Lo que aprendió a no decir",N+"lo_que_aprendio_a_no_decir.txt","""Aprendió a no decir que quería quedarse. Lo aprendió en un andén, con cuarenta años y una valija chica.""")
+add("Fe de erratas (Trazo Lunar)",N+"fe_de_erratas_trazo_lunar.txt","""—Hace nueve años que no me llaman —dice—. Mire esa coma. Daniel nunca supo poner una.""")
+add("Talle único (Alma en Letras)",N+"talle_unico_alma_en_letras.txt","""La nuca conoce el borde antes que la mano: un hilo blanco, apenas visible.""")
 add("Punto y raya",N+"punto_y_raya.txt","""Sus dedos encuentran la tecla sin dudar, con una exactitud que no tenía un minuto antes para abrocharse el abrigo.""")
 add("El cuerpo no distingue",N+"el_cuerpo_no_distingue.txt","""Yo lo llamo de la manera más simple:
 mi cuerpo puso mi nombre
@@ -182,7 +185,7 @@ add("Trenza torcida",N+"trenza_torcida_con_o_sin_laurel.txt","""Estudia la trenz
 
 —Es perfecta —dice.""")
 add("Con o sin laurel",N+"trenza_torcida_con_o_sin_laurel.txt","""Cuando lavamos los platos, pongo dos hojas de laurel en el guiso que sobró.""")
-add("El curriculum del infiltrado",N+"el_curriculum_del_infiltrado.txt","""El manual dice perfil de cobertura. No dice nada sobre lo que pasa cuando el perfil empieza a tener hambre, a tener frío, a tener opiniones sobre la música que ponen los viernes en el patio.""")
+add("El currículum del infiltrado",N+"el_curriculum_del_infiltrado.txt","""El manual dice perfil de cobertura. No dice nada sobre lo que pasa cuando el perfil empieza a tener hambre, a tener frío, a tener opiniones sobre la música que ponen los viernes en el patio.""")
 add("El jardín de las plantas sin nombre",N+"el_jardin_de_las_plantas_sin_nombre.txt","""El jardín es como un cementerio al revés, ponele. Crecen cosas en lugar de pudrirse.""")
 add("Memoria muscular",N+"memoria_muscular.txt","""Con el tiempo aprendió a distinguir el sabor de una derrota por descuido del sabor de una derrota por cansancio: la tinta más fresca sabía distinto cuando la mano había temblado al anotar.""")
 add("Una vez",N+"una_vez.txt","""Mi madre nos metió adentro. A mí y a mis hermanos. Nos metió debajo de la cama y nos dijo que contáramos hasta mil sin parar.
