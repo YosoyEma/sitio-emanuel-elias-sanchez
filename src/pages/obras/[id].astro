@@ -151,7 +151,7 @@ d.addEventListener('close',()=>{im.removeAttribute('src');if(back)back.focus()})
         <dt>Género</dt><dd>{o.g}</dd>
       </dl>
       {o.lat != null && <div class="map" role="img" aria-label={`Ubicación: ${where(o)}`}>
-        <img src="/mapa-chico.svg" alt="" width={W} height={H} loading="lazy">
+        <img src="/mapa-chico.svg" alt="" width={W} height={H}>
         <svg viewBox={`0 0 ${W} ${H}`} aria-hidden="true" class={nivel}><circle cx={px} cy={py} r="7" fill="var(--bg)" fill-opacity=".6" stroke="currentColor" stroke-width="1.4" stroke-dasharray={o.preciso ? undefined : '2.8 2.3'} /><circle cx={px} cy={py} r="2.3" fill="currentColor" /></svg>
       </div>}
     </aside>
