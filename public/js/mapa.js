@@ -1,6 +1,5 @@
 {
 const $=s=>document.querySelector(s);
-const GEN=['Libro de relatos','Novela','Poemario','Cuento','Microrrelato','Poesía','Haiku y formas breves','Otras formas'];
 const NIV=['Primer premio','Premio','Mención','Finalista','Publicación'];
 const RANK={'Primer premio':0,'Premio':1,'Mención':1,'Finalista':1,'Publicación':2};
 let O=[],G=null,GEO=null,VIEW='globo',S={g:[],n:[],p:'',q:'',cn:false,lee:false,y:'',ord:'r',place:'',sel:'',todas:false};
@@ -107,8 +106,7 @@ function select(id){
   render();
 }
 
-function chips(box,vals,arr){
-  $(box).insertAdjacentHTML('beforeend',vals.map(v=>`<button class="chip" type="button" aria-pressed="false" data-v="${esc(v)}">${esc(v)}</button>`).join(''));
+function chips(box,arr){
   $(box).addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const v=b.dataset.v,a=S[arr],i=a.indexOf(v);i<0?a.push(v):a.splice(i,1);b.setAttribute('aria-pressed',i<0);render()});
 }
 
@@ -223,15 +221,11 @@ function boot(){
   $('#flimpia').onclick=()=>{Object.assign(S,{g:[],n:[],p:'',q:'',cn:false,lee:false,y:'',ord:'r',place:'',todas:false});controles();render()};
   $('#mas').onclick=()=>{const i=CORTA;S.todas=true;render();$('#list').children[i]?.querySelector('button').focus({preventScroll:true})};
   movil.addEventListener('change',render);
-  chips('#fg',GEN,'g');chips('#fn',NIV,'n');
-  const ps=[...new Set(O.map(o=>o.pais))].filter(p=>p!=='Sin dato').sort((a,b)=>a.localeCompare(b,'es'));
-  $('#fp').insertAdjacentHTML('beforeend',ps.map(p=>`<option>${esc(p)}</option>`).join('')+'<option value="Sin dato">Sin lugar declarado</option>');
+  chips('#fg','g');chips('#fn','n');
   $('#fp').onchange=e=>{S.p=e.target.value;S.place='';render()};
   $('#fq').oninput=e=>{S.q=e.target.value.trim();render()};
   $('#fc').onclick=e=>{S.cn=!S.cn;e.target.setAttribute('aria-pressed',S.cn);render()};
   $('#fl').onclick=e=>{S.lee=!S.lee;e.target.setAttribute('aria-pressed',S.lee);render()};
-  const ys=[...new Set(O.map(o=>o.anio))].sort((a,b)=>b-a);
-  $('#fy').insertAdjacentHTML('beforeend',ys.map(y=>`<option>${y}</option>`).join(''));
   $('#fy').onchange=e=>{S.y=e.target.value;render()};
   $('#fo').onchange=e=>{S.ord=e.target.value;render()};
   /* Al volver desde una obra (atrás), los filtros quedan como estaban */
@@ -253,5 +247,5 @@ function boot(){
 }
 
 const MESC=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
-Promise.all([fetch('/obras.json').then(r=>r.json()),fetch('/paises.json').then(r=>r.json()).catch(()=>null)]).then(([d,g])=>{O=d;GEO=g;boot()}).catch(()=>{$('#list').innerHTML='<li class="empty">No se pudieron cargar los datos.</li>'});
+Promise.all([fetch('/obras.json').then(r=>r.json()),fetch('/paises.json').then(r=>r.json()).catch(()=>null)]).then(([d,g])=>{O=d;GEO=g;boot()}).catch(()=>{}); /* Si los datos no cargan, queda la lista que ya viene escrita en la página */
 }

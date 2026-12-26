@@ -15,6 +15,12 @@ import '@fontsource/jetbrains-mono/latin-ext-400.css';
 import '@fontsource/jetbrains-mono/latin-500.css';
 import '@fontsource/jetbrains-mono/latin-ext-500.css';
 
+// Las letras que usan todas las páginas se piden primero: así el texto no se corre al cambiar de tipografía
+import serif from '@fontsource/source-serif-4/files/source-serif-4-latin-400-normal.woff2?url';
+import titulos from '@fontsource/source-serif-4/files/source-serif-4-latin-500-normal.woff2?url';
+import cursiva from '@fontsource/source-serif-4/files/source-serif-4-latin-400-italic.woff2?url';
+import mono from '@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2?url';
+
 import Marca from '../components/Marca.astro';
 
 interface Props {
@@ -27,7 +33,7 @@ interface Props {
   contact?: boolean;       // correo e Instagram en el pie
   foot?: string;           // líneas propias del pie
   jsonld?: object | object[];
-  scripts?: { src?: string; code?: string }[];
+  scripts?: string[];      // archivos de public/js/ y public/vendor/
   ogImage?: string;
 }
 const { title, description, path, css = '', bodyClass, dupBrand = false, contact = true, foot = '', jsonld, scripts = [], ogImage = '/fotos/og.jpg' } = Astro.props;
@@ -38,13 +44,13 @@ const NAV = [
   ['/cyber-naufrago', 'Cyber Náufrago'], ['/leer', 'Leer en línea'], ['/novedades', 'Novedades'],
 ];
 const current = (href: string) => href === '/' ? path === '/' : (path === href || path.startsWith(href + '/'));
-const usaEsc = scripts.some((s) => s.src === '/cubierta.js' || s.code?.includes('esc('));
 const ld = jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [];
 ---
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
+{/* Único script escrito en la página: vercel.json lo autoriza por su huella. Si cambia una letra, hay que recalcularla (README). */}
 <script is:inline>document.documentElement.classList.add('js')</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title>
@@ -61,6 +67,7 @@ const ld = jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [];
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+{[serif, titulos, cursiva, mono].map((f) => <link rel="preload" href={f} as="font" type="font/woff2" crossorigin>)}
 <link rel="stylesheet" href="/estilo.css">
 {css && <style is:inline set:html={css}></style>}
 {ld.map((o) => <script type="application/ld+json" is:inline set:html={JSON.stringify(o)}></script>)}
@@ -88,9 +95,8 @@ const ld = jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [];
     </ul>
   </div>
 </footer>
-{usaEsc && <script is:inline src="/comun.js"></script>}
-{scripts.map((s) => s.src ? <script is:inline src={s.src}></script> : <script is:inline set:html={s.code}></script>)}
-<script is:inline src="/motion.js" defer></script>
+{scripts.map((src) => <script is:inline src={src}></script>)}
+<script is:inline src="/js/motion.js" defer></script>
 <script>
   // Estadísticas de visitas (Vercel Web Analytics). Se usa inject() y no el componente de Astro,
   // porque ese registra las direcciones con ".html".

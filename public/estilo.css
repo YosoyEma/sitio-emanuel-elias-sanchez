@@ -106,3 +106,6 @@ main:focus{outline:none}
 .xa{display:inline-block;margin-left:.15em;font-size:.9em;text-decoration:none}
 /* Si el título de la página ya es el nombre, en la cabecera va solo el logo */
 .nav .home.dup .autor{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* Sin JavaScript: se ve todo el contenido y se ocultan los controles que no funcionarían */
+html:not(.js) :is(.bar,.desp,.todos,.rail,.where,.filters,#stage,.cp){display:none!important}
+html:not(.js) .month ol[hidden]{display:block!important}
