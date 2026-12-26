@@ -87,7 +87,7 @@ function render(){
   L.innerHTML=(corta?vis.slice(0,CORTA):vis).map(o=>`<li class="${o.id===S.sel?'on':''}" id="o-${o.id}">
     <button type="button" data-id="${o.id}" aria-expanded="${o.id===S.sel}">
       <span class="dot" style="background:${col(RANK[o.n])}"></span>
-      <span class="t"${o.lang?` lang="${o.lang}"`:''}>${esc(o.t)}</span><span class="w">${esc(o.r)}</span>
+      <span class="t"${o.lang?` lang="${o.lang}"`:''}>${esc(o.t)}</span><span class="w${o.r.length>16?' largo':''}">${esc(o.r)}</span>
       <span class="m">${esc(o.g)} · ${esc(where(o))}</span>
     </button>${o.id===S.sel?card(o):''}</li>`).join('');
   const on=L.querySelector('li.on');if(on)on.scrollIntoView({block:'nearest'});
@@ -239,7 +239,7 @@ function boot(){
   let v='';try{v=localStorage.getItem('mapa-vista')||''}catch(e){}
   const qv=new URLSearchParams(location.search).get('vista');if(qv==='plano'||qv==='globo')v=qv;
   if(!window.Globe)v='plano';
-  VIEW=v||(matchMedia('(max-width:820px)').matches?'plano':'globo');
+  VIEW=v||'globo';
   $('#globe').hidden=VIEW!=='globo';$('#flat').hidden=VIEW!=='plano';$('#stage').classList.toggle('plano',VIEW==='plano');flatGestures();document.querySelectorAll('#view button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===VIEW));
   if(VIEW==='globo')initGlobe();
   const h=location.hash.slice(1);if(h&&O.some(o=>o.id===h))select(h);else render();

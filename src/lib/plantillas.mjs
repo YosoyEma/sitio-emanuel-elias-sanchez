@@ -185,7 +185,7 @@ export function mapa() {
     list: [...O].sort((a, b) => NIV.indexOf(a.n) - NIV.indexOf(b.n)).map((o) => `<li id="o-${o.id}">
     <a class="f" href="${href(o.id)}">
       <span class="dot" style="background:var(${COL[NV(o.n)]})"></span>
-      <span class="t"${LANG(o)}>${esc(o.t)}</span><span class="w">${esc(o.r)}</span>
+      <span class="t"${LANG(o)}>${esc(o.t)}</span><span class="w${o.r.length > 16 ? ' largo' : ''}">${esc(o.r)}</span>
       <span class="m">${esc(o.g)} · ${esc(where(o))}</span>
     </a></li>`).join(''),
   };
