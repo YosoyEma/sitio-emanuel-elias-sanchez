@@ -20,8 +20,11 @@ Sitio estático hecho con Astro 7. Publicado en https://yosoyema.vercel.app (Ver
 - `src/pages/obras/[id].astro`: molde de la página de cada obra (`/obras/ajo-blando`), con el bloque «Edición impresa» y el visor de tapas y páginas.
 - `src/pages/libros.astro` y `src/pages/libros/*.astro`: la página de Publicaciones (con «En antologías» y «En revistas», que salen de `src/impresos.json`) y una por libro.
 - `src/pages/prensa.astro`: bios para copiar y las cuatro fotos de Luis Quiroz en alta.
+- `src/lib/`: `relacionadas.mjs` (obras relacionadas de cada ficha), `minimapa.mjs` (mapa chico, dibujado al armar el sitio en `/mapa-chico.svg`) y `texto.mjs` (espacios que no se cortan).
 - `src/layouts/Base.astro`: cabecera, menú, pie y datos para buscadores, comunes a todas las páginas.
 - `public/`: estilos (`estilo.css`), scripts (`motion.js`, `cubierta.js`), fotos, tapas, certificados, contornos del mapa.
+- `public/vendor/`: librerías del globo y del mapa plano, alojadas en el sitio, con sus licencias.
+- Colores de los reconocimientos (`--n1`, `--n2`, `--n3` en `estilo.css`): ámbar, primer premio; verde agua, premio, mención o final; gris, publicación.
 - `astro.config.mjs` y `public/robots.txt`: la dirección del sitio (`SITE`). Cambiarla en los dos cuando haya dominio propio.
 - `vercel.json`: direcciones limpias, sin `.html`, y redirección de la dirección vieja (`sitio-emanuel-elias-sanchez.vercel.app`) a la actual.
 - Las visitas se cuentan con Vercel Web Analytics (`src/layouts/Base.astro`); se ven en el panel de Vercel.

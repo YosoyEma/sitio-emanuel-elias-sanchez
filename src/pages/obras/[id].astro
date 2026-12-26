@@ -3,6 +3,9 @@
 import Base from '../../layouts/Base.astro';
 import O from '../../obras.json';
 import IMP from '../../impresos.json';
+import { fino, junta } from '../../lib/texto.mjs';
+import { relacionadas, ciclo } from '../../lib/relacionadas.mjs';
+import { punto, W, H } from '../../lib/minimapa.mjs';
 
 const LIBROS: Record<string, string> = {
   'hijos-de-algo': '/libros/hijos-de-algo',
@@ -20,10 +23,9 @@ const FT: Record<string, string> = { fallo: 'Fallo', aviso: 'Resultado', selecci
 const MES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const fecha = (f: string) => { const [a, m, d] = f.split('-').map(Number); return `${d} de ${MES[m - 1]} de ${a}`; };
 const where = (x: any) => x.lugar ? x.lugar + (x.lugar.includes(x.pais) ? '' : ', ' + x.pais) : (x.pais === 'Sin dato' ? 'Lugar sin dato' : x.pais + ' (sin ciudad declarada)');
-// Firmadas como Cyber Náufrago, pero ajenas a la historia del ciclo
-const FIRMA = new Set(['latencia', 'endoparasito']);
-const ciclo = (x: any) => x.cn && !FIRMA.has(x.id);
-const rel = (O as any[]).filter((x) => x.id !== o.id && (ciclo(o) ? ciclo(x) : (x.cer === o.cer || (x.pais === o.pais && x.g === o.g)))).slice(0, 4);
+const rel = relacionadas(o.id) as any[];
+const nivel = o.n === 'Primer premio' ? 'n1' : o.n === 'Publicación' ? 'n3' : 'n2';
+const [px, py] = o.lat != null ? punto(o.lon, o.lat) : [0, 0];
 const href = (x: any) => LIBROS[x.id] || `/obras/${x.id}`;
 const lang = o.lang || undefined;
 const imps = (IMP as any[]).filter((b) => b.obras.some((x: any) => x.id === o.id)).map((imp) => ({ imp, impo: imp.obras.find((x: any) => x.id === o.id) }));
@@ -43,8 +45,8 @@ const css = `
 .facts{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 16px;font-size:15px;border-top:1px solid var(--line);padding-top:16px}
 .facts dt{color:var(--mute)}
 .facts dd{margin:0}
-.map{margin-top:22px;aspect-ratio:2/1;padding:6px;border:1px solid var(--line);border-radius:2px;background:var(--bg);position:relative;overflow:hidden}
-.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map{margin-top:22px;aspect-ratio:3/2;border:1px solid var(--line);border-radius:2px;background:var(--bg);position:relative;overflow:hidden}
+.map svg,.map img{position:absolute;inset:0;width:100%;height:100%;display:block}
 .back{display:inline-block;margin-top:30px;font-size:15px}
 .rel{padding:34px 0 0;border-top:1px solid var(--line);margin-top:40px}
 .rel h2{font-size:26px;margin-bottom:16px}
@@ -81,11 +83,7 @@ const css = `
 .lb .nx{right:12px;top:50%;transform:translateY(-50%)}
 .lb .cap{position:absolute;left:0;right:0;bottom:14px;text-align:center;font:13px/1.4 var(--mono);color:var(--mute)}
 @media(max-width:600px){.lb-f{padding:52px 8px 64px}.lb .pv,.lb .nx{top:auto;bottom:8px;transform:none}.lb .cap{bottom:22px}}`;
-const mapa = `
-{const el=document.getElementById('mm');if(el){const lon=+el.dataset.lon,lat=+el.dataset.lat,pre=el.dataset.pre==='1';
-const P=([a,b])=>(a+180).toFixed(1)+','+(90-b).toFixed(1);
-fetch('/paises.json').then(r=>r.json()).then(g=>{let d='';for(const f of g.features){const q=f.geometry;if(!q)continue;const ps=q.type==='Polygon'?[q.coordinates]:q.coordinates;for(const p of ps)for(const r of p)d+='M'+r.map(P).join('L')+'Z'}
-const x=lon+180,y=90-lat;el.innerHTML='<svg viewBox="0 0 360 180" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path d="'+d+'" fill="none" stroke="var(--land)" stroke-width=".35"/><circle cx="'+x+'" cy="'+y+'" r="6" fill="var(--bg)" fill-opacity=".6" stroke="var(--acc)" stroke-width="1.2"'+(pre?'':' stroke-dasharray="2.4 2"')+'/><circle cx="'+x+'" cy="'+y+'" r="2" fill="var(--acc)"/></svg>'}).catch(()=>{})}}
+const guion = `
 /* El enlace de volver lleva a la sección de la que se vino; entre fichas se recuerda la primera */
 {const b=document.querySelector('.back');if(b){const S={'/':'Volver al inicio','/libros':'Volver a Publicaciones','/libros/sector-de-solo-lectura':'Volver a Sector de sólo lectura','/leer':'Volver a Leer en línea','/novedades':'Volver a Novedades','/cyber-naufrago':'Volver a Cyber Náufrago','/autor':'Volver a Autor','/notas':'Volver a Notas','/prensa':'Volver a Prensa','/mapa':'Volver al mapa de obra'};
 let ref='';try{const u=new URL(document.referrer);if(u.origin===location.origin)ref=u.pathname.replace(/\\.html$/,'').replace(/^\\/index$/,'/')}catch(e){}
@@ -109,13 +107,13 @@ d.addEventListener('close',()=>{im.removeAttribute('src');if(back)back.focus()})
 {libro ? (
 <html lang="es"><head><meta charset="utf-8"><meta http-equiv="refresh" content={`0; url=${libro}`}><link rel="canonical" href={libro}><title>{o.t}</title></head><body><p><a href={libro}>{o.t}</a></p></body></html>
 ) : (
-<Base title={`${o.t} · Emanuel Elías Sánchez`} description={desc} path={`/obras/${o.id}`} css={css} jsonld={jsonld} scripts={[{ code: mapa }]}>
+<Base title={`${o.t} · Emanuel Elías Sánchez`} description={desc} path={`/obras/${o.id}`} css={css} jsonld={jsonld} scripts={[{ code: guion }]}>
 <main class="wrap" id="main" tabindex="-1">
   <article class="ob">
     <div>
       <p class="eyebrow">{o.g}{o.cn && <> · <a href="/cyber-naufrago">{ciclo(o) ? 'Ciclo Cyber Náufrago' : 'Firmado como Cyber Náufrago'}</a></>}</p>
       <h1 lang={lang}>{o.t}</h1>
-      <p class="rec"><span class="k">{o.r}</span> · {o.anio}</p>
+      <p class="rec"><span class:list={["k", nivel]}>{o.r}</span> · {o.anio}</p>
       {o.frag && <blockquote class="frag" lang={lang}>{o.frag}</blockquote>}
       <div class="links">
         {o.url && <a class="btn" href={o.url} target="_blank" rel="noopener">{LBL[o.ut] || 'Ver enlace'} ↗</a>}
@@ -131,9 +129,9 @@ d.addEventListener('close',()=>{im.removeAttribute('src');if(back)back.focus()})
             {imp.contra && <div><a href={imp.contra} data-lb={`Contratapa de ${imp.t}`}><img src={imp.contraMini} alt={`Contratapa de ${imp.t}`} loading="lazy" width="360" height="520"></a><span>Contratapa</span></div>}
           </div>
           <div>
-            <p class="imp-t"><i>{imp.t}</i></p>
-            <p class="imp-m">{[imp.sub, imp.ed, impo.pags && (impo.pags.includes('–') ? 'pp. ' : 'p. ') + impo.pags].filter(Boolean).join(' · ')}</p>
-            {imp.extra && <p class="imp-m">{imp.extra}</p>}
+            <p class="imp-t"><i>{fino(imp.t)}</i></p>
+            <p class="imp-m">{junta([imp.sub, imp.ed, impo.pags && (impo.pags.includes('–') ? 'pp. ' : 'p. ') + impo.pags])}</p>
+            {imp.extra && <p class="imp-m">{fino(imp.extra)}</p>}
             {imp.nota && <p class="imp-m">{imp.nota}</p>}
             {imp.link && <p class="imp-m"><a href={imp.link.href} target="_blank" rel="noopener">Ver en {imp.link.label}</a>{imp.link2 && <> · <a href={imp.link2.href} target="_blank" rel="noopener">{imp.link2.label}</a></>}</p>}
             {impo.imgs.length > 0 && <ul class="pgs">{impo.imgs.map((i: any) => <li><a href={i.img} data-lb={`Página ${i.n} de ${imp.t}`}><img src={i.mini} alt={`Página ${i.n} de ${imp.t}`} loading="lazy"></a><span>p. {i.n}</span></li>)}</ul>}
@@ -145,20 +143,23 @@ d.addEventListener('close',()=>{im.removeAttribute('src');if(back)back.focus()})
     <aside>
       <dl class="facts">
         <dt>Reconocimiento</dt><dd>{o.r}</dd>
-        <dt>{o.r === 'Revista' ? 'Publicación' : 'Certamen'}</dt><dd>{o.cer}</dd>
+        <dt>{o.r === 'Revista' ? 'Publicación' : 'Certamen'}</dt><dd>{fino(o.cer)}</dd>
         {o.inst && <><dt>Organiza</dt><dd>{o.inst}</dd></>}
         {o.ff ? <><dt>{FT[o.ft]}</dt><dd>{fecha(o.ff)}</dd></> : <><dt>Año</dt><dd>{o.anio}</dd></>}
         {o.part && <><dt>Participación</dt><dd>{o.part}</dd></>}
         <dt>Lugar</dt><dd>{where(o)}{o.ded && ' · ubicación deducida'}</dd>
         <dt>Género</dt><dd>{o.g}</dd>
       </dl>
-      {o.lat != null && <div class="map" id="mm" data-lon={o.lon} data-lat={o.lat} data-pre={o.preciso ? '1' : '0'} role="img" aria-label={`Ubicación: ${where(o)}`}></div>}
+      {o.lat != null && <div class="map" role="img" aria-label={`Ubicación: ${where(o)}`}>
+        <img src="/mapa-chico.svg" alt="" width={W} height={H} loading="lazy">
+        <svg viewBox={`0 0 ${W} ${H}`} aria-hidden="true" class={nivel}><circle cx={px} cy={py} r="7" fill="var(--bg)" fill-opacity=".6" stroke="currentColor" stroke-width="1.4" stroke-dasharray={o.preciso ? undefined : '2.8 2.3'} /><circle cx={px} cy={py} r="2.3" fill="currentColor" /></svg>
+      </div>}
     </aside>
   </article>
   {rel.length > 0 && (
   <section class="rel" aria-labelledby="h-rel">
     <h2 id="h-rel">{ciclo(o) ? 'Más del ciclo Cyber Náufrago' : 'Obras relacionadas'}</h2>
-    <ul>{rel.map((x: any) => <li><a href={href(x)}><b lang={x.lang || undefined}>{x.t}</b><span>{x.r} · {x.lugar || x.pais}</span></a></li>)}</ul>
+    <ul>{rel.map((x: any) => <li><a href={href(x)}><b lang={x.lang || undefined}>{x.t}</b><span>{junta([x.r, x.lugar || (x.pais === 'Sin dato' ? '' : x.pais)])}</span></a></li>)}</ul>
   </section>)}
 </main>
 </Base>
