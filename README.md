@@ -20,6 +20,7 @@ Sitio estático hecho con Astro 7. Publicado en https://yosoyema.vercel.app (Ver
 - `src/pages/obras/[id].astro`: molde de la página de cada obra (`/obras/ajo-blando`), con el fragmento, los datos, el bloque de la publicación a todo el ancho y el visor de tapas y páginas.
 - `src/pages/libros.astro` y `src/pages/libros/*.astro`: la página de Publicaciones (con «En antologías» y «En revistas», que salen de `src/impresos.json`) y una por libro.
 - `src/pages/prensa.astro`: bios para copiar y las cuatro fotos de Luis Quiroz en alta.
+- `src/lib/mapa.cliente.js` y `src/lib/novedades.cliente.js`: los scripts del Mapa y de Novedades (se insertan en la página al armarla).
 - `src/lib/`: `relacionadas.mjs` (obras relacionadas de cada ficha), `minimapa.mjs` (mapa chico, dibujado al armar el sitio en `/mapa-chico.svg`) y `texto.mjs` (espacios que no se cortan).
 - `src/layouts/Base.astro`: cabecera, menú, pie y datos para buscadores, comunes a todas las páginas.
 - `public/`: estilos (`estilo.css`), scripts (`motion.js`, `cubierta.js`), fotos, tapas, certificados, contornos del mapa.
