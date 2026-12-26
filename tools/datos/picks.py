@@ -251,7 +251,7 @@ Es un bloque financiero imposible de partir,
 un bien común que se niega a la mitad.""")
 add("Siete días para no ser lobizón",T+"lobizon.txt","""Yo conté con los dedos debajo del banco. Agustín, Nicolás, Joaquín, Thiago, Benicio, Santino. Me sobraba un dedo. Era yo.""")
 add("Sector de sólo lectura",T+"sector.txt","""—¿Limpiarle el ruido? —dice—. El ruido es el viento de esa playa. Es ese día. Si le sacás el viento, deja de ser ella hablándome desde ahí y pasa a ser cualquiera leyendo lo que ella dijo.""")
-add("Hijos de algo",T+"hijos_final.txt","""Las alarmas empezaron cuando Valentina tenía cuatro años. Primero en el celular, luego en papel, luego de nuevo en el celular cuando perdió el papel. No son alarmas para recordar algo. Son alarmas para ver si sigue ahí.""")
+add("Hijos de algo",T+"hijos_final.txt","""Valentina me pidió hoy que le enseñe a manejar cuando cumpla quince. Le dije que sí. Me preguntó si para entonces todavía iba a querer. No supe qué responderle.""")
 add("La daga de Tugia",T+"tugia.txt","""—Te odio —le susurró al meteorito—. Te odio porque eres perfecto y yo no sé hablar tu idioma. Te odio porque eres de otro mundo y yo estoy atrapada en este.""")
 add("El cuerpo se acuerda",B+"el-cuerpo-se-acuerda.txt","""La mujer no la suelta ni corrige nada:
 la lleva igual, firme, con la mano justa en la espalda,
