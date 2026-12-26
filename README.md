@@ -17,12 +17,13 @@ Sitio estático hecho con Astro 7. Publicado en https://yosoyema.vercel.app (Ver
   - `certificados.tsv`: qué ficha muestra «Ver el certificado».
   - `certamenes.py`: certamen, institución, fecha del resultado y participación pública. La columna de cifras que solo figuran en correos va vacía: el repositorio es público.
 - `src/impresos.json`: las antologías impresas (tapa, contratapa, editorial, datos legales, páginas por obra, enlaces). Imágenes en `public/impresos/`.
-- `src/pages/obras/[id].astro`: molde de la página de cada obra (`/obras/ajo-blando`), con el bloque «Edición impresa» y el visor de tapas y páginas.
+- `src/pages/obras/[id].astro`: molde de la página de cada obra (`/obras/ajo-blando`), con el fragmento, los datos, el bloque de la publicación a todo el ancho y el visor de tapas y páginas.
 - `src/pages/libros.astro` y `src/pages/libros/*.astro`: la página de Publicaciones (con «En antologías» y «En revistas», que salen de `src/impresos.json`) y una por libro.
 - `src/pages/prensa.astro`: bios para copiar y las cuatro fotos de Luis Quiroz en alta.
 - `src/lib/`: `relacionadas.mjs` (obras relacionadas de cada ficha), `minimapa.mjs` (mapa chico, dibujado al armar el sitio en `/mapa-chico.svg`) y `texto.mjs` (espacios que no se cortan).
 - `src/layouts/Base.astro`: cabecera, menú, pie y datos para buscadores, comunes a todas las páginas.
 - `public/`: estilos (`estilo.css`), scripts (`motion.js`, `cubierta.js`), fotos, tapas, certificados, contornos del mapa.
+- `tools/tapas/tapas.py`: dibuja las tapas provisorias de los libros en edición (`public/tapas/*-provisoria.jpg`). Cuando salga la tapa definitiva, reemplazar la imagen en Inicio, Publicaciones, Cyber Náufrago y la página del libro.
 - `public/vendor/`: librerías del globo y del mapa plano, alojadas en el sitio, con sus licencias.
 - Colores de los reconocimientos (`--n1`, `--n2`, `--n3` en `estilo.css`): ámbar, primer premio; verde agua, premio, mención o final; gris, publicación.
 - `astro.config.mjs` y `public/robots.txt`: la dirección del sitio (`SITE`). Cambiarla en los dos cuando haya dominio propio.

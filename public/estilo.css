@@ -1,7 +1,7 @@
 /* Dirección visual: Ciudad anegada (23/12/2026) */
 :root{color-scheme:dark;
 --serif:"Source Serif 4",Georgia,"Times New Roman",serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
---bg:#0F1517;--ink:#E6E1D6;--mute:#93A6A6;--line:#2A3538;--globe:#162024;--land:#3E5156;--acc:#E0A458;--acc2:#5FB3A8;--soft:#6F8789;--panel:#1C2A2E;--arc:rgba(95,179,168,.2);
+--bg:#0F1517;--ink:#E6E1D6;--mute:#93A6A6;--line:#34434A;--band:#162023;--globe:#162024;--land:#3E5156;--acc:#E0A458;--acc2:#5FB3A8;--soft:#6F8789;--panel:#1C2A2E;--arc:rgba(95,179,168,.2);
 /* Reconocimientos, el mismo código en todo el sitio: primer premio, premio/mención/final, publicación */
 --n1:#E0A458;--n2:#5FB3A8;--n3:#93A6A6}
 /* Cyber Náufrago: el ciclo invierte los acentos */
@@ -46,14 +46,10 @@ dt{font-family:var(--mono);font-size:13px;letter-spacing:.04em;text-transform:up
 .cov .thumbs button img{width:100%;aspect-ratio:2/3;object-fit:cover;display:block;border-radius:2px}
 .cov .thumbs button[aria-pressed=true]{border-color:var(--ink);color:var(--ink)}
 
-/* Tapa en construcción */
-.soon{position:relative;aspect-ratio:2/3;overflow:hidden;border-radius:3px;background:repeating-linear-gradient(-45deg,var(--panel) 0 14px,var(--globe) 14px 28px);border:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;padding:22px 20px;color:var(--ink)}
-.soon .st{font-family:var(--serif);font-weight:500;font-size:clamp(22px,2.4vw,30px);line-height:1.08;background:var(--bg);padding:6px 8px;align-self:flex-start;max-width:100%}
-.soon .sa{font-size:14px;background:var(--bg);padding:4px 8px;align-self:flex-start}
-.soon .band{position:absolute;left:-22%;right:-22%;top:52%;transform:rotate(-12deg);background:var(--acc);color:var(--bg);text-align:center;font-weight:600;letter-spacing:.05em;text-transform:uppercase;font-size:14px;padding:9px 0;box-shadow:0 6px 18px -8px rgba(0,0,0,.4)}
-.soon .band small{display:block;letter-spacing:.04em;font-weight:400;font-size:13px;text-transform:none;opacity:.92}
-.cov .soon{box-shadow:0 18px 40px -22px rgba(0,0,0,.45)}
+.cov .tapa{width:100%;height:auto;display:block;border-radius:3px;box-shadow:0 18px 40px -22px rgba(0,0,0,.45)}
 .cov .note{font-size:13px;color:var(--mute);margin:10px 0 0}
+/* Franja a todo el ancho, para separar bloques */
+.franja{background:var(--band);box-shadow:0 0 0 100vmax var(--band);clip-path:inset(0 -100vmax)}
 
 /* Micro movimientos (motion.js). La regla de reduced-motion de arriba los apaga. */
 .rv{opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
@@ -67,8 +63,8 @@ dt{font-family:var(--mono);font-size:13px;letter-spacing:.04em;text-transform:up
 .btn{transition:transform .18s ease,background-color .2s,color .2s}
 .btn:hover{transform:translateY(-2px)}
 .btn:active{transform:none}
-.book img,.book .soon{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
-.book:hover img,.book:hover .soon{transform:translateY(-4px) rotate(-.4deg)}
+.book img{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.book:hover img{transform:translateY(-4px) rotate(-.4deg)}
 .cov .flip img{transition:opacity .25s ease}
 .cov .flip.swap img{opacity:0}
 .new{display:inline-flex;align-items:center;gap:6px;font:13px/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--ink);margin-left:10px;vertical-align:3px}
@@ -95,11 +91,6 @@ main:focus{outline:none}
   .nav{flex-wrap:wrap}
 }
 @media(max-width:350px){.nav a.home{font-size:17px}}
-@media(max-width:400px){.books .soon .sa{display:none}}
-/* Libros de a dos por fila en el celular */
-@media(max-width:520px){
-  .books .soon{padding:12px 10px}.books .soon .st{font-size:18px;padding:5px 6px}.books .soon .sa{font-size:13px;padding:3px 6px}.books .soon .band{top:43%;font-size:13px;padding:7px 0}
-}
 .xa{display:inline-block;margin-left:.15em;font-size:.9em;text-decoration:none}
 /* Si el título de la página ya es el nombre, la marca del menú no se repite a la vista */
 .nav .home.dup{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.nav:has(.home.dup){justify-content:flex-end}
