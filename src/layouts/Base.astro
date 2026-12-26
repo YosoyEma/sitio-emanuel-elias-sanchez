@@ -15,13 +15,15 @@ import '@fontsource/jetbrains-mono/latin-ext-400.css';
 import '@fontsource/jetbrains-mono/latin-500.css';
 import '@fontsource/jetbrains-mono/latin-ext-500.css';
 
+import Marca from '../components/Marca.astro';
+
 interface Props {
   title: string;
   description: string;
   path: string;            // ruta de la página, p. ej. '/mapa'
   css?: string;            // estilos propios de la página
   bodyClass?: string;
-  dupBrand?: boolean;      // el título de la página ya es el nombre: la marca del menú no se repite a la vista
+  dupBrand?: boolean;      // el título de la página ya es el nombre: en la cabecera va solo el logo
   contact?: boolean;       // correo e Instagram en el pie
   foot?: string;           // líneas propias del pie
   jsonld?: object | object[];
@@ -55,7 +57,9 @@ const ld = jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [];
 <meta property="og:url" content={canonical}>
 <meta property="og:image" content={site + ogImage}>
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/estilo.css">
 {css && <style is:inline set:html={css}></style>}
 {ld.map((o) => <script type="application/ld+json" is:inline set:html={JSON.stringify(o)}></script>)}
@@ -63,7 +67,7 @@ const ld = jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [];
 <body class={bodyClass}>
 <a class="skip" href="#main">Saltar al contenido</a>
 <nav class="nav" aria-label="Principal">
-  <a class={dupBrand ? 'home dup' : 'home'} href="/">Emanuel Elías Sánchez</a>
+  <a class={dupBrand ? 'home dup' : 'home'} href="/"><Marca chico /> <span class="autor">Emanuel Elías Sánchez</span></a>
   <button class="nav-t" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
   <ul id="menu">
     {NAV.map(([href, label]) => <li><a href={href} aria-current={current(href) ? 'page' : undefined}>{label}</a></li>)}
@@ -71,9 +75,17 @@ const ld = jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [];
 </nav>
 <slot />
 <footer class="foot">
-  {contact && <p class="contacto"><a href="mailto:emanueldejuncal@gmail.com">emanueldejuncal@gmail.com</a> · <a href="https://www.instagram.com/yosoyelprincipemestizo/" rel="me noopener" target="_blank">Instagram</a> · <a href="/prensa">Prensa</a></p>}
-  {foot && <Fragment set:html={foot} />}
-  <p><a href="/notas">Notas: cómo se armó este sitio</a></p>
+  {foot && <div class="nota"><Fragment set:html={foot} /></div>}
+  <div class="pie">
+    <div class="firma"><Marca /><p>Emanuel Elías Sánchez</p></div>
+    <nav aria-label="Secciones"><ul>{NAV.map(([href, label]) => <li><a href={href} aria-current={current(href) ? 'page' : undefined}>{label}</a></li>)}</ul></nav>
+    <ul>
+      {contact && <li><a href="mailto:emanueldejuncal@gmail.com">emanueldejuncal@gmail.com</a></li>}
+      {contact && <li><a href="https://www.instagram.com/yosoyelprincipemestizo/" rel="me noopener" target="_blank">Instagram</a></li>}
+      <li><a href="/prensa" aria-current={current('/prensa') ? 'page' : undefined}>Prensa</a></li>
+      <li><a href="/notas" aria-current={current('/notas') ? 'page' : undefined}>Notas: cómo se armó este sitio</a></li>
+    </ul>
+  </div>
 </footer>
 {scripts.map((s) => s.src ? <script is:inline src={s.src}></script> : <script is:inline set:html={s.code}></script>)}
 <script is:inline src="/motion.js" defer></script>

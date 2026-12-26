@@ -16,12 +16,14 @@ button,input,select{font:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 .nav{max-width:1240px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;justify-content:space-between;background:linear-gradient(var(--ink),var(--ink)) 50% 100%/calc(100% - 40px) 1px no-repeat}
-.nav .home{font-family:var(--serif);font-weight:500;font-size:20px;text-decoration:none}
 .nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 18px}
 .nav a{text-decoration:none;font:13px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase;display:inline-block;padding:9px 0}
 .nav a[aria-current=page]{color:var(--acc)}
 .nav a:hover{text-decoration:underline}
-.nav a.home{font:500 20px/1.2 var(--serif);letter-spacing:0;text-transform:none;padding:0}
+.nav a.home{font:400 14px/1.2 var(--serif);letter-spacing:0;text-transform:none;padding:4px 0;display:flex;flex-direction:column;gap:7px}
+.nav a.home:hover{text-decoration:none}
+.marca{display:block;height:auto;overflow:visible}.marca .corte{fill:var(--n2)}
+.nav .marca{width:200px}.nav .autor{color:var(--mute)}
 
 .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
 .eyebrow{font:13px/1.4 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--mute);margin:0 0 10px}
@@ -36,6 +38,17 @@ dt{font-family:var(--mono);font-size:13px;letter-spacing:.04em;text-transform:up
 
 .foot{max-width:1240px;margin:48px auto 0;padding:19px 20px 40px;border-top:0;background:linear-gradient(var(--ink),var(--ink)) 50% 0/calc(100% - 40px) 1px no-repeat;color:var(--mute);font:13px/1.6 var(--mono)}
 .foot p{max-width:80ch;margin:0 0 6px}
+.foot .nota{padding-bottom:18px}
+.pie{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.4fr) minmax(0,1.1fr);gap:28px 40px;padding-top:24px}
+.pie ul{list-style:none;margin:0;padding:0}
+.pie nav ul{columns:2;column-gap:28px}
+.pie li{break-inside:avoid}
+.pie a{color:var(--ink);text-decoration:none;display:inline-block;padding:7px 0;line-height:1.35}
+.pie a:hover{text-decoration:underline}
+.pie a[aria-current=page]{color:var(--acc)}
+.firma{color:var(--ink)}.firma .marca{width:min(100%,280px)}.firma p{font:400 18px/1.2 var(--serif);color:var(--mute);margin:12px 0 0}
+@media(max-width:820px){.pie{grid-template-columns:1fr 1fr}.firma{grid-column:1/-1}}
+@media(max-width:560px){.pie{grid-template-columns:1fr;gap:16px}.pie a{padding:12px 0}.firma{padding-bottom:6px}}
 
 /* Tapa y contratapa */
 .cov .flip{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;position:relative}
@@ -72,7 +85,6 @@ dt{font-family:var(--mono);font-size:13px;letter-spacing:.04em;text-transform:up
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 var(--ink);opacity:1}60%{box-shadow:0 0 0 6px transparent;opacity:.7}}
 .prog{position:fixed;left:0;right:0;top:0;height:3px;background:var(--acc);transform-origin:left;transform:scaleX(0);z-index:50;pointer-events:none;transition:none}
 
-.foot .contacto a{color:var(--ink)}
 .hero .more{display:inline-block;margin-top:14px;font:13px/1 var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--acc)}
 
 /* Accesibilidad (24/12/2026) */
@@ -81,7 +93,7 @@ dt{font-family:var(--mono);font-size:13px;letter-spacing:.04em;text-transform:up
 .skip:focus{top:12px}
 main:focus{outline:none}
 .nav-t{display:none}
-@media(max-width:960px){
+@media(max-width:1000px){
   .js .nav-t{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--ink);background:transparent;border-radius:2px;font:13px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
   .js .nav-t::after{content:"+";font-size:16px}
   .js .nav-t[aria-expanded=true]::after{content:"−"}
@@ -90,7 +102,7 @@ main:focus{outline:none}
   .js .nav ul a{display:block;padding:12px 0;font-size:14px;border-top:1px solid var(--line)}
   .nav{flex-wrap:wrap}
 }
-@media(max-width:350px){.nav a.home{font-size:17px}}
+@media(max-width:350px){.nav .marca{width:170px}}
 .xa{display:inline-block;margin-left:.15em;font-size:.9em;text-decoration:none}
-/* Si el título de la página ya es el nombre, la marca del menú no se repite a la vista */
-.nav .home.dup{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.nav:has(.home.dup){justify-content:flex-end}
+/* Si el título de la página ya es el nombre, en la cabecera va solo el logo */
+.nav .home.dup .autor{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
