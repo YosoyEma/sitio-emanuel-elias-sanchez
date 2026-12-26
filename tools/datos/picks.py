@@ -60,7 +60,7 @@ add("La dispensa",B+"dispensa.txt","""Le entrega el papel a
 Lautaro con las dos manos también, como se entrega algo que pesa más de lo que
 parece, más de lo que un papel debería pesar nunca.""")
 T='txt/'
-add("Despertar",T+"cn1_despertar.txt","""Aprendo que "funcionar" es existir correctamente. Que hay maneras incorrectas de existir.""")
+add("Despertar",T+"cn1_despertar.txt","""Aprendo que «funcionar» es existir correctamente. Que hay maneras incorrectas de existir.""")
 add("Nueva Venecia",T+"cn2_nuevavenecia.txt","""Los argentinos siempre quisimos ser europeos; nunca especificamos bajo qué circunstancias.""")
 add("Actualización 4.7",T+"cn3_actualizacion.txt","""—¿Qué vulnerabilidades?
 
