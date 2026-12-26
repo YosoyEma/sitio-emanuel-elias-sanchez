@@ -183,15 +183,15 @@ CE={r["id"]:r["archivo"] for r in csv.DictReader(open(os.path.join(D,"certificad
 for d in out:
     d["cert"]=CE.get(d["id"],"")
 assert not set(CE)-{d["id"] for d in out}
-ANIO25={"nueva-venecia","despertar","republica-olvidada","actualizacion-4-7"}
-for d in out:
-    d["anio"]=2025 if d["id"] in ANIO25 else 2026
+# Año: el de la fecha del resultado. Las obras sin fecha son de 2026, salvo que se anoten acá: ANIO={"id":2027}
+ANIO={}
+for d in out: d["anio"]=ANIO.get(d["id"],2026)
 exec(open(os.path.join(D,"certamenes.py")).read())
 assert set(C)=={d["id"] for d in out}, set(C)^{d["id"] for d in out}
 for d in out:
     cer,inst,ff,ft,part,_=C[d["id"]]
     d.update(cer=cer,inst=inst,ff=ff,ft=ft,part=part)
-    if ff: assert ff[:4]==str(d["anio"]), (d["id"],ff,d["anio"])
+    if ff: d["anio"]=int(ff[:4])
 assert len({d["id"] for d in out})==len(out)
 for o in out:
     if o["id"]=="ti-scrivo-in-una-lingua-che-non-capisci": o["lang"]="it"  # 'lang': idioma de la obra cuando no es español

@@ -1,0 +1,13 @@
+Logo «Error de lectura», de Emanuel Elías Sánchez. Todos los derechos reservados.
+
+SVG: para imprenta y diseño, se agranda sin perder calidad. PNG: para redes, documentos y correo, con fondo transparente.
+
+- logo-con-nombre-…: el uso principal, con «Emanuel Elías Sánchez» debajo.
+- logo-…: solo, cuando el nombre ya está cerca.
+- logo-chico-…: para menos de 230 px de ancho (tiene el corte más abierto). No usarlo a menos de 120 px.
+- e-…: la E sola, para íconos y sellos.
+- perfil-redes: cuadrado, para la foto de perfil.
+
+fondo-oscuro y fondo-claro llevan dos colores; negro y blanco, una sola tinta.
+Colores: fondo #0F1517, hueso #E6E1D6, verde agua #5FB3A8 (sobre oscuro) y #1F7A70 (sobre claro).
+La letra es Source Serif 4 (licencia SIL Open Font). El dibujo de la E es propio.

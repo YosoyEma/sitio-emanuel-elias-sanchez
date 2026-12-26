@@ -1,0 +1,7 @@
+# Herramientas de Python del repositorio. El sitio no las necesita para armarse ni para publicarse.
+# pip install -r tools/requirements.txt && playwright install chromium
+playwright>=1.63,<2    # tools/pruebas, tools/tapas
+pillow>=12,<14         # tools/pruebas, tools/tapas
+cairosvg>=2.9,<3       # tools/marca
+fonttools>=4.67,<5     # tools/marca
+brotli>=1.2,<2         # tools/marca (leer las letras .woff2)

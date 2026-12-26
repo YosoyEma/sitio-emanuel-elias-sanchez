@@ -7,6 +7,10 @@ Sitio estático hecho con Astro 7. Publicado en https://yosoyema.vercel.app (Ver
 - `npm run dev`: abre el sitio en la computadora para probarlo.
 - `npm run build`: revisa los datos, arma el sitio final en `dist/` (117 páginas) y revisa el resultado. Si hay un error, se corta.
 - `python3 tools/datos/datos.py`: regenera la base de obras (ver abajo).
+- `python3 tools/pruebas/pruebas.py --contra main`: prueba el sitio armado en un navegador y lo compara, página por página, con lo publicado. Tarda unos cuatro minutos. Requiere `pip install -r tools/requirements.txt`.
+- `bash tools/respaldo.sh`: guarda una copia completa, con el historial.
+
+**Para cargar o corregir una obra:** [docs/cargar-una-obra.md](docs/cargar-una-obra.md).
 
 ## Dónde está cada cosa
 - `src/obras.json` y `public/obras.json`: la base de obras (107). Las genera `tools/datos/datos.py`; el campo `cert` lleva `/` adelante.
@@ -16,6 +20,7 @@ Sitio estático hecho con Astro 7. Publicado en https://yosoyema.vercel.app (Ver
   - `enlaces.tsv`: el enlace de cada ficha (orden: obra, publicación, fallo, organizador).
   - `certificados.tsv`: qué ficha muestra «Ver el certificado».
   - `certamenes.py`: certamen, institución, fecha del resultado y participación pública. La columna de cifras que solo figuran en correos va vacía: el repositorio es público.
+- `marca/`: el logo en SVG y PNG para imprenta, prensa y redes (cuándo usar cada uno, en `LEEME.txt`). Lo genera `tools/marca/marca.py` desde `src/components/Marca.astro`. No se publica en el sitio.
 - `src/impresos.json`: las antologías impresas (tapa, contratapa, editorial, datos legales, páginas por obra, enlaces). Imágenes en `public/impresos/`.
 - `src/pages/obras/[id].astro`: molde de la página de cada obra (`/obras/ajo-blando`), con el fragmento, los datos, el bloque de la publicación a todo el ancho y el visor de tapas y páginas.
 - `src/pages/libros.astro` y `src/pages/libros/*.astro`: la página de Publicaciones (con «En antologías» y «En revistas», que salen de `src/impresos.json`) y una por libro.
@@ -40,6 +45,7 @@ Sitio estático hecho con Astro 7. Publicado en https://yosoyema.vercel.app (Ver
 - Si aparece un género, un reconocimiento o un tipo de enlace nuevo, hay que sumarlo ahí y en `src/lib/plantillas.mjs`.
 - Node 26, fijado en `package.json` y `.nvmrc`. Vercel toma la versión de `package.json`.
 - `.github/dependabot.yml`: una vez por mes GitHub propone las actualizaciones de las librerías. No usar `npm audit fix --force`.
+- Cada publicación importante lleva una etiqueta con la fecha (`v2026.12.26`), para poder volver a ella.
 - Los cambios se suben primero a la rama `muestra`; cuando Vercel la da por buena, el mismo commit pasa a `main`.
 
 ## Reglas
