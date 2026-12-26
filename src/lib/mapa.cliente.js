@@ -1,6 +1,5 @@
 {
 const $=s=>document.querySelector(s);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])).replace(/(^|[\s(«])(n\.º|tomo|pp?\.) (?=[\dIVX])/g,'$1$2\u00a0');
 const GEN=['Libro de relatos','Novela','Poemario','Cuento','Microrrelato','Poesía','Haiku y formas breves','Otras formas'];
 const NIV=['Primer premio','Premio','Mención','Finalista','Publicación'];
 const RANK={'Primer premio':0,'Premio':1,'Mención':1,'Finalista':1,'Publicación':2};
@@ -250,9 +249,7 @@ function boot(){
   $('#globe').hidden=VIEW!=='globo';$('#flat').hidden=VIEW!=='plano';$('#stage').classList.toggle('plano',VIEW==='plano');flatGestures();document.querySelectorAll('#view button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===VIEW));
   if(VIEW==='globo')initGlobe();
   const h=location.hash.slice(1);if(h&&O.some(o=>o.id===h))select(h);else render();
-  new MutationObserver(()=>{if(G){tint();G.polygonsData(G.polygonsData())}render()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
   addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h!==S.sel&&O.some(o=>o.id===h))select(h)});
-  addEventListener('claude:export',e=>e.detail.setRows('#list',O.filter(o=>match(o)).map(o=>({Obra:o.t,Género:o.g,Reconocimiento:o.r,Año:o.anio,Certamen:o.cer,Organiza:o.inst,Fecha:o.ff,'Tipo de fecha':o.ft,Participación:o.part,Lugar:where(o),Enlace:o.url}))));
 }
 
 const MESC=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];

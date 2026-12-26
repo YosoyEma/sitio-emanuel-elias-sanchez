@@ -5,7 +5,7 @@ Sitio estático hecho con Astro 7. Publicado en https://yosoyema.vercel.app (Ver
 ## Comandos
 - `npm install` (o `npm ci`): instala las dependencias.
 - `npm run dev`: abre el sitio en la computadora para probarlo.
-- `npm run build`: arma el sitio final en `dist/` (121 páginas).
+- `npm run build`: arma el sitio final en `dist/` (117 páginas).
 - `python3 tools/datos/datos.py`: regenera la base de obras (ver abajo).
 
 ## Dónde está cada cosa
@@ -23,12 +23,12 @@ Sitio estático hecho con Astro 7. Publicado en https://yosoyema.vercel.app (Ver
 - `src/lib/mapa.cliente.js` y `src/lib/novedades.cliente.js`: los scripts del Mapa y de Novedades (se insertan en la página al armarla).
 - `src/lib/`: `relacionadas.mjs` (obras relacionadas de cada ficha), `minimapa.mjs` (mapa chico, dibujado al armar el sitio en `/mapa-chico.svg`) y `texto.mjs` (espacios que no se cortan).
 - `src/layouts/Base.astro`: cabecera, menú, pie y datos para buscadores, comunes a todas las páginas.
-- `public/`: estilos (`estilo.css`), scripts (`motion.js`, `cubierta.js`), fotos, tapas, certificados, contornos del mapa.
+- `public/`: estilos (`estilo.css`), scripts (`motion.js`, `cubierta.js`, y `comun.js` con `esc`, la única función que escapa el texto que se inserta como HTML), fotos, tapas, certificados, contornos del mapa.
 - `tools/tapas/tapas.py`: dibuja las tapas provisorias de los libros en edición (`public/tapas/*-provisoria.jpg`). Cuando salga la tapa definitiva, reemplazar la imagen en Inicio, Publicaciones, Cyber Náufrago y la página del libro.
 - `public/vendor/`: librerías del globo y del mapa plano, alojadas en el sitio, con sus licencias.
 - Colores de los reconocimientos (`--n1`, `--n2`, `--n3` en `estilo.css`): ámbar, primer premio; verde agua, premio, mención o final; gris, publicación.
 - `astro.config.mjs` y `public/robots.txt`: la dirección del sitio (`SITE`). Cambiarla en los dos cuando haya dominio propio.
-- `vercel.json`: direcciones limpias, sin `.html`, y redirección de la dirección vieja (`sitio-emanuel-elias-sanchez.vercel.app`) a la actual.
+- `vercel.json`: direcciones limpias, sin `.html`; redirecciones (la dirección vieja y las fichas de los cuatro libros, que van a `/libros/…`); encabezados de seguridad y caché. Si se suma un servicio externo (video, mapa, fuente), hay que habilitarlo en `Content-Security-Policy` o el navegador lo bloquea.
 - Las visitas se cuentan con Vercel Web Analytics (`src/layouts/Base.astro`); se ven en el panel de Vercel.
 
 ## Reglas
@@ -38,3 +38,6 @@ Sitio estático hecho con Astro 7. Publicado en https://yosoyema.vercel.app (Ver
 
 ## Notas
 - `tools/preview.py` arma `preview/`, una copia con rutas relativas para ver el sitio como artifact.
+
+## Licencia
+Todos los derechos reservados: ver `LICENSE`.

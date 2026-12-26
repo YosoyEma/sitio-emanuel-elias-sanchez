@@ -13,11 +13,12 @@ const LIBROS: Record<string, string> = {
   'sector-de-solo-lectura': '/libros/sector-de-solo-lectura',
   'siete-dias-para-no-ser-lobizon': '/libros/siete-dias-para-no-ser-lobizon',
 };
+// Los cuatro libros no tienen ficha acá: su dirección redirige a /libros/… desde vercel.json
 export function getStaticPaths() {
-  return O.map((o: any) => ({ params: { id: o.id }, props: { o } }));
+  const libros = ['hijos-de-algo', 'inventario-de-lo-que-permanece', 'sector-de-solo-lectura', 'siete-dias-para-no-ser-lobizon'];
+  return O.filter((o: any) => !libros.includes(o.id)).map((o: any) => ({ params: { id: o.id }, props: { o } }));
 }
 const { o } = Astro.props as any;
-const libro = LIBROS[o.id];
 const LBL: Record<string, string> = { obra: 'Leer la obra', publicacion: 'Ver la publicación', fallo: 'Ver el fallo', organizador: 'Sitio del organizador' };
 const FT: Record<string, string> = { fallo: 'Fallo', aviso: 'Resultado', seleccion: 'Selección', entrega: 'Entrega de premios' };
 const MES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
@@ -110,9 +111,6 @@ d.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();show
 let x0=null;d.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});d.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)show(i+(dx<0?1:-1));x0=null});
 d.addEventListener('close',()=>{im.removeAttribute('src');if(back)back.focus()});}}`;
 ---
-{libro ? (
-<html lang="es"><head><meta charset="utf-8"><meta http-equiv="refresh" content={`0; url=${libro}`}><link rel="canonical" href={libro}><title>{o.t}</title></head><body><p><a href={libro}>{o.t}</a></p></body></html>
-) : (
 <Base title={`${o.t} · Emanuel Elías Sánchez`} description={desc} path={`/obras/${o.id}`} css={css} jsonld={jsonld} scripts={[{ code: guion }]}>
 <main class="wrap" id="main" tabindex="-1">
   <article class="ob">
@@ -167,4 +165,3 @@ d.addEventListener('close',()=>{im.removeAttribute('src');if(back)back.focus()})
   </section>)}
 </main>
 </Base>
-)}

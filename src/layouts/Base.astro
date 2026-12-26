@@ -38,6 +38,7 @@ const NAV = [
   ['/cyber-naufrago', 'Cyber Náufrago'], ['/leer', 'Leer en línea'], ['/novedades', 'Novedades'],
 ];
 const current = (href: string) => href === '/' ? path === '/' : (path === href || path.startsWith(href + '/'));
+const usaEsc = scripts.some((s) => s.src === '/cubierta.js' || s.code?.includes('esc('));
 const ld = jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [];
 ---
 <!DOCTYPE html>
@@ -87,6 +88,7 @@ const ld = jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [];
     </ul>
   </div>
 </footer>
+{usaEsc && <script is:inline src="/comun.js"></script>}
 {scripts.map((s) => s.src ? <script is:inline src={s.src}></script> : <script is:inline set:html={s.code}></script>)}
 <script is:inline src="/motion.js" defer></script>
 <script>

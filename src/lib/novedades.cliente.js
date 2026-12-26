@@ -7,7 +7,6 @@ const EXTRA=[
 ];
 const MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const LBL={obra:'Leer la obra',publicacion:'Ver la publicación',fallo:'Ver el fallo',organizador:'Sitio del organizador'};
-const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])).replace(/(^|[\s(«])(n\.º|tomo|pp?\.) (?=[\dIVX])/g,'$1$2\u00a0');
 const NV=n=>n==='Primer premio'?'n1':n==='Publicación'?'n3':'n2';
 const verbo=o=>{
   if(o.ft==='seleccion')return o.r==='Revista'?'Seleccionado para la revista':'Seleccionado para la antología';
