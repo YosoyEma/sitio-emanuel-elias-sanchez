@@ -1,0 +1,13 @@
+# Una vez por mes, GitHub propone las actualizaciones de las librerías en un solo pedido de cambio.
+# No se publica nada hasta aceptarlo; Vercel arma antes una muestra y corre la revisión automática.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+      timezone: America/Argentina/Buenos_Aires
+    open-pull-requests-limit: 3
+    groups:
+      menores:
+        update-types: [minor, patch]

@@ -5,7 +5,7 @@ Sitio estático hecho con Astro 7. Publicado en https://yosoyema.vercel.app (Ver
 ## Comandos
 - `npm install` (o `npm ci`): instala las dependencias.
 - `npm run dev`: abre el sitio en la computadora para probarlo.
-- `npm run build`: arma el sitio final en `dist/` (117 páginas).
+- `npm run build`: revisa los datos, arma el sitio final en `dist/` (117 páginas) y revisa el resultado. Si hay un error, se corta.
 - `python3 tools/datos/datos.py`: regenera la base de obras (ver abajo).
 
 ## Dónde está cada cosa
@@ -32,6 +32,15 @@ Sitio estático hecho con Astro 7. Publicado en https://yosoyema.vercel.app (Ver
 - `vercel.json`: direcciones limpias, sin `.html`; redirecciones (la dirección vieja y las fichas de los cuatro libros, que van a `/libros/…`); encabezados de seguridad y caché. Si se suma un servicio externo (video, mapa, fuente), hay que habilitarlo en `Content-Security-Policy` o el navegador lo bloquea.
 - No se admiten scripts escritos en la página: van en `public/js/`. La única excepción es la línea del comienzo de `src/layouts/Base.astro`, autorizada en `vercel.json` por su huella. Si esa línea cambia, la huella nueva se calcula con `printf '%s' "document.documentElement.classList.add('js')" | openssl dgst -sha256 -binary | base64`.
 - Las visitas se cuentan con Vercel Web Analytics (`src/layouts/Base.astro`); se ven en el panel de Vercel.
+
+## Revisión automática
+- `tools/revisar.mjs` corre en cada armado, también en Vercel. Si encuentra un problema, no se publica nada y el sitio sigue como estaba.
+- Datos: ids, campos obligatorios, fechas, tipos de enlace, certificados e imágenes de antologías que falten.
+- Sitio: enlaces internos y secciones, imágenes, textos alternativos, títulos, scripts no autorizados, y que no se cuelen teléfonos, códigos postales, correos ajenos ni claves. No prueba si los enlaces a otros sitios siguen abiertos.
+- Si aparece un género, un reconocimiento o un tipo de enlace nuevo, hay que sumarlo ahí y en `src/lib/plantillas.mjs`.
+- Node 26, fijado en `package.json` y `.nvmrc`. Vercel toma la versión de `package.json`.
+- `.github/dependabot.yml`: una vez por mes GitHub propone las actualizaciones de las librerías. No usar `npm audit fix --force`.
+- Los cambios se suben primero a la rama `muestra`; cuando Vercel la da por buena, el mismo commit pasa a `main`.
 
 ## Reglas
 - Domicilio, teléfonos y nombres de terceros que salgan de correos no van ni en el sitio ni en el repositorio.

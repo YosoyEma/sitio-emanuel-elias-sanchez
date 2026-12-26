@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "node tools/revisar.mjs datos && astro build && node tools/revisar.mjs sitio",
     "preview": "astro preview"
   },
   "keywords": [],
@@ -20,5 +20,8 @@
     "d3-geo": "3.1.1"
   },
   "private": true,
-  "type": "module"
+  "type": "module",
+  "engines": {
+    "node": "26.x"
+  }
 }
