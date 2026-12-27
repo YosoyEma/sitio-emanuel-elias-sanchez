@@ -3,40 +3,28 @@
 import Base from '../../layouts/Base.astro';
 import O from '../../obras.json';
 import IMP from '../../impresos.json';
+import { ENLACES, FECHAS, SITIO, color, donde, esLibro, fecha, ruta } from '../../lib/sitio.mjs';
 import { fino, junta } from '../../lib/texto.mjs';
 import { relacionadas, ciclo } from '../../lib/relacionadas.mjs';
 import { punto, W, H } from '../../lib/minimapa.mjs';
 
-const LIBROS: Record<string, string> = {
-  'hijos-de-algo': '/libros/hijos-de-algo',
-  'inventario-de-lo-que-permanece': '/libros/inventario-de-lo-que-permanece',
-  'sector-de-solo-lectura': '/libros/sector-de-solo-lectura',
-  'siete-dias-para-no-ser-lobizon': '/libros/siete-dias-para-no-ser-lobizon',
-};
 // Los cuatro libros no tienen ficha acá: su dirección redirige a /libros/… desde vercel.json
 export function getStaticPaths() {
-  const libros = ['hijos-de-algo', 'inventario-de-lo-que-permanece', 'sector-de-solo-lectura', 'siete-dias-para-no-ser-lobizon'];
-  return O.filter((o: any) => !libros.includes(o.id)).map((o: any) => ({ params: { id: o.id }, props: { o } }));
+  return O.filter((o: any) => !esLibro(o.id)).map((o: any) => ({ params: { id: o.id }, props: { o } }));
 }
 const { o } = Astro.props as any;
-const LBL: Record<string, string> = { obra: 'Leer la obra', publicacion: 'Ver la publicación', fallo: 'Ver el fallo', organizador: 'Sitio del organizador' };
-const FT: Record<string, string> = { fallo: 'Fallo', aviso: 'Resultado', seleccion: 'Selección', entrega: 'Entrega de premios' };
-const MES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
-const fecha = (f: string) => { const [a, m, d] = f.split('-').map(Number); return `${d} de ${MES[m - 1]} de ${a}`; };
-const where = (x: any) => x.lugar ? x.lugar + (x.lugar.includes(x.pais) ? '' : ', ' + x.pais) : (x.pais === 'Sin dato' ? 'Lugar sin dato' : x.pais + ' (sin ciudad declarada)');
 const rel = relacionadas(o.id) as any[];
-const nivel = o.n === 'Primer premio' ? 'n1' : o.n === 'Publicación' ? 'n3' : 'n2';
+const nivel = color(o.n);
 // Fragmentos extensos o versos largos: cuerpo menor, para no partir las líneas
 const largo = !!o.frag && (o.frag.length > 190 || (o.frag.includes('\n') && o.frag.split('\n').some((l: string) => l.length > 44)));
 const [px, py] = o.lat != null ? punto(o.lon, o.lat) : [0, 0];
-const href = (x: any) => LIBROS[x.id] || `/obras/${x.id}`;
 const lang = o.lang || undefined;
 const imps = (IMP as any[]).filter((b) => b.obras.some((x: any) => x.id === o.id)).map((imp) => ({ imp, impo: imp.obras.find((x: any) => x.id === o.id) }));
 const imp0 = imps[0]?.imp;
-const desc = `${o.t}, ${o.g.toLowerCase()} de Emanuel Elías Sánchez. ${o.r} · ${o.cer}${o.inst ? ', ' + o.inst : ''}. ${where(o)}, ${o.anio}.`;
+const desc = `${o.t}, ${o.g.toLowerCase()} de Emanuel Elías Sánchez. ${o.r} · ${o.cer}${o.inst ? ', ' + o.inst : ''}. ${donde(o)}, ${o.anio}.`;
 const jsonld = {
   '@context': 'https://schema.org', '@type': 'CreativeWork', name: o.t, inLanguage: o.lang || 'es', genre: o.g,
-  author: { '@type': 'Person', name: 'Emanuel Elías Sánchez' }, dateCreated: String(o.anio),
+  author: { '@type': 'Person', name: SITIO.autor }, dateCreated: String(o.anio),
   award: `${o.r} · ${o.cer}`, ...(o.url && o.ut === 'obra' ? { url: o.url } : {}),
 };
 const css = `
@@ -100,7 +88,7 @@ const css = `
       <p class="rec"><span class:list={["k", nivel]}>{o.r}</span> · {o.anio}</p>
       {o.frag && <blockquote class:list={['frag', largo && 'largo']} lang={lang}>{o.frag}</blockquote>}
       <div class="links">
-        {o.url && <a class="btn" href={o.url} target="_blank" rel="noopener">{LBL[o.ut] || 'Ver enlace'} ↗</a>}
+        {o.url && <a class="btn" href={o.url} target="_blank" rel="noopener">{(ENLACES as any)[o.ut] || 'Ver enlace'} ↗</a>}
         {o.cert && <a class="btn ghost" href={o.cert} target="_blank" rel="noopener">Ver el certificado ↗</a>}
       </div>
     </div>
@@ -108,11 +96,11 @@ const css = `
       <dl class="facts">
         <dt>{o.r === 'Revista' ? 'Publicación' : 'Certamen'}</dt><dd>{fino(o.cer)}</dd>
         {o.inst && <><dt>Organiza</dt><dd>{o.inst}</dd></>}
-        {o.ff ? <><dt>{FT[o.ft]}</dt><dd>{fecha(o.ff)}</dd></> : null}
+        {o.ff ? <><dt>{(FECHAS as any)[o.ft]}</dt><dd>{fecha(o.ff)}</dd></> : null}
         {o.part && <><dt>Participación</dt><dd>{o.part}</dd></>}
-        <dt>Lugar</dt><dd>{where(o)}{o.ded && ' · ubicación deducida'}</dd>
+        <dt>Lugar</dt><dd>{donde(o)}{o.ded && ' · ubicación deducida'}</dd>
       </dl>
-      {o.lat != null && <div class="map" role="img" aria-label={`Ubicación: ${where(o)}`}>
+      {o.lat != null && <div class="map" role="img" aria-label={`Ubicación: ${donde(o)}`}>
         <img src="/mapa-chico.svg" alt="" width={W} height={H}>
         <svg viewBox={`0 0 ${W} ${H}`} aria-hidden="true" class={nivel}><circle cx={px} cy={py} r="7" fill="var(--bg)" fill-opacity=".6" stroke="currentColor" stroke-width="1.4" stroke-dasharray={o.preciso ? undefined : '2.8 2.3'} /><circle cx={px} cy={py} r="2.3" fill="currentColor" /></svg>
       </div>}
@@ -141,7 +129,7 @@ const css = `
   {rel.length > 0 && (
   <section class="rel" aria-labelledby="h-rel">
     <h2 id="h-rel">{ciclo(o) ? 'Más del ciclo Cyber Náufrago' : 'Obras relacionadas'}</h2>
-    <ul>{rel.map((x: any) => <li><a href={href(x)}><b lang={x.lang || undefined}>{x.t}</b><span>{junta([x.r, x.lugar || (x.pais === 'Sin dato' ? '' : x.pais)])}</span></a></li>)}</ul>
+    <ul>{rel.map((x: any) => <li><a href={ruta(x.id)}><b lang={x.lang || undefined}>{x.t}</b><span>{junta([x.r, x.lugar || (x.pais === 'Sin dato' ? '' : x.pais)])}</span></a></li>)}</ul>
   </section>)}
 </main>
 </Base>

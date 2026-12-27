@@ -203,5 +203,9 @@ print(collections.Counter(d["g"] for d in out)); print(collections.Counter(d["n"
 for o in out:
     if o.get("cert") and not o["cert"].startswith("/"): o["cert"]="/"+o["cert"]
 R=os.path.dirname(os.path.dirname(D))
+nuevo=json.dumps(out,ensure_ascii=False)
+if open(os.path.join(R,"src/obras.json")).read()!=nuevo:  # si algo cambió, Notas muestra la fecha de hoy
+    import datetime
+    open(os.path.join(R,"src/revision.json"),"w").write(json.dumps({"fecha":datetime.date.today().isoformat()})+"\n")
 for p in ("src/obras.json","public/obras.json"):
-    json.dump(out,open(os.path.join(R,p),"w"),ensure_ascii=False)
+    open(os.path.join(R,p),"w").write(nuevo)

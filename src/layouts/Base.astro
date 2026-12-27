@@ -21,6 +21,7 @@ import titulos from '@fontsource/source-serif-4/files/source-serif-4-latin-500-n
 import cursiva from '@fontsource/source-serif-4/files/source-serif-4-latin-400-italic.woff2?url';
 import mono from '@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2?url';
 
+import { SITIO } from '../lib/sitio.mjs';
 import Marca from '../components/Marca.astro';
 
 interface Props {
@@ -33,7 +34,7 @@ interface Props {
   contact?: boolean;       // correo e Instagram en el pie
   foot?: string;           // líneas propias del pie
   jsonld?: object | object[];
-  scripts?: string[];      // archivos de public/js/ y public/vendor/
+  scripts?: string[];      // direcciones, p. ej. '/js/leer.js'
   ogImage?: string;
 }
 const { title, description, path, css = '', bodyClass, dupBrand = false, contact = true, foot = '', jsonld, scripts = [], ogImage = '/fotos/og.jpg' } = Astro.props;
@@ -58,7 +59,7 @@ const ld = jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [];
 <link rel="canonical" href={canonical}>
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_AR">
-<meta property="og:site_name" content="Emanuel Elías Sánchez">
+<meta property="og:site_name" content={SITIO.autor}>
 <meta property="og:title" content={title}>
 <meta property="og:description" content={description}>
 <meta property="og:url" content={canonical}>
@@ -75,7 +76,7 @@ const ld = jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [];
 <body class={bodyClass}>
 <a class="skip" href="#main">Saltar al contenido</a>
 <nav class="nav" aria-label="Principal">
-  <a class={dupBrand ? 'home dup' : 'home'} href="/"><Marca chico /> <span class="autor">Emanuel Elías Sánchez</span></a>
+  <a class={dupBrand ? 'home dup' : 'home'} href="/"><Marca chico /> <span class="autor">{SITIO.autor}</span></a>
   <button class="nav-t" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
   <ul id="menu">
     {NAV.map(([href, label]) => <li><a href={href} aria-current={current(href) ? 'page' : undefined}>{label}</a></li>)}
@@ -85,11 +86,11 @@ const ld = jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [];
 <footer class="foot">
   {foot && <div class="nota"><Fragment set:html={foot} /></div>}
   <div class="pie">
-    <div class="firma"><Marca /><p>Emanuel Elías Sánchez</p></div>
+    <div class="firma"><Marca /><p>{SITIO.autor}</p></div>
     <nav aria-label="Secciones"><ul>{NAV.map(([href, label]) => <li><a href={href} aria-current={current(href) ? 'page' : undefined}>{label}</a></li>)}</ul></nav>
     <ul>
-      {contact && <li><a href="mailto:emanueldejuncal@gmail.com">emanueldejuncal@gmail.com</a></li>}
-      {contact && <li><a href="https://www.instagram.com/yosoyelprincipemestizo/" rel="me noopener" target="_blank">Instagram</a></li>}
+      {contact && <li><a href={`mailto:${SITIO.correo}`}>{SITIO.correo}</a></li>}
+      {contact && <li><a href={SITIO.instagram} rel="me noopener" target="_blank">Instagram</a></li>}
       <li><a href="/prensa" aria-current={current('/prensa') ? 'page' : undefined}>Prensa</a></li>
       <li><a href="/notas" aria-current={current('/notas') ? 'page' : undefined}>Notas: cómo se armó este sitio</a></li>
     </ul>

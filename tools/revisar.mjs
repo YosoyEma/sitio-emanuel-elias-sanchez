@@ -7,19 +7,19 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Script } from 'node:vm';
+import { ENLACES, FECHAS, LIBROS, NIVELES, SITIO } from '../src/lib/sitio.mjs';
 
 const RAIZ = fileURLToPath(new URL('..', import.meta.url));
 const lee = (p) => readFileSync(join(RAIZ, p), 'utf8');
 const errores = [];
 const mal = (donde, que) => errores.push(`${donde}: ${que}`);
-const LIBROS = ['hijos-de-algo', 'inventario-de-lo-que-permanece', 'sector-de-solo-lectura', 'siete-dias-para-no-ser-lobizon'];
 const O = JSON.parse(lee('src/obras.json'));
 const IDS = new Set(O.map((o) => o.id));
 
 function datos() {
   if (lee('src/obras.json') !== lee('public/obras.json')) mal('base', 'src/obras.json y public/obras.json no coinciden; correr tools/datos/datos.py');
   if (IDS.size !== O.length) mal('base', 'hay dos obras con el mismo id');
-  const uno = { n: ['Primer premio', 'Premio', 'Mención', 'Finalista', 'Publicación'], ut: ['', 'obra', 'publicacion', 'fallo', 'organizador'], ft: ['', 'fallo', 'aviso', 'seleccion', 'entrega'] };
+  const uno = { n: NIVELES, ut: ['', ...Object.keys(ENLACES)], ft: ['', ...Object.keys(FECHAS)] };
   const manana = new Date(Date.now() + 864e5).toISOString().slice(0, 10);
   for (const o of O) {
     const e = (q) => mal(`obra «${o.id}»`, q);
@@ -39,7 +39,7 @@ function datos() {
     if (o.cert && !existsSync(join(RAIZ, 'public', o.cert))) e(`falta el certificado ${o.cert}`);
     if ((o.lat == null) !== (o.lon == null) || Math.abs(o.lat ?? 0) > 90 || Math.abs(o.lon ?? 0) > 180) e('coordenadas incompletas o imposibles');
   }
-  for (const l of LIBROS) if (!IDS.has(l)) mal('base', `falta el libro «${l}»`);
+  for (const l of LIBROS) if (!IDS.has(l.id)) mal('base', `falta el libro «${l.id}»`);
   for (const b of JSON.parse(lee('src/impresos.json'))) {
     for (const x of b.obras) if (!IDS.has(x.id)) mal(`antología «${b.id}»`, `nombra una obra que no está en la base: ${x.id}`);
     for (const f of [b.tapa, b.mini, b.contra, b.contraMini, ...b.obras.flatMap((x) => x.imgs.flatMap((i) => [i.img, i.mini]))])
@@ -53,6 +53,8 @@ function sitio() {
   const hay = new Set(archivos.map((f) => '/' + f));
   const V = JSON.parse(lee('vercel.json'));
   const REDIR = new Set(V.redirects.filter((r) => !r.has).map((r) => r.source));
+  if (!V.redirects.some((r) => r.has && r.destination === `${SITIO.direccion}/:path`)) mal('vercel.json', `la dirección vieja no redirige a ${SITIO.direccion}`);
+  for (const l of LIBROS) if (!V.redirects.some((r) => r.source === `/obras/${l.id}` && r.destination === `/libros/${l.id}`)) mal('vercel.json', `falta la redirección de la ficha de «${l.t}»`);
   const csp = V.headers.flatMap((h) => h.headers).find((h) => h.key === 'Content-Security-Policy')?.value ?? '';
   if (!csp) mal('vercel.json', 'falta la política de seguridad');
   if (/script-src[^;]*unsafe/.test(csp)) mal('vercel.json', 'la política de seguridad admite cualquier script');
@@ -93,7 +95,7 @@ function sitio() {
     }
     for (const [, at, cod] of h.matchAll(/<script\b([^>]*)>([^]*?)<\/script>/g)) {
       if (/\ssrc=/.test(at)) continue;
-      if (/ld\+json/.test(at)) { try { JSON.parse(cod); } catch { e('datos para buscadores mal formados'); } continue; }
+      if (/"application\/(ld\+)?json"/.test(at)) { try { JSON.parse(cod); } catch { e('datos mal formados'); } continue; }
       const huella = createHash('sha256').update(cod).digest('base64');
       if (!csp.includes(`'sha256-${huella}'`)) e(`script escrito en la página sin autorizar; va en public/js/ (huella: sha256-${huella})`);
     }
@@ -115,7 +117,7 @@ function sitio() {
   }
 
   // Privacidad: formas generales, sin escribir acá ningún dato (el repositorio es público)
-  const CORREOS = new Set(['emanueldejuncal@gmail.com']);
+  const CORREOS = new Set([SITIO.correo]);
   const PROHIBIDO = [[/\+\s?54[\s\d()-]{8,}/, 'un teléfono'], [/\b[A-HJ-NP-Z]\d{4}[A-Z]{3}\b/, 'un código postal completo'], [/gh[pousr]_\w{20,}|github_pat_\w{20,}|AKIA[A-Z0-9]{16}|-----BEGIN [A-Z ]*PRIVATE KEY/, 'una clave de acceso']];
   for (const f of archivos.filter((x) => /\.(html|json|xml|txt|css)$/.test(x) || x.startsWith('js/'))) {
     const c = readFileSync(join(D, f), 'utf8');

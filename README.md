@@ -26,16 +26,17 @@ Sitio estático hecho con Astro 7. Publicado en https://yosoyema.vercel.app (Ver
 - `src/pages/obras/[id].astro`: molde de la página de cada obra (`/obras/ajo-blando`), con el fragmento, los datos, el bloque de la publicación a todo el ancho y el visor de tapas y páginas.
 - `src/pages/libros.astro` y `src/pages/libros/*.astro`: la página de Publicaciones (con «En antologías» y «En revistas», que salen de `src/impresos.json`) y una por libro.
 - `src/pages/prensa.astro`: bios para copiar y las cuatro fotos de Luis Quiroz en alta.
-- `src/lib/plantillas.mjs`: escribe en cada página, al armar el sitio, todo lo que sale de la base (Inicio, Autor, Notas, Mapa, Leer en línea, Novedades, Cyber Náufrago y los fragmentos de los libros). Las salidas de libros que no están en la base se cargan a mano en `EXTRA`. Las páginas se leen enteras aunque no corra ningún script.
+- `src/lib/plantillas.mjs`: arma, al construir el sitio, todo lo que sale de la base (Inicio, Autor, Notas, Mapa, Leer en línea, Novedades, Cyber Náufrago y los fragmentos de los libros). Las salidas de libros que no están en la base se cargan a mano en `EXTRA`. Las páginas se leen enteras aunque no corra ningún script.
 - `public/js/`: los scripts, que solo suman interacción. `motion.js` (movimientos, menú, cartel «Nuevo» durante 14 días) va en todas las páginas; `mapa.js`, `novedades.js`, `leer.js`, `prensa.js`, `ficha.js` y `cubierta.js`, cada uno en la suya; `comun.js` tiene `esc`, que escapa el texto que el Mapa y las tapas insertan como HTML.
+- `src/pages/*.astro`: cada página, con su texto a la vista. Los textos se corrigen ahí. `src/layouts/Base.astro` es el molde común y `Libro.astro`, el de los cuatro libros.
 - `src/lib/`: `relacionadas.mjs` (obras relacionadas de cada ficha), `minimapa.mjs` (mapa chico, dibujado al armar el sitio en `/mapa-chico.svg`) y `texto.mjs` (espacios que no se cortan).
 - `src/layouts/Base.astro`: cabecera, menú, pie y datos para buscadores, comunes a todas las páginas.
 - `public/`: estilos (`estilo.css`), fotos, tapas, certificados, contornos del mapa.
-- `tools/tapas/tapas.py`: dibuja las tapas provisorias de los libros en edición (`public/tapas/*-provisoria.jpg`). Cuando salga la tapa definitiva, reemplazar la imagen en Inicio, Publicaciones, Cyber Náufrago y la página del libro.
+- `tools/tapas/tapas.py`: dibuja las tapas provisorias de los libros en edición (`public/tapas/*-provisoria.jpg`). Cuando salga la tapa definitiva, reemplazar la imagen en `src/lib/sitio.mjs` (Inicio y Publicaciones), Cyber Náufrago y la página del libro.
 - `tools/tapas/livianas.py`: hace la versión liviana (`.webp`) de cada tapa, que es la que muestran las páginas. El `.jpg` queda como original y para descargar en Prensa. Correrla al cambiar una tapa.
 - `src/lib/librerias.mjs`: las librerías del globo y del mapa plano. Se toman de los paquetes al armar el sitio y se sirven desde `/vendor/`, sin servicios externos. Las licencias están en `public/vendor/LICENCIAS.txt`.
 - Colores de los reconocimientos (`--n1`, `--n2`, `--n3` en `estilo.css`): ámbar, primer premio; verde agua, premio, mención o final; gris, publicación.
-- `astro.config.mjs` y `public/robots.txt`: la dirección del sitio (`SITE`). Cambiarla en los dos cuando haya dominio propio.
+- `src/lib/sitio.mjs`: los datos fijos, escritos una sola vez: dirección del sitio, correo, Instagram, los libros con su tapa, y los géneros, reconocimientos y tipos de enlace. Cuando haya dominio propio se cambia `direccion` ahí y la primera redirección de `vercel.json`; si falta una de las dos, la revisión corta el armado.
 - `vercel.json`: direcciones limpias, sin `.html`; redirecciones (la dirección vieja y las fichas de los cuatro libros, que van a `/libros/…`); encabezados de seguridad y caché. Si se suma un servicio externo (video, mapa, fuente), hay que habilitarlo en `Content-Security-Policy` o el navegador lo bloquea.
 - No se admiten scripts escritos en la página: van en `public/js/`. La única excepción es la línea del comienzo de `src/layouts/Base.astro`, autorizada en `vercel.json` por su huella. Si esa línea cambia, la huella nueva se calcula con `printf '%s' "document.documentElement.classList.add('js')" | openssl dgst -sha256 -binary | base64`.
 - Las visitas se cuentan con Vercel Web Analytics (`src/layouts/Base.astro`); se ven en el panel de Vercel.
@@ -44,7 +45,7 @@ Sitio estático hecho con Astro 7. Publicado en https://yosoyema.vercel.app (Ver
 - `tools/revisar.mjs` corre en cada armado, también en Vercel. Si encuentra un problema, no se publica nada y el sitio sigue como estaba.
 - Datos: ids, campos obligatorios, fechas, tipos de enlace, certificados e imágenes de antologías que falten.
 - Sitio: enlaces internos y secciones, imágenes, textos alternativos, títulos, scripts no autorizados, y que no se cuelen teléfonos, códigos postales, correos ajenos ni claves. No prueba si los enlaces a otros sitios siguen abiertos.
-- Si aparece un género, un reconocimiento o un tipo de enlace nuevo, hay que sumarlo ahí y en `src/lib/plantillas.mjs`.
+- Si aparece un género, un reconocimiento o un tipo de enlace nuevo, hay que sumarlo en `src/lib/sitio.mjs`.
 - Node 26, fijado en `package.json` y `.nvmrc`. Vercel toma la versión de `package.json`.
 - `.github/dependabot.yml`: una vez por mes GitHub propone las actualizaciones de las librerías. No usar `npm audit fix --force`.
 - Cada publicación importante lleva una etiqueta con la fecha (`v2026.12.26`), para poder volver a ella.

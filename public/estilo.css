@@ -33,7 +33,6 @@ button,input,select{font:inherit;color:inherit}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:2px;background:var(--ink);color:var(--bg);text-decoration:none;font:13px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
 .links{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 0}
-.pend{display:inline-block;font:13px/1.4 var(--mono);padding:2px 8px;border:1px dashed var(--mute);border-radius:2px;color:var(--mute);font-style:normal}
 dt{font-family:var(--mono);font-size:13px;letter-spacing:.04em;text-transform:uppercase;padding-top:3px}
 
 .foot{max-width:1240px;margin:48px auto 0;padding:19px 20px 40px;border-top:0;background:linear-gradient(var(--ink),var(--ink)) 50% 0/calc(100% - 40px) 1px no-repeat;color:var(--mute);font:13px/1.6 var(--mono)}

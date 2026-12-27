@@ -1,6 +1,6 @@
 {
 const $=s=>document.querySelector(s);
-const NIV=['Primer premio','Premio','Mención','Finalista','Publicación'];
+const {NIVELES:NIV,ENLACES}=JSON.parse($('#mapa-datos').textContent);
 const RANK={'Primer premio':0,'Premio':1,'Mención':1,'Finalista':1,'Publicación':2};
 let O=[],G=null,GEO=null,VIEW='globo',S={g:[],n:[],p:'',q:'',cn:false,lee:false,y:'',ord:'r',place:'',sel:'',todas:false};
 const CORTA=12,movil=matchMedia('(max-width:820px)');
@@ -95,7 +95,7 @@ function render(){
 function card(o){
   return `<div class="card"><h3${o.lang?` lang="${o.lang}"`:''}>${esc(o.t)}</h3>${o.frag?`<blockquote class="frag"${o.lang?` lang="${o.lang}"`:''}>${esc(o.frag)}</blockquote>`:''}<p class="k ${NV(o.n)}">${esc(o.r)}${o.ff?` · ${MESC[+o.ff.slice(5,7)-1]} ${o.ff.slice(0,4)}`:o.anio?` · ${o.anio}`:''}</p><p>${esc(o.cer)}${o.inst?` · ${esc(o.inst)}`:''}${o.part?`. ${esc(o.part)}`:''}.</p>
   <p class="where">${esc(o.g)} · ${esc(where(o))}${o.cn?(['latencia','endoparasito'].includes(o.id)?' · Firmado como Cyber Náufrago':' · Ciclo Cyber Náufrago'):''}${o.ded?' · Ubicación deducida':''}</p>
-  ${o.url?`<p><a href="${esc(o.url)}" target="_blank" rel="noopener">${({obra:'Leer la obra',publicacion:'Ver la publicación',fallo:'Ver el fallo',organizador:'Sitio del organizador'})[o.ut]||'Ver enlace'} ↗</a></p>`:''}${o.cert?`<p><a href="${esc(o.cert)}" target="_blank" rel="noopener">Ver el certificado ↗</a></p>`:''}<p><a href="${({'hijos-de-algo':'/libros/hijos-de-algo','inventario-de-lo-que-permanece':'/libros/inventario-de-lo-que-permanece','sector-de-solo-lectura':'/libros/sector-de-solo-lectura','siete-dias-para-no-ser-lobizon':'/libros/siete-dias-para-no-ser-lobizon'})[o.id]||'/obras/'+o.id}"><b>Página de la obra →</b></a></p></div>`;
+  ${o.url?`<p><a href="${esc(o.url)}" target="_blank" rel="noopener">${ENLACES[o.ut]||'Ver enlace'} ↗</a></p>`:''}${o.cert?`<p><a href="${esc(o.cert)}" target="_blank" rel="noopener">Ver el certificado ↗</a></p>`:''}<p><a href="${({'hijos-de-algo':'/libros/hijos-de-algo','inventario-de-lo-que-permanece':'/libros/inventario-de-lo-que-permanece','sector-de-solo-lectura':'/libros/sector-de-solo-lectura','siete-dias-para-no-ser-lobizon':'/libros/siete-dias-para-no-ser-lobizon'})[o.id]||'/obras/'+o.id}"><b>Página de la obra →</b></a></p></div>`;
 }
 function fly(p){if(VIEW==='plano'){flatTo(p);return}if(!G)return;G.pointOfView(p?{lat:p.lat,lng:p.lng,altitude:p.m&&p.m.length>1?Math.min(1.1,Math.max(.22,($('#globe').clientHeight/2)*Math.PI/180/Math.tan(25*Math.PI/180)*ancho(p.m)/260)):1.1}:{lat:3,lng:-38,altitude:1.95},1200)}
 function select(id){

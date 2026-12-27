@@ -40,21 +40,26 @@ El **id** es el título en minúsculas, sin tildes ni signos y con guiones: «En
 
 El año sale de la fecha. Si la obra no tiene fecha y no es de 2026, anotarlo en `ANIO`, en `datos.py`.
 
+La fecha de la última revisión, en Notas, se actualiza sola.
+
 Con la fecha cargada, la obra aparece sola en su ficha, el Mapa, Novedades, las cifras y, si se puede leer, en Leer en línea.
 
 ## Qué hay que mirar a mano
 - **Novedades:** la salida de un libro o de un número de revista no es un resultado; se carga en `EXTRA`, en `src/lib/plantillas.mjs`.
 - **Cyber Náufrago:** entra en «También del ciclo». Para sumarla al orden de lectura, va en `ORDER` (`plantillas.mjs`). Si solo lleva la firma, en `FIRMA` (`src/lib/relacionadas.mjs`).
 - **Biografías** de Autor y Prensa: si cambia la lista de países o de premios.
-- **Notas:** la fecha de la última revisión está en `plantillas.mjs` (`upd`).
-- **Género o nivel nuevo:** sumarlo en `plantillas.mjs`, `public/js/mapa.js` y `tools/revisar.mjs`.
+- **Género o nivel nuevo:** sumarlo en `src/lib/sitio.mjs`.
 
 ## Tapa y páginas de una antología o revista
 En `src/impresos.json`, copiar una entrada parecida. Campos: `id`, `tipo` (`antologia` o `revista`; sin él es una antología escaneada, con «Edición impresa»), `t` título, `sub`, `ed` editorial, `extra` edición e ISBN, `tapa`, `mini`, `contra`, `contraMini`, `link` y `obras` (id de cada obra, página e imágenes).
 Imágenes en `public/impresos/`: unos 800 px de ancho la tapa y 360 la miniatura (`-mini`).
 
 ## Un libro nuevo
-Además de lo anterior, necesita página propia en `src/pages/libros/` y sumarse a la lista de libros en `src/lib/plantillas.mjs`, `src/pages/obras/[id].astro`, `src/pages/index.astro`, `src/pages/libros.astro`, `src/pages/autor.astro`, `public/js/mapa.js`, `tools/revisar.mjs` y, para la redirección de la ficha, `vercel.json`.
+Además de lo anterior:
+1. Sumarlo a `LIBROS`, en `src/lib/sitio.mjs`, con su tapa y su línea. Con eso aparece en Inicio y en Publicaciones.
+2. Crear su página en `src/pages/libros/`, copiando la de otro libro.
+3. Agregar en `vercel.json` la redirección de `/obras/…` a `/libros/…`. Si falta, la revisión avisa.
+4. Sumarlo a mano en la lista de Autor (`src/pages/autor.astro`) y, si corresponde, en Prensa.
 
 ## Corregir una obra
 Se cambia en el archivo que corresponda de `tools/datos/` y se sigue igual. Si se corrige el título, también en `picks.py`, y revisar si cambió el id: aparece además en `certamenes.py`, `enlaces.tsv`, `certificados.tsv` e `impresos.json`, y la dirección vieja necesita una redirección en `vercel.json`.

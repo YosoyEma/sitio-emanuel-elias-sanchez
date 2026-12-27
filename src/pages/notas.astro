@@ -1,7 +1,126 @@
 ---
-import { rellena, notas } from '../lib/plantillas.mjs';
+import { SITIO } from '../lib/sitio.mjs';
+import { notas } from '../lib/plantillas.mjs';
 import Base from '../layouts/Base.astro';
-const props = {"title": "Notas · Emanuel Elías Sánchez", "description": "Cómo se armó el sitio de Emanuel Elías Sánchez: de dónde sale cada dato, qué respalda cada reconocimiento, cómo se ubicaron los lugares en el mapa, y créditos.", "path": "/notas", "css": "\n.hero{padding:48px 0 8px;max-width:760px}\n.hero h1{font-size:clamp(42px,6vw,72px);margin:4px 0 18px;line-height:.98}\n.hero .lead{font-size:clamp(18px,2vw,20px);margin:0;max-width:60ch}\n.doc{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:48px;margin-top:36px;border-top:1px solid var(--line);padding-top:32px}\n@media(max-width:860px){.doc{grid-template-columns:minmax(0,1fr);gap:8px}.toc{display:none}}\n.toc{position:sticky;top:24px;align-self:start;font-size:14px}\n.toc ol{list-style:none;margin:0;padding:0}\n.toc li{padding:5px 0;border-bottom:1px solid var(--line)}\n.toc a{text-decoration:none;color:var(--mute)}.toc a:hover{color:var(--ink)}\n.body section{padding:0 0 34px}\n.body h2{font-size:clamp(23px,2.4vw,28px);margin:0 0 12px}\n.body p,.body li{max-width:64ch}\n.body ul{padding-left:20px}.body li{margin:0 0 6px}\n.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:18px 0 6px;max-width:720px}\n@media(max-width:600px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}\n.nums div{border-top:2px solid var(--line);padding-top:8px}\n.nums b{display:block;font-family:var(--serif);font-size:34px;line-height:1}\n.nums span{font-size:13px;color:var(--mute)}\n.def{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;margin:14px 0;max-width:680px;font-size:15px}\n.def dt{font-weight:600}.def dd{margin:0}\n.def dd span{color:var(--mute)}\n", "bodyClass": null, "dupBrand": false, "contact": true, "foot": "", "scripts": [], "jsonld": null};
-const html = "\n\n<main class=\"wrap\" id=\"main\" tabindex=\"-1\">\n  <header class=\"hero\">\n    <p class=\"eyebrow\">Metodología y créditos</p>\n    <h1>Notas</h1>\n    <p class=\"lead\">Cómo se armó este sitio: de dónde sale cada dato, qué lo respalda y qué hacer cuando un dato falta.</p>\n  </header>\n\n  <div class=\"doc\">\n    <nav class=\"toc\" aria-label=\"En esta página\">\n      <ol>\n        <li><a href=\"#base\">La base de obras</a></li>\n        <li><a href=\"#respaldo\">Qué respalda cada reconocimiento</a></li>\n        <li><a href=\"#fechas\">Fechas</a></li>\n        <li><a href=\"#lugares\">Lugares en el mapa</a></li>\n        <li><a href=\"#participacion\">Participación</a></li>\n        <li><a href=\"#textos\">Fragmentos y textos</a></li>\n        <li><a href=\"#privacidad\">Privacidad</a></li>\n        <li><a href=\"#creditos\">Créditos</a></li>\n        <li><a href=\"#errores\">Correcciones</a></li>\n      </ol>\n    </nav>\n\n    <div class=\"body\">\n      <section id=\"base\">\n        <h2>La base de obras</h2>\n        <p>Todo el sitio sale de una sola base de datos. Cada obra tiene título, género, reconocimiento, certamen o publicación, institución organizadora, lugar, fecha, fragmento y enlaces. El inicio, el mapa, las páginas de obra, Cyber Náufrago y Leer en línea se generan a partir de esa base, así que las cifras se calculan de los datos y nunca se escriben a mano.</p>\n        <div class=\"nums\" id=\"nums\"></div>\n        <p>El punto de partida fue la semblanza del autor. Cada entrada se revisó contra las actas, los fallos, las publicaciones y los avisos de los organizadores. Cuando la semblanza y las fuentes no coincidían, el dato se revisó con el autor antes de publicarlo.</p>\n        <p>Quedan afuera, por ahora, las finales en convocatorias mensuales y periódicas.</p>\n      </section>\n\n      <section id=\"respaldo\">\n        <h2>Qué respalda cada reconocimiento</h2>\n        <p>Cada ficha lleva un solo enlace principal. Se elige en este orden de prioridad:</p>\n        <dl class=\"def\" id=\"links\"></dl>\n        <p>No se enlazan agregadores de bases de concursos. Algunas fichas suman, además, «Ver el certificado»: el diploma o la constancia que emitió el organizador.</p>\n        <p id=\"sin\"></p>\n      </section>\n\n      <section id=\"fechas\">\n        <h2>Fechas</h2>\n        <p>Cada fecha indica de dónde sale:</p>\n        <dl class=\"def\" id=\"ft\"></dl>\n        <p>Cuando no hay ninguna de esas fechas, la ficha muestra solo el año.</p>\n      </section>\n\n      <section id=\"lugares\">\n        <h2>Lugares en el mapa</h2>\n        <p>Cada punto marca la sede del certamen o de la publicación: la ciudad o el pueblo de la institución que organiza, no el lugar donde transcurre la obra.</p>\n        <ul id=\"lug\"></ul>\n        <p>Los contornos de los países salen de Natural Earth (escala 1:110 millones), de dominio público.</p>\n      </section>\n\n      <section id=\"participacion\">\n        <h2>Participación</h2>\n        <p>La cantidad de obras en competencia aparece solo cuando es pública: en el acta, en el fallo o en la publicación del certamen. Las cifras que llegaron únicamente por correo no se publican, y no se estima ninguna. Si una ficha no la muestra, es porque no hay un dato público.</p>\n        <p id=\"part\"></p>\n      </section>\n\n      <section id=\"textos\">\n        <h2>Fragmentos y textos</h2>\n        <p>Cada ficha cita un fragmento breve, copiado tal como figura en la obra, sin cortes ni retoques. Para leer los textos completos, los enlaces llevan a la revista, la antología o el sitio donde se publicaron (ver <a href=\"/leer\">Leer en línea</a>). La excepción son algunas antologías impresas: sus fichas muestran las páginas del libro donde sale la obra, que a veces la incluyen entera. Los derechos de cada edición son de sus editoriales y autores.</p>\n      </section>\n\n      <section id=\"privacidad\">\n        <h2>Privacidad</h2>\n        <p>Parte del respaldo viene de correos entre el autor y los organizadores. De esos correos se toman solo datos del certamen: fecha y resultado. No se publican nombres de terceros que aparezcan en ellos, salvo los de jurados que ya figuran en fallos o actas públicas. El único seudónimo que aparece es Cyber Náufrago, el nombre público del ciclo.</p>\n        <p>El sitio cuenta las visitas con Vercel Web Analytics: qué páginas se abren, desde qué sitio y país se llega y con qué tipo de dispositivo. No usa cookies de terceros ni identifica a quien visita.</p>\n      </section>\n\n      <section id=\"creditos\">\n        <h2>Créditos</h2>\n        <ul>\n          <li>Textos, obras y fragmentos: Emanuel Elías Sánchez.</li>\n          <li>Fotos del autor. Fotógrafo: Luis Quiroz.</li>\n          <li>Globo interactivo: <a href=\"https://github.com/vasturiano/globe.gl\" target=\"_blank\" rel=\"noopener\">globe.gl</a>, de Vasco Asturiano (licencia MIT).</li>\n          <li>Contornos de países: <a href=\"https://www.naturalearthdata.com/\" target=\"_blank\" rel=\"noopener\">Natural Earth</a>, vía world-atlas (dominio público).</li>\n          <li>Tipografías: Source Serif 4 y JetBrains Mono, de Google Fonts (licencia SIL Open Font).</li>\n          <li>Tapas: las de <i>Hijos de algo</i> (Editorial de la UAEMéx) e <i>Inventario de lo que permanece</i> (Sporting Club de les Lletres) son de sus ediciones. Las de antologías y revistas son de cada editorial o revista y se muestran para identificar la publicación; las de <i>Ficciones</i> y <i>Huellas de Mujer 2</i> salen de imágenes promocionales en perspectiva, enderezadas. Los libros en edición llevan una tapa provisoria.</li>\n        </ul>\n      </section>\n\n      <section id=\"errores\">\n        <h2>Correcciones</h2>\n        <p>Si encontrás un dato equivocado o un enlace que ya no funciona, se corrige en la base y se actualiza en todo el sitio. Para avisar, escribí a <a href=\"mailto:emanueldejuncal@gmail.com\">emanueldejuncal@gmail.com</a>.</p>\n        <p class=\"k\" id=\"upd\"></p>\n      </section>\n    </div>\n  </div>\n</main>\n\n";
+const d = notas();
+const css = `
+.hero{padding:48px 0 8px;max-width:760px}
+.hero h1{font-size:clamp(42px,6vw,72px);margin:4px 0 18px;line-height:.98}
+.hero .lead{font-size:clamp(18px,2vw,20px);margin:0;max-width:60ch}
+.doc{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:48px;margin-top:36px;border-top:1px solid var(--line);padding-top:32px}
+@media(max-width:860px){.doc{grid-template-columns:minmax(0,1fr);gap:8px}.toc{display:none}}
+.toc{position:sticky;top:24px;align-self:start;font-size:14px}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc li{padding:5px 0;border-bottom:1px solid var(--line)}
+.toc a{text-decoration:none;color:var(--mute)}.toc a:hover{color:var(--ink)}
+.body section{padding:0 0 34px}
+.body h2{font-size:clamp(23px,2.4vw,28px);margin:0 0 12px}
+.body p,.body li{max-width:64ch}
+.body ul{padding-left:20px}.body li{margin:0 0 6px}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:18px 0 6px;max-width:720px}
+@media(max-width:600px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.nums div{border-top:2px solid var(--line);padding-top:8px}
+.nums b{display:block;font-family:var(--serif);font-size:34px;line-height:1}
+.nums span{font-size:13px;color:var(--mute)}
+.def{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;margin:14px 0;max-width:680px;font-size:15px}
+.def dt{font-weight:600}.def dd{margin:0}
+.def dd span{color:var(--mute)}
+`;
 ---
-<Base {...props}><Fragment set:html={rellena(html, notas())} /></Base>
+<Base
+  title="Notas · Emanuel Elías Sánchez"
+  description="Cómo se armó el sitio de Emanuel Elías Sánchez: de dónde sale cada dato, qué respalda cada reconocimiento, cómo se ubicaron los lugares en el mapa, y créditos."
+  path="/notas"
+  css={css}
+>
+<main class="wrap" id="main" tabindex="-1">
+  <header class="hero">
+    <p class="eyebrow">Metodología y créditos</p>
+    <h1>Notas</h1>
+    <p class="lead">Cómo se armó este sitio: de dónde sale cada dato, qué lo respalda y qué hacer cuando un dato falta.</p>
+  </header>
+
+  <div class="doc">
+    <nav class="toc" aria-label="En esta página">
+      <ol>
+        <li><a href="#base">La base de obras</a></li>
+        <li><a href="#respaldo">Qué respalda cada reconocimiento</a></li>
+        <li><a href="#fechas">Fechas</a></li>
+        <li><a href="#lugares">Lugares en el mapa</a></li>
+        <li><a href="#participacion">Participación</a></li>
+        <li><a href="#textos">Fragmentos y textos</a></li>
+        <li><a href="#privacidad">Privacidad</a></li>
+        <li><a href="#creditos">Créditos</a></li>
+        <li><a href="#errores">Correcciones</a></li>
+      </ol>
+    </nav>
+
+    <div class="body">
+      <section id="base">
+        <h2>La base de obras</h2>
+        <p>Todo el sitio sale de una sola base de datos. Cada obra tiene título, género, reconocimiento, certamen o publicación, institución organizadora, lugar, fecha, fragmento y enlaces. El inicio, el mapa, las páginas de obra, Cyber Náufrago y Leer en línea se generan a partir de esa base, así que las cifras se calculan de los datos y nunca se escriben a mano.</p>
+        <div class="nums" id="nums" set:html={d.cifras}></div>
+        <p>El punto de partida fue la semblanza del autor. Cada entrada se revisó contra las actas, los fallos, las publicaciones y los avisos de los organizadores. Cuando la semblanza y las fuentes no coincidían, el dato se revisó con el autor antes de publicarlo.</p>
+        <p>Quedan afuera, por ahora, las finales en convocatorias mensuales y periódicas.</p>
+      </section>
+
+      <section id="respaldo">
+        <h2>Qué respalda cada reconocimiento</h2>
+        <p>Cada ficha lleva un solo enlace principal. Se elige en este orden de prioridad:</p>
+        <dl class="def" id="links" set:html={d.enlaces}></dl>
+        <p>No se enlazan agregadores de bases de concursos. Algunas fichas suman, además, «Ver el certificado»: el diploma o la constancia que emitió el organizador.</p>
+        <p id="sin" set:html={d.sinRespaldo}></p>
+      </section>
+
+      <section id="fechas">
+        <h2>Fechas</h2>
+        <p>Cada fecha indica de dónde sale:</p>
+        <dl class="def" id="ft" set:html={d.fechas}></dl>
+        <p>Cuando no hay ninguna de esas fechas, la ficha muestra solo el año.</p>
+      </section>
+
+      <section id="lugares">
+        <h2>Lugares en el mapa</h2>
+        <p>Cada punto marca la sede del certamen o de la publicación: la ciudad o el pueblo de la institución que organiza, no el lugar donde transcurre la obra.</p>
+        <ul id="lug" set:html={d.lugares}></ul>
+        <p>Los contornos de los países salen de Natural Earth (escala 1:110 millones), de dominio público.</p>
+      </section>
+
+      <section id="participacion">
+        <h2>Participación</h2>
+        <p>La cantidad de obras en competencia aparece solo cuando es pública: en el acta, en el fallo o en la publicación del certamen. Las cifras que llegaron únicamente por correo no se publican, y no se estima ninguna. Si una ficha no la muestra, es porque no hay un dato público.</p>
+        <p id="part" set:html={d.participacion}></p>
+      </section>
+
+      <section id="textos">
+        <h2>Fragmentos y textos</h2>
+        <p>Cada ficha cita un fragmento breve, copiado tal como figura en la obra, sin cortes ni retoques. Para leer los textos completos, los enlaces llevan a la revista, la antología o el sitio donde se publicaron (ver <a href="/leer">Leer en línea</a>). La excepción son algunas antologías impresas: sus fichas muestran las páginas del libro donde sale la obra, que a veces la incluyen entera. Los derechos de cada edición son de sus editoriales y autores.</p>
+      </section>
+
+      <section id="privacidad">
+        <h2>Privacidad</h2>
+        <p>Parte del respaldo viene de correos entre el autor y los organizadores. De esos correos se toman solo datos del certamen: fecha y resultado. No se publican nombres de terceros que aparezcan en ellos, salvo los de jurados que ya figuran en fallos o actas públicas. El único seudónimo que aparece es Cyber Náufrago, el nombre público del ciclo.</p>
+        <p>El sitio cuenta las visitas con Vercel Web Analytics: qué páginas se abren, desde qué sitio y país se llega y con qué tipo de dispositivo. No usa cookies de terceros ni identifica a quien visita.</p>
+      </section>
+
+      <section id="creditos">
+        <h2>Créditos</h2>
+        <ul>
+          <li>Textos, obras y fragmentos: Emanuel Elías Sánchez.</li>
+          <li>Fotos del autor. Fotógrafo: Luis Quiroz.</li>
+          <li>Globo interactivo: <a href="https://github.com/vasturiano/globe.gl" target="_blank" rel="noopener">globe.gl</a>, de Vasco Asturiano (licencia MIT).</li>
+          <li>Contornos de países: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>, vía world-atlas (dominio público).</li>
+          <li>Tipografías: Source Serif 4 y JetBrains Mono, de Google Fonts (licencia SIL Open Font).</li>
+          <li>Tapas: las de <i>Hijos de algo</i> (Editorial de la UAEMéx) e <i>Inventario de lo que permanece</i> (Sporting Club de les Lletres) son de sus ediciones. Las de antologías y revistas son de cada editorial o revista y se muestran para identificar la publicación; las de <i>Ficciones</i> y <i>Huellas de Mujer 2</i> salen de imágenes promocionales en perspectiva, enderezadas. Los libros en edición llevan una tapa provisoria.</li>
+        </ul>
+      </section>
+
+      <section id="errores">
+        <h2>Correcciones</h2>
+        <p>Si encontrás un dato equivocado o un enlace que ya no funciona, se corrige en la base y se actualiza en todo el sitio. Para avisar, escribí a <a href={`mailto:${SITIO.correo}`}>{SITIO.correo}</a>.</p>
+        <p class="k" id="upd" set:html={d.revision}></p>
+      </section>
+    </div>
+  </div>
+</main>
+</Base>
