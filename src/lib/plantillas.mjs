@@ -32,7 +32,8 @@ export function inicio(picks) {
       .map(([b, s]) => `<li${s === 'primeros premios' ? ' class="n1"' : ''}><b>${b}</b><span>${s}</span></li>`).join(''),
     paises: [...pais].sort((a, b) => b[1] - a[1]).map(([p, n]) => `<li>${esc(p)}<b>${n}</b></li>`).join(''),
     fragmentos: picks.map((id) => O.find((o) => o.id === id)).map((o) => `<article class="pick"><a href="/obras/${o.id}"><blockquote class="frag">${esc(o.frag)}</blockquote><h3>${esc(o.t)}</h3></a><p>${esc(o.r)} · ${esc(o.lugar || o.pais)}</p></article>`).join(''),
-    novedades: O.filter((o) => o.ff).sort((a, b) => b.ff.localeCompare(a.ff)).slice(0, 4).map((o) => `<li class="${color(o.n)}"><time datetime="${o.ff}">${+o.ff.slice(8)} ${mes3(o.ff)} ${o.ff.slice(0, 4)}</time> ${nuevo(o.ff)} <a href="${ruta(o.id)}"${LANG(o)}>${esc(o.t)}</a><p><span class="${color(o.n)}">${esc(o.ft === 'seleccion' ? 'Seleccionado' : o.r)}</span> · ${esc(o.cer)}</p></li>`).join(''),
+    // Las cuatro últimas de la página Novedades; si una obra salió dos veces, va lo más nuevo
+    novedades: eventos().filter((e, i, E) => !e.mes && E.findIndex((x) => x.href === e.href) === i).slice(0, 4).map((e) => `<li class="${color(e.n)}"><time datetime="${e.f}">${+e.f.slice(8)} ${mes3(e.f)} ${e.f.slice(0, 4)}</time> ${nuevo(e.f)} <a href="${e.href}"${LANG(e)}>${esc(e.t)}</a><p><span class="${color(e.n)}">${esc(e.corto || e.what)}</span> · ${esc((e.donde || e.p).replace(/\.$/, ''))}</p></li>`).join(''),
   };
 }
 
@@ -130,12 +131,16 @@ const EXTRA = [
   { f: '2026-09-01', mes: true, tipo: 'pub', n: 'Publicación', big: true, t: 'Inventario de lo que permanece', what: 'Sale el libro', p: 'Edición impresa de Sporting Club de les Lletres (València).', href: ruta('inventario-de-lo-que-permanece'), out: '/lecturas/inventario-de-lo-que-permanece.pdf', outl: 'Leer el libro' },
 ];
 const ABIERTOS = 3; // meses que van desplegados; el mismo número está en public/js/novedades.js
-export function novedades() {
+// Resultados con fecha de la base y salidas de EXTRA, de lo más nuevo a lo más viejo
+function eventos() {
   const verbo = (o) => (o.ft === 'seleccion' ? (o.r === 'Revista' ? 'Seleccionado para la revista' : 'Seleccionado para la antología') : o.n === 'Finalista' ? 'Finalista' : o.r);
-  const E = O.filter((o) => o.ff).map((o) => ({
-    f: o.ff, tipo: o.ft === 'seleccion' ? 'pub' : 'premio', big: esLibro(o.id) && o.n === 'Primer premio', t: o.t, n: o.n, lang: o.lang, what: verbo(o),
+  return O.filter((o) => o.ff).map((o) => ({
+    f: o.ff, tipo: o.ft === 'seleccion' ? 'pub' : 'premio', big: esLibro(o.id) && o.n === 'Primer premio', t: o.t, n: o.n, lang: o.lang, what: verbo(o), corto: o.ft === 'seleccion' ? 'Seleccionado' : o.r, donde: o.cer,
     p: `${o.cer}${o.inst && o.n !== 'Publicación' ? `, ${o.inst}` : ''} · ${o.lugar ? o.lugar + ', ' : ''}${o.pais === 'Sin dato' ? 'lugar sin dato' : o.pais}`, href: ruta(o.id), out: o.url, outl: ENLACES[o.ut] || 'Ver enlace',
   })).concat(EXTRA).sort((a, b) => b.f.localeCompare(a.f) || (!!b.big - !!a.big));
+}
+export function novedades() {
+  const E = eventos();
   const fila = (e) => `<li class="ev ${color(e.n)}${e.big ? ' big' : ''}" data-tipo="${e.tipo}">
     <span class="d"><span class="sr">${e.mes ? 'En el mes' : 'Día ' + +e.f.slice(8)}: </span><span aria-hidden="true">${e.mes ? '·' : +e.f.slice(8)}</span></span>
     <p class="t"><a href="${e.href}"${LANG(e)}>${esc(e.t)}</a>${e.mes ? '' : ' ' + nuevo(e.f)}</p>

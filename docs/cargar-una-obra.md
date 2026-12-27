@@ -45,7 +45,7 @@ La fecha de la última revisión, en Notas, se actualiza sola.
 Con la fecha cargada, la obra aparece sola en su ficha, el Mapa, Novedades, las cifras y, si se puede leer, en Leer en línea.
 
 ## Qué hay que mirar a mano
-- **Novedades:** la salida de un libro o de un número de revista no es un resultado; se carga en `EXTRA`, en `src/lib/plantillas.mjs`.
+- **Novedades:** la salida de un libro o de un número de revista no es un resultado; se carga en `EXTRA`, en `src/lib/plantillas.mjs`. De ahí pasa a Novedades y a «Últimas novedades» del Inicio.
 - **Cyber Náufrago:** entra en «También del ciclo». Para sumarla al orden de lectura, va en `ORDER` (`plantillas.mjs`). Si solo lleva la firma, en `FIRMA` (`src/lib/relacionadas.mjs`).
 - **Biografías** de Autor y Prensa: si cambia la lista de países o de premios.
 - **Género o nivel nuevo:** sumarlo en `src/lib/sitio.mjs`.
