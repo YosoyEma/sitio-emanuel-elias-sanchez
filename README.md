@@ -33,7 +33,7 @@ Sitio estático hecho con Astro 7. Publicado en https://yosoyema.vercel.app (Ver
 - `public/`: estilos (`estilo.css`), fotos, tapas, certificados, contornos del mapa.
 - `tools/tapas/tapas.py`: dibuja las tapas provisorias de los libros en edición (`public/tapas/*-provisoria.jpg`). Cuando salga la tapa definitiva, reemplazar la imagen en Inicio, Publicaciones, Cyber Náufrago y la página del libro.
 - `tools/tapas/livianas.py`: hace la versión liviana (`.webp`) de cada tapa, que es la que muestran las páginas. El `.jpg` queda como original y para descargar en Prensa. Correrla al cambiar una tapa.
-- `public/vendor/`: librerías del globo y del mapa plano, alojadas en el sitio, con sus licencias.
+- `src/lib/librerias.mjs`: las librerías del globo y del mapa plano. Se toman de los paquetes al armar el sitio y se sirven desde `/vendor/`, sin servicios externos. Las licencias están en `public/vendor/LICENCIAS.txt`.
 - Colores de los reconocimientos (`--n1`, `--n2`, `--n3` en `estilo.css`): ámbar, primer premio; verde agua, premio, mención o final; gris, publicación.
 - `astro.config.mjs` y `public/robots.txt`: la dirección del sitio (`SITE`). Cambiarla en los dos cuando haya dominio propio.
 - `vercel.json`: direcciones limpias, sin `.html`; redirecciones (la dirección vieja y las fichas de los cuatro libros, que van a `/libros/…`); encabezados de seguridad y caché. Si se suma un servicio externo (video, mapa, fuente), hay que habilitarlo en `Content-Security-Policy` o el navegador lo bloquea.
