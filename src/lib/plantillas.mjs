@@ -104,10 +104,10 @@ export function cyber() {
 
 /* ---------- Leer en línea ---------- */
 export function leer() {
-  const GRUPO = (g) => (/libro/i.test(g) ? 'Libro' : /cuento/i.test(g) ? 'Cuento' : /poes/i.test(g) ? 'Poesía' : 'Formas breves');
+  const GRUPO = (g) => (/libro|poemario|novela/i.test(g) ? 'Libro' : /cuento/i.test(g) ? 'Cuento' : /poes/i.test(g) ? 'Poesía' : 'Formas breves');
   const ORDEN = ['Libro', 'Cuento', 'Poesía', 'Formas breves'];
   const LEER = { 'hijos-de-algo': 'https://ri.uaemex.mx/bitstream/handle/20.500.11799/144659/Hijos%20de%20algo.pdf?sequence=1&isAllowed=y' };
-  const PUB = { 'hijos-de-algo': 'Editorial de la UAEMéx · repositorio institucional' };
+  const PUB = { 'hijos-de-algo': 'Editorial de la UAEMéx · repositorio institucional', 'inventario-de-lo-que-permanece': 'Sporting Club de les Lletres · edición completa' };
   const fmt = (u) => (/calameo|heyzine/.test(u) ? 'visor digital' : /\.pdf|dropbox|bitstream/.test(u) ? 'PDF' : 'página web');
   const rows = O.filter((o) => o.ut === 'obra' && o.url), by = new Map();
   for (const o of rows) {
@@ -138,7 +138,7 @@ export function leer() {
 const EXTRA = [
   { f: '2026-12-17', tipo: 'pub', n: 'Publicación', t: 'Talle único', what: 'Publicado en revista', p: 'Revista Explorando Arte y Cultura de Latinoamérica n.º 3, «Horizontes que nos unen» (Cali, Colombia).', href: '/obras/talle-unico', out: 'https://heyzine.com/flip-book/0bf09ecd19.html#page/92', outl: 'Leer la obra' },
   { f: '2026-10-12', tipo: 'pub', n: 'Publicación', big: true, t: 'Hijos de algo', what: 'Sale el libro', p: 'Editorial de la UAEMéx, primera edición. Se puede descargar gratis desde el repositorio institucional.', href: href('hijos-de-algo'), out: 'https://ri.uaemex.mx/bitstream/handle/20.500.11799/144659/Hijos%20de%20algo.pdf?sequence=1&isAllowed=y', outl: 'Descargar el PDF' },
-  { f: '2026-09-01', mes: true, tipo: 'pub', n: 'Publicación', big: true, t: 'Inventario de lo que permanece', what: 'Sale el libro', p: 'Edición impresa de Sporting Club de les Lletres (València).', href: href('inventario-de-lo-que-permanece') },
+  { f: '2026-09-01', mes: true, tipo: 'pub', n: 'Publicación', big: true, t: 'Inventario de lo que permanece', what: 'Sale el libro', p: 'Edición impresa de Sporting Club de les Lletres (València).', href: href('inventario-de-lo-que-permanece'), out: '/lecturas/inventario-de-lo-que-permanece.pdf', outl: 'Leer el libro' },
 ];
 const ABIERTOS = 3; // meses que van desplegados; el mismo número está en public/js/novedades.js
 export function novedades() {

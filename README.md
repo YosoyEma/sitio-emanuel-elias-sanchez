@@ -20,6 +20,7 @@ Sitio estático hecho con Astro 7. Publicado en https://yosoyema.vercel.app (Ver
   - `enlaces.tsv`: el enlace de cada ficha (orden: obra, publicación, fallo, organizador).
   - `certificados.tsv`: qué ficha muestra «Ver el certificado».
   - `certamenes.py`: certamen, institución, fecha del resultado y participación pública. La columna de cifras que solo figuran en correos va vacía: el repositorio es público.
+- `public/lecturas/`: libros completos en PDF, solo con autorización de la editorial (*Inventario de lo que permanece*, 27/12/2026). Tienen su propia política de seguridad en `vercel.json`, para que el navegador pueda mostrarlos.
 - `marca/`: el logo en SVG y PNG para imprenta, prensa y redes (cuándo usar cada uno, en `LEEME.txt`). Lo genera `tools/marca/marca.py` desde `src/components/Marca.astro`. No se publica en el sitio.
 - `src/impresos.json`: las antologías impresas (tapa, contratapa, editorial, datos legales, páginas por obra, enlaces). Imágenes en `public/impresos/`.
 - `src/pages/obras/[id].astro`: molde de la página de cada obra (`/obras/ajo-blando`), con el fragmento, los datos, el bloque de la publicación a todo el ancho y el visor de tapas y páginas.

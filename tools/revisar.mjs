@@ -33,7 +33,8 @@ function datos() {
       else if (o.ff > manana) e(`la fecha del resultado es futura: ${o.ff}`);
       if (!o.ft) e('tiene fecha y no dice de dónde sale (ft)');
     }
-    if (o.url && !/^https?:\/\/[^\s]+\.[^\s]+$/.test(o.url)) e(`enlace mal escrito: ${o.url}`);
+    if (o.url?.startsWith('/')) { if (!existsSync(join(RAIZ, 'public', o.url))) e(`falta el archivo ${o.url}`); }
+    else if (o.url && !/^https?:\/\/[^\s]+\.[^\s]+$/.test(o.url)) e(`enlace mal escrito: ${o.url}`);
     if (o.url && !o.ut) e('tiene enlace y no dice de qué tipo es (ut)');
     if (o.cert && !existsSync(join(RAIZ, 'public', o.cert))) e(`falta el certificado ${o.cert}`);
     if ((o.lat == null) !== (o.lon == null) || Math.abs(o.lat ?? 0) > 90 || Math.abs(o.lon ?? 0) > 180) e('coordenadas incompletas o imposibles');

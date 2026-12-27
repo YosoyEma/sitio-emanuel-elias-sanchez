@@ -34,7 +34,7 @@ El **id** es el título en minúsculas, sin tildes ni signos y con guiones: «En
    "id": ("Certamen", "Institución", "2027-01-15", "aviso", "", None),
    ```
    La fecha es la del resultado, y el tipo dice de dónde sale: `fallo`, `aviso`, `seleccion` o `entrega`. Sin fecha, van las dos vacías. El quinto dato es la participación, solo si es pública. El último queda siempre en `None`.
-5. **`tools/datos/enlaces.tsv`:** un solo enlace, el mejor que haya: `obra`, `publicacion`, `fallo` u `organizador`, en ese orden. Cuatro columnas separadas por tabulador: id, tipo, dirección y nota (de dónde salió).
+5. **`tools/datos/enlaces.tsv`:** un solo enlace, el mejor que haya: `obra`, `publicacion`, `fallo` u `organizador`, en ese orden. Cuatro columnas separadas por tabulador: id, tipo, dirección y nota (de dónde salió). Si el texto está alojado en el sitio, con permiso de quien lo editó, la dirección es `/lecturas/archivo.pdf`.
 6. **Certificado, si hay:** imagen en `public/certificados/` y una línea en `certificados.tsv`. Tapar antes correos, domicilios y teléfonos.
 7. **Tapa o páginas, si salió impresa:** ver abajo.
 
