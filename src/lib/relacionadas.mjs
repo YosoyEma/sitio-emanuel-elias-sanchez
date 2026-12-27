@@ -1,4 +1,4 @@
-// Obras relacionadas de cada ficha. Se calcula una vez, para las 107 obras juntas:
+// Obras relacionadas de cada ficha. Se calcula una vez, para todas las obras juntas:
 // primero las del mismo libro, revista o certamen; después las del mismo género (los libros entre sí);
 // después las del mismo país, y si hace falta, el resto.
 // A igual cercanía va la que menos veces salió, para que todas aparezcan en alguna ficha.

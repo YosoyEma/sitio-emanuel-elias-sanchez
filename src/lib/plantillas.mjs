@@ -95,7 +95,7 @@ export function leer() {
   const GRUPO = (g) => (/libro|poemario|novela/i.test(g) ? 'Libro' : /cuento/i.test(g) ? 'Cuento' : /poes/i.test(g) ? 'Poesía' : 'Formas breves');
   const ORDEN = ['Libro', 'Cuento', 'Poesía', 'Formas breves'];
   const LEER = { 'hijos-de-algo': 'https://ri.uaemex.mx/bitstream/handle/20.500.11799/144659/Hijos%20de%20algo.pdf?sequence=1&isAllowed=y' };
-  const PUB = { 'hijos-de-algo': 'Editorial de la UAEMéx · repositorio institucional', 'inventario-de-lo-que-permanece': 'Sporting Club de les Lletres · edición completa' };
+  const PUB = { 'hijos-de-algo': 'Editorial de la UAEMéx · repositorio institucional', 'inventario-de-lo-que-permanece': 'Sporting Club de les Lletres · edición completa', 'ciclo-de-lavado': '«Mundos de aquí y de allá» · Ghazal Editorial' };
   const fmt = (u) => (/calameo|heyzine/.test(u) ? 'visor digital' : /\.pdf|dropbox|bitstream/.test(u) ? 'PDF' : 'página web');
   const rows = O.filter((o) => o.ut === 'obra' && o.url), by = new Map();
   for (const o of rows) {
@@ -124,6 +124,7 @@ export function leer() {
 /* ---------- Novedades ---------- */
 // Salidas de libros y revistas (carga manual). mes: true = solo se conoce el mes.
 const EXTRA = [
+  { f: '2026-12-27', tipo: 'pub', n: 'Publicación', t: 'Ciclo de lavado', what: 'Publicado en antología', p: '«Mundos de aquí y de allá», Ghazal Editorial (Colombia). Edición digital e impresa.', href: '/obras/ciclo-de-lavado', out: 'https://heyzine.com/flip-book/08ea3bc223.html#page/129', outl: 'Leer la obra' },
   { f: '2026-12-17', tipo: 'pub', n: 'Publicación', t: 'Talle único', what: 'Publicado en revista', p: 'Revista Explorando Arte y Cultura de Latinoamérica n.º 3, «Horizontes que nos unen» (Cali, Colombia).', href: '/obras/talle-unico', out: 'https://heyzine.com/flip-book/0bf09ecd19.html#page/92', outl: 'Leer la obra' },
   { f: '2026-10-12', tipo: 'pub', n: 'Publicación', big: true, t: 'Hijos de algo', what: 'Sale el libro', p: 'Editorial de la UAEMéx, primera edición. Se puede descargar gratis desde el repositorio institucional.', href: ruta('hijos-de-algo'), out: 'https://ri.uaemex.mx/bitstream/handle/20.500.11799/144659/Hijos%20de%20algo.pdf?sequence=1&isAllowed=y', outl: 'Descargar el PDF' },
   { f: '2026-09-01', mes: true, tipo: 'pub', n: 'Publicación', big: true, t: 'Inventario de lo que permanece', what: 'Sale el libro', p: 'Edición impresa de Sporting Club de les Lletres (València).', href: ruta('inventario-de-lo-que-permanece'), out: '/lecturas/inventario-de-lo-que-permanece.pdf', outl: 'Leer el libro' },

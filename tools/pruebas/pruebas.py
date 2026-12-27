@@ -89,7 +89,11 @@ async def funciones(b, S):
         g = await abre(b, S + '/mapa', w, quieto=False); await g.wait_for_timeout(2500)
         total = len(json.loads((R / 'src/obras.json').read_text()))
         exige((await g.inner_text('#cnt')).startswith(f'{total} de {total}'), f'Mapa a {w}: muestra las {total} obras')
-        await g.fill('#fq', 'raiz'); await g.wait_for_timeout(600); exige((await g.inner_text('#cnt')).startswith('1 de'), f'Mapa a {w}: el buscador ignora tildes')
+        await g.fill('#fq', 'raiz')
+        for _ in range(40):  # el globo puede demorar la respuesta mientras carga
+            if (await g.inner_text('#cnt')).startswith('1 de'): break
+            await g.wait_for_timeout(250)
+        exige((await g.inner_text('#cnt')).startswith('1 de'), f'Mapa a {w}: el buscador ignora tildes')
         await g.fill('#fq', ''); await g.click('#view button[data-v=plano]'); await g.wait_for_timeout(600)
         exige(await g.locator('#sellos .st').count() > 5, f'Mapa a {w}: mapa plano con sellos')
         await g.click('#view button[data-v=globo]'); await g.wait_for_timeout(2500); exige(await g.locator('canvas').count() == 1, f'Mapa a {w}: globo')

@@ -374,6 +374,27 @@
   "mini": "/impresos/flores-en-la-acera-mini.jpg"
  },
  {
+  "id": "mundos-de-aqui-y-de-alla",
+  "tipo": "antologia",
+  "t": "Mundos de aquí y de allá",
+  "sub": "antología de cuentos, I Concurso de Escritura de Cuento de Ciencia Ficción «Umbral»",
+  "ed": "Ghazal Editorial",
+  "extra": "2026 · 290 páginas",
+  "link": {
+   "href": "https://www.autoreseditores.com/libro/37619/antologia/mundos-de-aqui-y-de-alla.html",
+   "label": "Autores Editores (impresión bajo demanda)"
+  },
+  "obras": [
+   {
+    "id": "ciclo-de-lavado",
+    "pags": "129–133",
+    "imgs": []
+   }
+  ],
+  "tapa": "/impresos/mundos-de-aqui-y-de-alla.jpg",
+  "mini": "/impresos/mundos-de-aqui-y-de-alla-mini.jpg"
+ },
+ {
   "id": "ficciones",
   "tipo": "antologia",
   "t": "Ficciones",

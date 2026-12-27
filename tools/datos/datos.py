@@ -71,6 +71,7 @@ O = [
 ("Pintura fresca","Cuento",ME,"Mención","«Escritos al primer amor» · Belgrano Cultura. Más de 150 escritores de 11 países.","Córdoba","Premios",0,""),
 ("Despertar","Cuento",PU,"Antología","Concurso «Cortito y al pie» · Editorial Camalote.","Paraná","Cyber Náufrago",CN,""),
 ("Nueva Venecia","Cuento",PU,"Antología","Concurso de Relato Breve «Osvaldo Soriano».","La Plata","Cyber Náufrago",CN,""),
+("Ciclo de lavado","Cuento",PU,"Antología","I Concurso de Ciencia Ficción «Umbral» · Ghazal Editorial. Antología «Mundos de aquí y de allá».","Bogotá","Cyber Náufrago",CN,""),
 ("Actualización 4.7","Cuento",FI,"Finalista","Concurso «100 de 100».","España","Cyber Náufrago",CN,""),
 ("Lo que no puedo borrar","Microrrelato",FI,"Finalista","I Certamen de Microrrelatos · Festival Literario Atlántica.","Huelva","Cyber Náufrago",CN,""),
 ("El Ojo Que Parpadea","Cuento",FI,"Finalista","VI Concurso Letraheridos. Publicado en la Revista Letraheridos n.º 48.","Barcelona","Cyber Náufrago",CN,"https://letraheridos.es/2026/08/24/revista-letraheridas-482026-agosto-ano-8/"),

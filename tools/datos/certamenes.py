@@ -33,6 +33,7 @@ C = {
 "bruxismo": ("X Premio Literario Internacional «Letras de Iberoamérica»", "Revista En sentido figurado", "2026-08-31", "fallo", "", None),
 "el-loro": ("VIII Concurso «Epitafios para el Cementerio de Torrero»", "Ayuntamiento de Zaragoza", "2026-12-04", "fallo", "", None),
 "arqueologia-recursiva": ("I Concurso de Escritura de Ciencia Ficción «Umbral»", "Ghazal Editorial", "2026-08-21", "aviso", "", None),
+"ciclo-de-lavado": ("I Concurso de Escritura de Ciencia Ficción «Umbral»", "Ghazal Editorial", "2026-09-17", "seleccion", "", None),
 "devolucion": ("V Certamen Literario «Agustín Sánchez Rodrigo» – Villa de Serradilla", "", "2026-06-17", "aviso", "", None),
 "las-instrucciones-de-mi-padre": ("II Concurso de Escritura «Relato Vivo»", "Ghazal Editorial", "2026-03-23", "aviso", "", None),
 "bye": ("1.° Concurso Provincial de Poesía y Ajedrez «GM Sandro Mareco»", "Club de Ajedrez del Observatorio UNLP", "2026-11-29", "aviso", "", None),
