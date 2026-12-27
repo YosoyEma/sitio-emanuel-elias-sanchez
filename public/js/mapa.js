@@ -206,6 +206,15 @@ function initGlobe(){
   if(GEO)G.polygonsData(GEO.features).polygonAltitude(0.003).polygonCapColor(()=>'rgba(0,0,0,0)').polygonSideColor(()=>'rgba(0,0,0,0)').polygonStrokeColor(()=>css('--land'));
   G.controls().autoRotate=!matchMedia('(prefers-reduced-motion:reduce)').matches;G.controls().autoRotateSpeed=0.35;
   el.addEventListener('pointerdown',()=>G.controls().autoRotate=false,{once:true});
+  /* Pellizco con un dedo sobre un sello: el sello le pasa ese dedo al globo, para que se acerque el globo y no la página */
+  const dedos=new Map(),lienzo=G.renderer().domElement;
+  el.addEventListener('pointerdown',e=>{
+    if(e.pointerType!=='touch')return;
+    dedos.set(e.pointerId,e.target!==lienzo&&e);
+    if(dedos.size<2)return;
+    dedos.forEach((d,id)=>{if(d){dedos.set(id,false);lienzo.dispatchEvent(new PointerEvent('pointerdown',d))}});
+  },true);
+  ['pointerup','pointercancel'].forEach(t=>addEventListener(t,e=>dedos.delete(e.pointerId),true));
   /* Al acercar o alejar, los grupos se arman de nuevo */
   let tz=0;G.onZoom(()=>{if(tz)return;tz=setTimeout(()=>{tz=0;if(Math.abs(G.pointOfView().altitude/altG-1)>.08)pintaGlobo()},140)});
   fly(null);
