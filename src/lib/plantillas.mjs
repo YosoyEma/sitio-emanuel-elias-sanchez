@@ -63,7 +63,7 @@ export function notas() {
 
 /* ---------- Cyber Náufrago ---------- */
 export function cyber() {
-  const ORDER = ['despertar', 'nueva-venecia', 'actualizacion-4-7', 'lo-que-no-puedo-borrar', 'republica-olvidada', 'el-ojo-que-parpadea', 'arqueologia-recursiva', 'el-peso-de-la-galena'];
+  const ORDER = ['despertar', 'nueva-venecia', 'actualizacion-4-7', 'lo-que-no-puedo-borrar', 'ciclo-de-lavado', 'republica-olvidada', 'el-ojo-que-parpadea', 'arqueologia-recursiva', 'el-peso-de-la-galena'];
   const NOVELA = new Set(['despertar', 'nueva-venecia', 'arqueologia-recursiva', 'lo-que-no-puedo-borrar']);
   const REC = { 'Antología': 'Publicado en antología', Revista: 'Publicado en revista' };
   const by = Object.fromEntries(O.map((o) => [o.id, o]));
