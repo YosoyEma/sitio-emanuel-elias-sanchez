@@ -109,7 +109,7 @@ O = [
 ("Una vez","Cuento",PU,"Antología","«90 años de memoria y relatos» · Editorial Una Página Propia.","España","Narrativa",0,""),
 ("La fiesta ajena","Cuento",PU,"Antología","Concurso «22 de junio de 1986» · Revista Meta-Sentidos en juego.","Argentina","Narrativa",0,""),
 ("Nadie la pintó","Cuento",PU,"Antología","Antología de terror del conurbano · Obrador Editorial Artesanal.","José León Suárez","Narrativa",0,""),
-("El remedio no autorizado","Cuento",PU,"Antología","«Huellas de Mujer 2» · Mujeres para el Diálogo y la Educación.","España","Narrativa",0,""),
+("El remedio no autorizado","Cuento",PU,"Antología","«Huellas de Mujer 2» · Mujeres para el Diálogo y la Educación.","Madrid","Narrativa",0,""),
 ("Fondeo","Cuento",PU,"Antología","Concurso «Con vista al mar» · Cepes Ediciones.","Mar del Plata","Narrativa",0,""),
 ("El inventario","Microrrelato",PU,"Antología","«Lo hermoso es vivir» · Trazo Lunar Editora.","Córdoba","Narrativa",0,""),
 ("La deuda del panadero","Microrrelato",PU,"Antología","«Lo hermoso es vivir» · Trazo Lunar Editora.","Córdoba","Narrativa",0,""),

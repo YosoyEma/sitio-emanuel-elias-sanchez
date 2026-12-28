@@ -443,7 +443,9 @@
    }
   ],
   "tapa": "/impresos/huellas-de-mujer-2.jpg",
-  "mini": "/impresos/huellas-de-mujer-2-mini.jpg"
+  "mini": "/impresos/huellas-de-mujer-2-mini.jpg",
+  "contra": "/impresos/huellas-de-mujer-2-contratapa.jpg",
+  "contraMini": "/impresos/huellas-de-mujer-2-contratapa-mini.jpg"
  },
  {
   "id": "di-lo-que-quieres-decir-2026",
