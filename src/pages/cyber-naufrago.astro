@@ -47,25 +47,25 @@ body.noche{--bg:#070B0A;--ink:#CFE7DF;--mute:#7FA89C;--line:#1F2E2A;--panel:#0E1
 ---
 <Base
   title="Cyber Náufrago · Emanuel Elías Sánchez"
-  description="Cyber Náufrago, ciclo de ciencia ficción de Emanuel Elías Sánchez ambientado en una Buenos Aires anegada: nueve relatos en orden de lectura y la novela Sector de sólo lectura."
+  description="Cyber Náufrago, ciclo de ciencia ficción de Emanuel Elías Sánchez ambientado en una Buenos Aires anegada: diez relatos en orden de lectura y la novela Sector de sólo lectura."
   path="/cyber-naufrago"
   bodyClass="noche"
   css={css}
 >
 <main class="wrap" id="main" tabindex="-1">
   <header class="hero">
-    <p class="log">&gt; <b>ARIA</b> · registro del ciclo · Buenos Aires · 2033–2035</p>
+    <p class="log">&gt; <b>ARIA</b> · registro del ciclo · Buenos Aires</p>
     <p class="eyebrow">Ciclo de ciencia ficción · seudónimo de Emanuel Elías Sánchez</p>
     <h1>Cyber Náufrago</h1>
     <p class="lead">Una Buenos Aires del futuro próximo, anegada, donde la tecnología tardó décadas en cumplir lo que prometió y las consecuencias las cargaron siempre los mismos.</p>
-    <p class="lead">Los relatos comparten protagonista: Emanuel, un programador con una pierna ortopédica. En la mayoría aparece también ARIA, la inteligencia artificial que convive con él entre 2033 y 2035. Cada relato se lee por separado; en este orden, forman un arco.</p>
+    <p class="lead">Los relatos comparten protagonista: Emanuel, un programador con una pierna ortopédica. En la mayoría aparece también ARIA, la inteligencia artificial que convive con él. Cada relato se lee por separado; en este orden, forman un arco.</p>
     <dl class="facts" id="facts" set:html={d.datos}></dl>
   </header>
 
   <section class="block" aria-labelledby="h-arc">
-    <p class="log">&gt; Nueve registros · orden de lectura</p>
+    <p class="log">&gt; Diez registros · orden de lectura</p>
     <h2 id="h-arc">Orden de lectura</h2>
-    <p class="sub">Nueve relatos, del primero al último. Los marcados con «Reelaborado en la novela» fueron retomados y reelaborados en <i>Sector de sólo lectura</i>.</p>
+    <p class="sub">Diez relatos, del primero al último. Los marcados con «Reelaborado en la novela» fueron retomados y reelaborados en <i>Sector de sólo lectura</i>.</p>
     <ol class="arc" id="arc" set:html={d.orden}></ol>
   </section>
 
@@ -85,11 +85,11 @@ body.noche{--bg:#070B0A;--ink:#CFE7DF;--mute:#7FA89C;--line:#1F2E2A;--panel:#0E1
     </div>
   </section>
 
-  <section class="block also" aria-labelledby="h-also" id="also">
+  {d.ciclo && (<section class="block also" aria-labelledby="h-also" id="also">
     <h2 id="h-also">También del ciclo</h2>
     <p class="sub">Con Emanuel y ARIA, fuera del orden de lectura.</p>
     <ol class="arc" id="also-list" set:html={d.ciclo}></ol>
-  </section>
+  </section>)}
 
   <section class="block also" aria-labelledby="h-firm" id="firm">
     <h2 id="h-firm">También firmado como Cyber Náufrago</h2>

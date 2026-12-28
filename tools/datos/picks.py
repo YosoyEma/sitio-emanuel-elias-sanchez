@@ -93,9 +93,9 @@ add("Tres poemas en «Gritos en Susurros»",N+"el_duelo_que_nadie_vio.txt","""El
 que adentro lleva años encendido.""")
 add("Telegrama de renuncia y Las paralelas",N+"telegrama_de_renuncia.txt","""Yo vine a no querer más
 y la fila no entiende la diferencia.""")
-add("Cicatriz, Custodio y Testosterona",N+"testosterona.txt","""Ese llanto ya,
-y no lo seca rápido,
-él no lo seca.""")
+add("Custodio",N+"custodio.txt","""Un pasillo gris,
+nadie cuenta sus pasos,
+él. De pie. Solo.""")
 add("Aura",N+"aura.txt","""El nervio es más veloz, más verdadero
 que llega antes que toda la conciencia,
 la piel tensa su código severo,""")

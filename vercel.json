@@ -32,6 +32,11 @@
       "source": "/obras/siete-dias-para-no-ser-lobizon",
       "destination": "/libros/siete-dias-para-no-ser-lobizon",
       "permanent": true
+    },
+    {
+      "source": "/obras/cicatriz-custodio-y-testosterona",
+      "destination": "/obras/custodio",
+      "permanent": true
     }
   ],
   "headers": [

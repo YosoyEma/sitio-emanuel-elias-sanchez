@@ -127,7 +127,7 @@ O = [
 ("Fe de erratas (Trazo Lunar)","Cuento",PU,"Antología","«Mientras algo comienza» · Trazo Lunar Editora.","Córdoba","Narrativa",0,""),
 ("Costado","Poesía",FI,"Finalista","I Concurso Nacional de Poesía · Biblioteca Popular Manuel Belgrano.","Pinamar","Poesía",0,""),
 ("Te lo digo con las manos","Poesía",PU,"Antología","11.º Concurso Versos Compartidos, libro «El Amor».","Montevideo","Poesía",0,""),
-("Cicatriz, Custodio y Testosterona","Haiku y formas breves",PU,"Antología","12.º Certamen de Siglema 575 · Scriba NYC.","Nueva York","Poesía",0,""),
+("Custodio","Haiku y formas breves",PU,"Antología","12.º Certamen de Siglema 575 · Scriba NYC.","Nueva York","Poesía",0,""),
 ("Haiku (Hotaru)","Haiku y formas breves",PU,"Antología","«Flores en la acera» · II Certamen de Haiku Hotaru.","Córdoba (Andalucía)","Poesía",0,""),
 ("El caldo","Poesía",PU,"Antología","Antología Poesía Postal 2027 · Almas Viejas Editorial.","Chihuahua","Poesía",0,""),
 ("Talle único","Poesía",PU,"Revista","Revista Explorando Arte y Cultura de Latinoamérica n.º 3.","Cali","Poesía",0,""),

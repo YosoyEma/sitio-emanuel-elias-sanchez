@@ -63,8 +63,9 @@ export function notas() {
 
 /* ---------- Cyber Náufrago ---------- */
 export function cyber() {
-  const ORDER = ['despertar', 'nueva-venecia', 'actualizacion-4-7', 'lo-que-no-puedo-borrar', 'ciclo-de-lavado', 'republica-olvidada', 'el-ojo-que-parpadea', 'arqueologia-recursiva', 'el-peso-de-la-galena'];
+  const ORDER = ['despertar', 'nueva-venecia', 'actualizacion-4-7', 'lo-que-no-puedo-borrar', 'ciclo-de-lavado', 'republica-olvidada', 'el-ojo-que-parpadea', 'arqueologia-recursiva', 'agua-a-la-cabeza', 'el-peso-de-la-galena'];
   const NOVELA = new Set(['despertar', 'nueva-venecia', 'arqueologia-recursiva', 'lo-que-no-puedo-borrar']);
+  const PARALELO = new Set(['el-peso-de-la-galena']);
   const REC = { 'Antología': 'Publicado en antología', Revista: 'Publicado en revista' };
   const by = Object.fromEntries(O.map((o) => [o.id, o]));
   const where = (o) => (o.lugar ? `${o.lugar}, ${o.pais}` : o.pais);
@@ -75,6 +76,7 @@ export function cyber() {
     ${o.frag ? `<blockquote class="frag">${esc(o.frag)}</blockquote>` : ''}
     <div class="row">
       ${NOVELA.has(o.id) ? '<span class="tag">Reelaborado en la novela</span>' : ''}
+      ${PARALELO.has(o.id) ? '<span class="tag">En un universo paralelo</span>' : ''}
       <a href="/obras/${o.id}">Página de la obra →</a>
       ${o.url ? `<a href="${esc(o.url)}" target="_blank" rel="noopener">${ENLACES[o.ut] || 'Ver enlace'} ↗</a>` : ''}
     </div></div></li>`;
