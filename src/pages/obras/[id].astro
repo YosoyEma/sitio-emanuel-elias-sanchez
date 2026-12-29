@@ -98,6 +98,7 @@ const css = `
         {o.inst && <><dt>Organiza</dt><dd>{o.inst}</dd></>}
         {o.ff ? <><dt>{(FECHAS as any)[o.ft]}</dt><dd>{fecha(o.ff)}</dd></> : null}
         {o.part && <><dt>Participación</dt><dd>{o.part}</dd></>}
+        {o.prev && <><dt>Publicación</dt><dd>{o.prev}</dd></>}
         <dt>Lugar</dt><dd>{donde(o)}{o.ded && ' · ubicación deducida'}</dd>
       </dl>
       {o.lat != null && <div class="map" role="img" aria-label={`Ubicación: ${donde(o)}`}>

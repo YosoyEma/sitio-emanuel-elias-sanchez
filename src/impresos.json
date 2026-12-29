@@ -340,6 +340,31 @@
   "mini": "/impresos/iii-premio-memoria-escolar-rural-mini.jpg"
  },
  {
+  "id": "un-eclipse-mil-historias",
+  "tipo": "antologia",
+  "t": "Un eclipse, mil historias",
+  "sub": "folleto con una selección del Concurso de Microrrelatos",
+  "ed": "Diputación de Burgos",
+  "extra": "2026 · Depósito legal BU 232-2026 · edición no venal",
+  "obras": [
+   {
+    "id": "las-perlas-de-baily",
+    "pags": "13",
+    "imgs": [
+     {
+      "n": 13,
+      "img": "/impresos/un-eclipse-mil-historias-p13.jpg",
+      "mini": "/impresos/un-eclipse-mil-historias-p13-mini.jpg"
+     }
+    ]
+   }
+  ],
+  "tapa": "/impresos/un-eclipse-mil-historias.jpg",
+  "mini": "/impresos/un-eclipse-mil-historias-mini.jpg",
+  "contra": "/impresos/un-eclipse-mil-historias-contratapa.jpg",
+  "contraMini": "/impresos/un-eclipse-mil-historias-contratapa-mini.jpg"
+ },
+ {
   "id": "la-barricada",
   "tipo": "antologia",
   "t": "La barricada y 11 fabulosos relatos",

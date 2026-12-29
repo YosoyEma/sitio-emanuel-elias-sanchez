@@ -72,7 +72,7 @@ export function cyber() {
   const item = (o, n) => `<li><span class="n" aria-hidden="true">${n ? String(n).padStart(2, '0') : '··'}</span><div>
     <p class="log">${n ? `Registro ${String(n).padStart(2, '0')}` : 'Registro suelto'} · archivado <b>${o.ff ? `${mes3(o.ff)} ${o.ff.slice(0, 4)}` : o.anio}</b></p>
     <h3><a href="/obras/${o.id}">${esc(o.t)}</a></h3>
-    <p class="meta"><span class="k ${color(o.n)}">${esc(REC[o.r] || o.r)}</span> · ${esc(o.cer)}${o.inst ? `, ${esc(o.inst)}` : ''} · ${esc(where(o))}</p>
+    <p class="meta"><span class="k ${color(o.n)}">${esc(o.prev && o.r === 'Antología' ? 'Seleccionado para antología' : REC[o.r] || o.r)}</span> · ${esc(o.cer)}${o.inst ? `, ${esc(o.inst)}` : ''} · ${esc(where(o))}</p>
     ${o.frag ? `<blockquote class="frag">${esc(o.frag)}</blockquote>` : ''}
     <div class="row">
       ${NOVELA.has(o.id) ? '<span class="tag">Reelaborado en la novela</span>' : ''}

@@ -48,7 +48,7 @@ O = [
 ("Duramen","Haiku y formas breves",PR,"Accésit, tanka","III Certamen «Ávila Vuela» · Feria del Libro de Ávila 2026. Publicado en el libro colectivo.","Ávila","Premios",0,""),
 ("La sombra prohibida","Cuento",P1,"1.er puesto","I Certamen Literario «Letras al Sol» · SADE Delegación Güemes.","Güemes (Salta)","Premios",0,""),
 ("Talle único (Alma en Letras)","Microrrelato",P1,"1.er premio, microrrelato","IV Certamen Literario Internacional «Alma en Letras» · Academia Argentina de Literatura Moderna.","Resistencia (Chaco)","Premios",0,""),
-("Ajo blando","Microrrelato",P1,"1.er premio, microrrelato","V Certamen «El Conde de Casal» · Carcelén. Publicado en el Libro de Fiestas.","Carcelén","Premios",0,""),
+("Ajo blando","Microrrelato",P1,"1.er premio, microrrelato","V Certamen «El Conde de Casal» · Carcelén.","Carcelén","Premios",0,""),
 ("A Sotavento","Microrrelato",P1,"Ganador","Certamen Literario Matria · Matria Associació de Dones. Publicado en Canfali Marina Alta.","Dénia","Premios",0,""),
 ("Ceniza de tilo","Cuento",P1,"Ganadora","XIX Concurso de Cuento Breve y Poesía · Biblioteca Popular Alejo Iglesias.","Villa Elisa","Premios",0,""),
 ("Archivo muerto","Poesía",P1,"Ganadora, poesía adultos","XIX Concurso de Cuento Breve y Poesía · Biblioteca Popular Alejo Iglesias.","Villa Elisa","Premios",0,""),
@@ -184,6 +184,11 @@ CE={r["id"]:r["archivo"] for r in csv.DictReader(open(os.path.join(D,"certificad
 for d in out:
     d["cert"]=CE.get(d["id"],"")
 assert not set(CE)-{d["id"] for d in out}
+# Publicaciones anunciadas que todavía no consta que hayan salido: la ficha lo dice en «Publicación». Al salir, se borra la línea
+PV={r["id"]:r["texto"] for r in csv.DictReader(open(os.path.join(D,"previstas.tsv")),delimiter="\t")}
+assert not set(PV)-{d["id"] for d in out}
+for d in out:
+    if d["id"] in PV: d["prev"]=PV[d["id"]]
 # Año: el de la fecha del resultado. Las obras sin fecha son de 2026, salvo que se anoten acá: ANIO={"id":2027}
 ANIO={}
 for d in out: d["anio"]=ANIO.get(d["id"],2026)
