@@ -1,6 +1,6 @@
 # Sitio de autor · Emanuel Elías Sánchez
 
-Sitio estático hecho con Astro 7. Publicado en https://yosoyema.vercel.app (Vercel; cada cambio en `main` se publica solo).
+Sitio estático hecho con Astro 7. Publicado en https://errordelectura.com (Vercel; cada cambio en `main` se publica solo).
 
 ## Comandos
 - `npm install` (o `npm ci`): instala las dependencias.

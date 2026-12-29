@@ -1,6 +1,6 @@
 // Datos fijos del sitio. Se escriben una sola vez, acá.
 export const SITIO = {
-  direccion: 'https://yosoyema.vercel.app', // al cambiarla, cambiar también la primera redirección de vercel.json (la revisión lo controla)
+  direccion: 'https://errordelectura.com', // al cambiarla, cambiar también la primera redirección de vercel.json (la revisión lo controla)
   autor: 'Emanuel Elías Sánchez',
   correo: 'emanueldejuncal@gmail.com',
   instagram: 'https://www.instagram.com/yosoyelprincipemestizo/',

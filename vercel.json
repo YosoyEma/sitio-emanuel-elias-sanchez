@@ -10,7 +10,18 @@
           "value": "sitio-emanuel-elias-sanchez.vercel.app"
         }
       ],
-      "destination": "https://yosoyema.vercel.app/:path",
+      "destination": "https://errordelectura.com/:path",
+      "permanent": true
+    },
+    {
+      "source": "/:path(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "yosoyema.vercel.app"
+        }
+      ],
+      "destination": "https://errordelectura.com/:path",
       "permanent": true
     },
     {
