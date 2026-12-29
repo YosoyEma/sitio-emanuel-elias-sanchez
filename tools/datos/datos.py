@@ -79,7 +79,7 @@ O = [
 ("La dispensa","Cuento",FI,"Finalista","Concurso «Un café, una historia» · Programa Bares Notables, Ciudad de Buenos Aires.","Buenos Aires","Narrativa",0,""),
 ("La corrección","Cuento",FI,"Finalista","Premio de Literatura Tres de Febrero 2026 · SADE Tres de Febrero.","Tres de Febrero","Narrativa",0,""),
 ("El remate","Cuento",FI,"Finalista","I Certamen «Masacre de San Patricio – Mártires Palotinos».","Buenos Aires","Narrativa",0,""),
-("Las perlas de Baily","Microrrelato",FI,"Finalista","Concurso «Un eclipse, mil historias» · Diputación de Burgos.","Burgos","Narrativa",0,""),
+("Perlas de Baily","Microrrelato",FI,"Finalista","Concurso «Un eclipse, mil historias» · Diputación de Burgos.","Burgos","Narrativa",0,""),
 ("Surmenage","Cuento",FI,"Finalista","III Concurso Fábulis de Relatos Históricos.","Argentina","Narrativa",0,""),
 ("La bocamina","Cuento",FI,"Finalista","Concurso «La Anomalía» · Editorial Etérea.","Colombia","Narrativa",0,""),
 ("La comunión","Cuento",PR,"2.º lugar","Concurso de cuento «Objetos» · Comunidad Literaria Establo de Letras. Uno de los cinco finalistas.","Santiago de Chile","Premios",0,""),

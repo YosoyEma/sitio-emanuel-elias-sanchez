@@ -47,7 +47,7 @@ C = {
 "la-dispensa": ("Concurso de Cuento e Ilustración «Un café, una historia»", "Programa Bares Notables (Ciudad de Buenos Aires)", "2026-10-20", "aviso", "", None),
 "la-correccion": ("Premio de Literatura Tres de Febrero 2026", "SADE Tres de Febrero", "2026-03-16", "aviso", "", None),
 "el-remate": ("I Certamen Literario «Masacre de San Patricio – Mártires Palotinos»", "", "2026-09-05", "aviso", "", None),
-"las-perlas-de-baily": ("Concurso de Microrrelatos «Un eclipse, mil historias»", "Diputación de Burgos", "2026-05-18", "aviso", "", None),
+"perlas-de-baily": ("Concurso de Microrrelatos «Un eclipse, mil historias»", "Diputación de Burgos", "2026-05-18", "aviso", "", None),
 "surmenage": ("III Concurso Fábulis de Relatos Históricos", "", "2026-07-13", "aviso", "", None),
 "la-bocamina": ("Concurso Internacional de Cuento «La Anomalía»", "Editorial Etérea", "2026-05-13", "aviso", "", None),
 "la-comunion": ("Concurso de cuento «Objetos»", "Comunidad Literaria Establo de Letras", "2026-03-01", "aviso", "", None),

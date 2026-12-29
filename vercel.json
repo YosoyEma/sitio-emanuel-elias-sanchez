@@ -37,6 +37,11 @@
       "source": "/obras/cicatriz-custodio-y-testosterona",
       "destination": "/obras/custodio",
       "permanent": true
+    },
+    {
+      "source": "/obras/las-perlas-de-baily",
+      "destination": "/obras/perlas-de-baily",
+      "permanent": true
     }
   ],
   "headers": [

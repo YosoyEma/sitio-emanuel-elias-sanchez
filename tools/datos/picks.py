@@ -108,7 +108,7 @@ add("Lo que dura la ropa de alguien que se fue",N+"lo_que_dura_la_ropa_de_alguie
 atrapadas en la trama de las fibras,
 entre el poliéster y el algodón,
 sin saber que ya nadie las reclama.""")
-add("Las perlas de Baily",N+"perlas_de_baily.txt","""Sacó el móvil. Escribió al psicólogo: «Hay una cosa.»
+add("Perlas de Baily",N+"perlas_de_baily.txt","""Sacó el móvil. Escribió al psicólogo: «Hay una cosa.»
 
 El dedo se quedó sobre enviar.""")
 add("El caldo",N+"el_caldo.txt","""Media cebolla.
