@@ -1,6 +1,19 @@
 ---
 // Página de un libro: el molde común con los estilos que comparten los cuatro
 import Base from './Base.astro';
+import { LIBROS, SITIO } from '../lib/sitio.mjs';
+import OBRAS from '../obras.json';
+const id = Astro.props.path.split('/').pop();
+const libro = LIBROS.find((l) => l.id === id)!;
+const obra = (OBRAS as any[]).find((o) => o.id === id);
+const url = (p: string) => new URL(p, Astro.site).href;
+// Datos para buscadores
+const { publisher, ...ficha } = libro.ficha;
+const jsonld = {
+  '@context': 'https://schema.org', '@type': 'Book', name: libro.t, url: url(Astro.props.path), image: url(libro.tapa), inLanguage: 'es',
+  author: { '@type': 'Person', name: SITIO.autor, url: url('/autor') }, ...ficha,
+  publisher: { '@type': 'Organization', name: publisher }, award: `${obra.r} · ${obra.cer}`,
+};
 const css = `
 .bk{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:56px;padding:44px 0 10px;align-items:start}
 @media(max-width:860px){.bk{grid-template-columns:minmax(0,1fr);gap:30px;padding-top:28px}.bk .cov{max-width:280px}}
@@ -25,4 +38,4 @@ section.block h2{font-size:clamp(23px,2.4vw,28px);margin-bottom:18px}
 .read p{margin:0 0 12px;max-width:52ch}
 `;
 ---
-<Base {...Astro.props} css={css}><slot /></Base>
+<Base {...Astro.props} css={css} jsonld={jsonld} ogImage={`/compartir/${id}.jpg`}><slot /></Base>

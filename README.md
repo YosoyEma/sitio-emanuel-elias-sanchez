@@ -35,6 +35,7 @@ Sitio estático hecho con Astro 7. Publicado en https://errordelectura.com (Verc
 - `public/`: estilos (`estilo.css`), fotos, tapas, certificados, contornos del mapa.
 - `tools/tapas/tapas.py`: dibuja las tapas provisorias de los libros en edición (`public/tapas/*-provisoria.jpg`). Cuando salga la tapa definitiva, reemplazar la imagen en `src/lib/sitio.mjs` (Inicio y Publicaciones), Cyber Náufrago y la página del libro.
 - `tools/tapas/livianas.py`: hace la versión liviana (`.webp`) de cada tapa, que es la que muestran las páginas. El `.jpg` queda como original y para descargar en Prensa. Correrla al cambiar una tapa.
+- `tools/tapas/compartir.py`: hace la imagen de cada libro para compartir en WhatsApp y redes (`public/compartir/`). Correrla al cambiar una tapa.
 - `src/lib/librerias.mjs`: las librerías del globo y del mapa plano. Se toman de los paquetes al armar el sitio y se sirven desde `/vendor/`, sin servicios externos. Las licencias están en `public/vendor/LICENCIAS.txt`.
 - Colores de los reconocimientos (`--n1`, `--n2`, `--n3` en `estilo.css`): ámbar, primer premio; verde agua, premio, mención o final; gris, publicación.
 - `src/lib/sitio.mjs`: los datos fijos, escritos una sola vez: dirección del sitio, correo, Instagram, los libros con su tapa, y los géneros, reconocimientos y tipos de enlace. Cuando haya dominio propio se cambia `direccion` ahí y la primera redirección de `vercel.json`; si falta una de las dos, la revisión corta el armado.

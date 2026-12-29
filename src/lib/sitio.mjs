@@ -7,12 +7,17 @@ export const SITIO = {
 };
 
 // Libros con página propia en /libros/. El orden es el de Inicio y Publicaciones.
-// Cada uno necesita su página en src/pages/libros/ y su redirección en vercel.json.
+// Cada uno necesita su página en src/pages/libros/, su redirección en vercel.json y su imagen para compartir
+// (public/compartir/<id>.jpg, la hace tools/tapas/compartir.py). «ficha»: datos de la edición para buscadores; en los libros sin publicar no va fecha ni ISBN.
 export const LIBROS = [
-  { id: 'hijos-de-algo', t: 'Hijos de algo', tapa: '/tapas/hijos-de-algo.webp', alt: 'Tapa de Hijos de algo, edición de la UAEMéx', linea: 'Relatos · Premio Internacional de Narrativa «Ignacio Manuel Altamirano» · Editorial de la UAEMéx, 2026' },
-  { id: 'inventario-de-lo-que-permanece', t: 'Inventario de lo que permanece', tapa: '/tapas/inventario-de-lo-que-permanece.webp', alt: 'Tapa de Inventario de lo que permanece', linea: 'Poesía experimental · Premio «Sporting Club Russafa – Carlos Moreno Mínguez» · 2026' },
-  { id: 'sector-de-solo-lectura', t: 'Sector de sólo lectura', tapa: '/tapas/sector-de-solo-lectura-provisoria.webp', alt: 'Tapa provisoria de Sector de sólo lectura', medidas: [800, 1200], linea: 'Novela del ciclo Cyber Náufrago · Concurso Internacional «Latinoamérica Escribe»\u00a0· En\u00a0edición' },
-  { id: 'siete-dias-para-no-ser-lobizon', t: 'Siete días para no ser lobizón', tapa: '/tapas/siete-dias-para-no-ser-lobizon-provisoria.webp', alt: 'Tapa provisoria de Siete días para no ser lobizón', medidas: [800, 1200], linea: 'Novela breve infantil · I Premio Lumpi de Literatura Infantil\u00a0· En\u00a0edición' },
+  { id: 'hijos-de-algo', t: 'Hijos de algo', tapa: '/tapas/hijos-de-algo.webp', alt: 'Tapa de Hijos de algo, edición de la UAEMéx', linea: 'Relatos · Premio Internacional de Narrativa «Ignacio Manuel Altamirano» · Editorial de la UAEMéx, 2026',
+    ficha: { genre: 'Libro de relatos', isbn: '978-968-9796-11-4', numberOfPages: 130, datePublished: '2026-10', publisher: 'Editorial de la Universidad Autónoma del Estado de México', license: 'https://creativecommons.org/licenses/by-nc-nd/4.0/', sameAs: 'https://hdl.handle.net/20.500.11799/144659' } },
+  { id: 'inventario-de-lo-que-permanece', t: 'Inventario de lo que permanece', tapa: '/tapas/inventario-de-lo-que-permanece.webp', alt: 'Tapa de Inventario de lo que permanece', linea: 'Poesía experimental · Premio «Sporting Club Russafa – Carlos Moreno Mínguez» · 2026',
+    ficha: { genre: 'Poemario', isbn: '978-84-09-89142-9', numberOfPages: 90, datePublished: '2026', publisher: 'Sporting Club de les Lletres', sameAs: 'https://www.todostuslibros.com/libros/inventario-de-lo-que-permanece_978-84-09-89142-9' } },
+  { id: 'sector-de-solo-lectura', t: 'Sector de sólo lectura', tapa: '/tapas/sector-de-solo-lectura-provisoria.webp', alt: 'Tapa provisoria de Sector de sólo lectura', medidas: [800, 1200], linea: 'Novela del ciclo Cyber Náufrago · Concurso Internacional «Latinoamérica Escribe»\u00a0· En\u00a0edición',
+    ficha: { genre: 'Novela', publisher: 'Artes Multicap Editorial' } },
+  { id: 'siete-dias-para-no-ser-lobizon', t: 'Siete días para no ser lobizón', tapa: '/tapas/siete-dias-para-no-ser-lobizon-provisoria.webp', alt: 'Tapa provisoria de Siete días para no ser lobizón', medidas: [800, 1200], linea: 'Novela breve infantil · I Premio Lumpi de Literatura Infantil\u00a0· En\u00a0edición',
+    ficha: { genre: 'Novela breve infantil', publisher: 'Lumpi Press' } },
 ];
 const IDS = new Set(LIBROS.map((l) => l.id));
 export const esLibro = (id) => IDS.has(id);
