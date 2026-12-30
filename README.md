@@ -51,7 +51,7 @@ Sitio estático hecho con Astro 7. Publicado en https://errordelectura.com (Verc
 - Sitio: enlaces internos y secciones, imágenes, textos alternativos, títulos, scripts no autorizados, y que no se cuelen teléfonos, códigos postales, correos ajenos ni claves. No prueba si los enlaces a otros sitios siguen abiertos.
 - Si aparece un género, un reconocimiento o un tipo de enlace nuevo, hay que sumarlo en `src/lib/sitio.mjs`.
 - Node 26, fijado en `package.json` y `.nvmrc`. Vercel toma la versión de `package.json`.
-- `.github/dependabot.yml`: una vez por mes GitHub propone las actualizaciones de las librerías. No usar `npm audit fix --force`.
+- `.github/dependabot.yml`: una vez por mes GitHub propone las actualizaciones de las librerías. No usar `npm audit fix --force`. En `package.json`, `overrides` obliga a `svgo` a usar versiones corregidas de `css-select`, `css-what` y `domutils`; sacarlo cuando `svgo` ya las traiga.
 - Cada publicación importante lleva una etiqueta con la fecha (`v2026.12.26`), para poder volver a ella.
 - Los cambios se suben primero a la rama `muestra`; cuando Vercel la da por buena, el mismo commit pasa a `main`.
 
