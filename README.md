@@ -5,7 +5,7 @@ Sitio estático hecho con Astro 7. Publicado en https://errordelectura.com (Verc
 ## Comandos
 - `npm install` (o `npm ci`): instala las dependencias.
 - `npm run dev`: abre el sitio en la computadora para probarlo.
-- `npm run build`: revisa los datos, arma el sitio final en `dist/` (117 páginas) y revisa el resultado. Si hay un error, se corta.
+- `npm run build`: revisa los datos, arma el sitio final en `dist/` y revisa el resultado. Si hay un error, se corta.
 - `python3 tools/datos/datos.py`: regenera la base de obras (ver abajo).
 - `python3 tools/pruebas/pruebas.py --contra main`: prueba el sitio armado en un navegador y lo compara, página por página, con lo publicado. Tarda unos cuatro minutos. Requiere `pip install -r tools/requirements.txt`.
 - `bash tools/respaldo.sh`: guarda una copia completa, con el historial.
@@ -13,7 +13,7 @@ Sitio estático hecho con Astro 7. Publicado en https://errordelectura.com (Verc
 **Para cargar o corregir una obra:** [docs/cargar-una-obra.md](docs/cargar-una-obra.md).
 
 ## Dónde está cada cosa
-- `src/obras.json` y `public/obras.json`: la base de obras (107). Las genera `tools/datos/datos.py`; el campo `cert` lleva `/` adelante.
+- `src/obras.json` y `public/obras.json`: la base de obras. Las genera `tools/datos/datos.py`; el campo `cert` lleva `/` adelante.
 - `tools/datos/`: lo que arma la base.
   - `datos.py`: obras, lugares, géneros y reconocimientos.
   - `picks.py`: el fragmento de cada obra.
@@ -33,13 +33,15 @@ Sitio estático hecho con Astro 7. Publicado en https://errordelectura.com (Verc
 - `src/lib/`: `relacionadas.mjs` (obras relacionadas de cada ficha), `minimapa.mjs` (mapa chico, dibujado al armar el sitio en `/mapa-chico.svg`) y `texto.mjs` (espacios que no se cortan).
 - `src/layouts/Base.astro`: cabecera, menú, pie y datos para buscadores, comunes a todas las páginas.
 - `public/`: estilos (`estilo.css`), fotos, tapas, certificados, contornos del mapa.
+- `public/documentos/`: la semblanza en PDF que se descarga desde Prensa. Se rehace con cada versión nueva, sin el Anexo ni las convocatorias periódicas.
+- La etiqueta `google-site-verification` de `Base.astro` mantiene el acceso a Google Search Console: no borrarla.
 - `tools/tapas/tapas.py`: dibuja las tapas provisorias de los libros en edición (`public/tapas/*-provisoria.jpg`). Cuando salga la tapa definitiva, reemplazar la imagen en `src/lib/sitio.mjs` (Inicio y Publicaciones), Cyber Náufrago y la página del libro.
 - `tools/tapas/livianas.py`: hace la versión liviana (`.webp`) de cada tapa, que es la que muestran las páginas. El `.jpg` queda como original y para descargar en Prensa. Correrla al cambiar una tapa.
 - `tools/tapas/compartir.py`: hace la imagen de cada libro para compartir en WhatsApp y redes (`public/compartir/`). Correrla al cambiar una tapa.
 - `src/lib/librerias.mjs`: las librerías del globo y del mapa plano. Se toman de los paquetes al armar el sitio y se sirven desde `/vendor/`, sin servicios externos. Las licencias están en `public/vendor/LICENCIAS.txt`.
 - Colores de los reconocimientos (`--n1`, `--n2`, `--n3` en `estilo.css`): ámbar, primer premio; verde agua, premio, mención o final; gris, publicación.
-- `src/lib/sitio.mjs`: los datos fijos, escritos una sola vez: dirección del sitio, correo, Instagram, los libros con su tapa, y los géneros, reconocimientos y tipos de enlace. Cuando haya dominio propio se cambia `direccion` ahí y la primera redirección de `vercel.json`; si falta una de las dos, la revisión corta el armado.
-- `vercel.json`: direcciones limpias, sin `.html`; redirecciones (la dirección vieja y las fichas de los cuatro libros, que van a `/libros/…`); encabezados de seguridad y caché. Si se suma un servicio externo (video, mapa, fuente), hay que habilitarlo en `Content-Security-Policy` o el navegador lo bloquea.
+- `src/lib/sitio.mjs`: los datos fijos, escritos una sola vez: dirección del sitio, correo, Instagram, los libros con su tapa, y los géneros, reconocimientos y tipos de enlace. Si cambia el dominio, se cambia `direccion` ahí y las redirecciones de las direcciones viejas en `vercel.json`; si no coinciden, la revisión corta el armado.
+- `vercel.json`: direcciones limpias, sin `.html`; redirecciones (las dos direcciones viejas de Vercel, que van a errordelectura.com, y las fichas de los cuatro libros, que van a `/libros/…`); encabezados de seguridad y caché. Si se suma un servicio externo (video, mapa, fuente), hay que habilitarlo en `Content-Security-Policy` o el navegador lo bloquea.
 - No se admiten scripts escritos en la página: van en `public/js/`. La única excepción es la línea del comienzo de `src/layouts/Base.astro`, autorizada en `vercel.json` por su huella. Si esa línea cambia, la huella nueva se calcula con `printf '%s' "document.documentElement.classList.add('js')" | openssl dgst -sha256 -binary | base64`.
 - Las visitas se cuentan con Vercel Web Analytics (`src/layouts/Base.astro`); se ven en el panel de Vercel.
 
