@@ -76,7 +76,7 @@ const css = `
         <h2>Fechas</h2>
         <p>Cada fecha indica de dónde sale:</p>
         <dl class="def" id="ft" set:html={d.fechas}></dl>
-        <p>Cuando no hay ninguna de esas fechas, la ficha muestra solo el año.</p>
+        <p>Cuando no hay ninguna de esas fechas, la ficha muestra solo el año. <span set:html={d.sinFecha}></span></p>
       </section>
 
       <section id="lugares">

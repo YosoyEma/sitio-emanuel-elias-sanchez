@@ -58,6 +58,7 @@ export function notas() {
     fechas: def(F, 'ft'),
     sinRespaldo: `${cuenta((o) => o.cert)} fichas muestran certificado. ${sin.length === 0 ? 'Todas las obras tienen algún respaldo.' : `${sin.length} obras todavía no tienen enlace ni certificado: ${sin.map((o) => esc(o.t)).join(', ')}.`}`,
     lugares: `<li>${cuenta((o) => o.preciso)} obras tienen la localidad exacta de la sede.</li><li>${cuenta((o) => !o.preciso && o.lat != null)} solo tienen el país, porque la institución no declara ciudad: el punto va al centro aproximado del país y la ficha no nombra una ciudad.</li>${ded ? `<li>${ded} ${ded === 1 ? 'tiene' : 'tienen'} la ubicación deducida de la institución organizadora, y la ficha lo indica.</li>` : ''}`,
+    sinFecha: `Esas obras no aparecen en Novedades, pero sí en el mapa. Hoy son ${cuenta((o) => !o.ff)}.`,
     participacion: `Hoy ${cuenta((o) => o.part)} fichas muestran esa cifra.`,
     revision: `Última revisión de la base: ${fecha(REVISION.fecha)}.`,
   };
@@ -101,12 +102,12 @@ export function cyber() {
 const GRUPO = (g) => (/libro|poemario|novela/i.test(g) ? 'Libro' : /cuento/i.test(g) ? 'Cuento' : /poes/i.test(g) ? 'Poesía' : 'Formas breves');
 const LEER = { 'hijos-de-algo': 'https://ri.uaemex.mx/bitstream/handle/20.500.11799/144659/Hijos%20de%20algo.pdf?sequence=1&isAllowed=y' };
 // Qué se abre al tocar «Leer». Lo que no se deduce de la dirección va en FORMATO (página: src/impresos.json o la nota de enlaces.tsv).
-const FORMATO = { 'el-que-volvio-del-continente': 'descarga gratuita', 'el-ojo-que-parpadea': 'descarga en PDF, 67 MB', antoce: 'PDF, p. 115', 'ruidos-molestos': 'PDF, p. 43', bye: 'PDF, desde la página del concurso', apagon: 'visor digital: cuento, p. 28; poemas, pp. 5 y 6', 'el-primer-borrador': 'visor digital, p. 5' };
+const FORMATO = { 'el-que-volvio-del-continente': 'descarga gratuita', 'el-ojo-que-parpadea': 'descarga en PDF, 67 MB', antoce: 'PDF, p. 115', 'ruidos-molestos': 'PDF, p. 43', bye: 'PDF, desde la página del concurso', 'es-marzo': 'es el tercero de la página', apagon: 'visor digital: cuento, p. 28; poemas, pp. 5 y 6', 'el-primer-borrador': 'visor digital, p. 5' };
 // En la ficha, cuando el rótulo de Leer en línea habla de dos obras juntas
 const PROPIO = { apagon: 'visor digital, p. 28', 'para-toda-ocasion-y-mejoria': 'visor digital, pp. 5 y 6' };
 const fmt = (o, u) => FORMATO[o.id] || (/calameo|heyzine|cochayuyo/.test(u) ? 'visor digital' : /\.pdf|dropbox|bitstream/.test(u) ? 'PDF' : /instagram/.test(u) ? 'Instagram' : 'página web');
 // Primero lo que se lee sin pasos intermedios; después visores y redes; al final, lo que hay que bajar.
-const PASO = (f) => (f === 'página web' ? 0 : /visor|Instagram/.test(f) ? 1 : 2);
+const PASO = (f) => (/PDF|descarga/.test(f) ? 2 : /visor|Instagram/.test(f) ? 1 : 0);
 // Minutos de lectura de los cuentos: palabras del original de Ema, a 200 por minuto, redondeado. Si falta, no se muestra nada.
 const MINUTOS = { 'el-verde-que-quedo-ciego': 5, 'ciclo-de-lavado': 5, 'latencia': 6, 'memoria-muscular': 6, 'el-jardin-de-las-plantas-sin-nombre': 6, 'ruidos-molestos': 7, 'el-idioma-de-los-perros': 7, 'el-ojo-que-parpadea': 9, antoce: 12, apagon: 13, 'el-que-volvio-del-continente': 13 };
 // Dirección, formato y duración de una obra que se puede leer en línea
@@ -185,7 +186,7 @@ const EXTRA = [
   { f: '2026-12-27', tipo: 'pub', n: 'Publicación', t: 'Ciclo de lavado', what: 'Publicado en antología', p: '«Mundos de aquí y de allá», Ghazal Editorial (Colombia). Edición digital e impresa.', href: '/obras/ciclo-de-lavado', out: 'https://heyzine.com/flip-book/08ea3bc223.html#page/129', outl: 'Leer la obra' },
   { f: '2026-12-17', tipo: 'pub', n: 'Publicación', t: 'Talle único', what: 'Publicado en revista', p: 'Revista Explorando Arte y Cultura de Latinoamérica n.º 3, «Horizontes que nos unen» (Cali, Colombia).', href: '/obras/talle-unico', out: 'https://heyzine.com/flip-book/0bf09ecd19.html#page/92', outl: 'Leer la obra' },
   { f: '2026-10-12', tipo: 'pub', n: 'Publicación', big: true, t: 'Hijos de algo', what: 'Sale el libro', p: 'Editorial de la UAEMéx, primera edición. Se puede descargar gratis desde el repositorio institucional.', href: ruta('hijos-de-algo'), out: 'https://ri.uaemex.mx/bitstream/handle/20.500.11799/144659/Hijos%20de%20algo.pdf?sequence=1&isAllowed=y', outl: 'Descargar el PDF' },
-  { f: '2026-09-01', mes: true, tipo: 'pub', n: 'Publicación', big: true, t: 'Inventario de lo que permanece', what: 'Sale el libro', p: 'Edición impresa de Sporting Club de les Lletres (València).', href: ruta('inventario-de-lo-que-permanece'), out: '/lecturas/inventario-de-lo-que-permanece.pdf', outl: 'Leer el libro' },
+  { f: '2026-09-01', mes: true, tipo: 'pub', n: 'Publicación', big: true, t: 'Inventario de lo que permanece', what: 'Sale el libro', p: 'Edición impresa de Sporting Club de les Lletres (Valencia).', href: ruta('inventario-de-lo-que-permanece'), out: '/lecturas/inventario-de-lo-que-permanece.pdf', outl: 'Leer el libro' },
 ];
 const ABIERTOS = 3; // meses que van desplegados; el mismo número está en public/js/novedades.js
 // Resultados con fecha de la base y salidas de EXTRA, de lo más nuevo a lo más viejo
@@ -207,7 +208,7 @@ export function novedades() {
   for (const e of E) { const k = e.f.slice(0, 7); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(e); }
   const ult = E[E.length - 1].f;
   return {
-    bajada: `De lo más reciente a lo más antiguo. ${E.length} novedades desde ${mes(ult)} de ${ult.slice(0, 4)}. ${cuenta((o) => !o.ff)} obras de la base no tienen fecha y por eso no aparecen acá; están en el mapa.`,
+    bajada: `De lo más reciente a lo más antiguo. ${E.length} novedades desde ${mes(ult)} de ${ult.slice(0, 4)}.`,
     filtros: [['', 'Todo'], ['premio', 'Premios y finales'], ['pub', 'Publicaciones']].map(([k, t]) => `<button type="button" data-k="${k}" aria-pressed="${k === ''}">${t}</button>`).join(''),
     meses: [...groups].map(([k, evs], i) => {
       const m = mes(k), an = k.slice(0, 4), pleg = i >= ABIERTOS;

@@ -37,7 +37,6 @@ section.block h2{font-size:clamp(22px,2.6vw,28px);margin:0 0 18px}
 h2[id]{scroll-margin-top:28px}
 .ant{border-top:1px solid var(--line);margin-top:44px;padding-top:32px}
 .ant.franja{border-top:0;padding-bottom:44px}
-.ant.franja+.otros{border-top:0;margin-top:0;padding-top:36px}
 .idx{list-style:none;margin:26px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 26px;font:13px/1.4 var(--mono);letter-spacing:.04em}
 .idx a{display:inline-block;padding:10px 0;text-decoration:none;border-bottom:1px solid var(--line)}.idx a:hover{border-color:var(--ink)}.idx b{font-weight:400;color:var(--mute);margin-left:8px}
 .ant h2{font-size:clamp(22px,2.6vw,28px);margin:0 0 10px}
@@ -63,15 +62,20 @@ h2[id]{scroll-margin-top:28px}
     <p class="lead">Dos libros publicados en 2026, dos novelas premiadas que están en edición, y los cuentos y poemas que salieron en antologías y revistas.</p>
     <ul class="idx" aria-label="En esta página">
       <li><a href="#h-pub">Libros <b>{LIBROS.length}</b></a></li>
+      {otros.length > 0 && <li><a href="#h-otros">Otros manuscritos <b>{otros.length}</b></a></li>}
       <li><a href="#h-ant">Antologías <b>{ANT.length}</b></a></li>
       <li><a href="#h-rev">Revistas <b>{REV.length}</b></a></li>
-      {otros.length > 0 && <li><a href="#h-otros">Otros manuscritos <b>{otros.length}</b></a></li>}
     </ul>
   </header>
   <section class="block" aria-labelledby="h-pub">
     <h2 id="h-pub">Libros</h2>
     <TapasLibros />
   </section>
+  {otros.length > 0 && (
+  <section class="otros" aria-labelledby="h-otros">
+    <h2 id="h-otros">Otros manuscritos premiados o finalistas</h2>
+    <ul>{otros.map((o) => <li><a href={`/obras/${o.id}`}>{o.t}</a><span>{junta([o.g, o.r, o.cer])}</span>{DISPONIBLES.has(o.id) && <span>Disponible para publicación · <a class="esc" href={consulta(o.t)}>escribir al autor</a></span>}</li>)}</ul>
+  </section>)}
   <section class="ant" aria-labelledby="h-ant">
     <h2 id="h-ant">En antologías</h2>
     <p>Libros colectivos que incluyen textos de Emanuel. Cada tapa lleva a la ficha de la obra; en ocho de ellos, con las páginas fotografiadas.</p>
@@ -94,10 +98,5 @@ h2[id]{scroll-margin-top:28px}
       </li>))}
     </ul>
   </section>
-  {otros.length > 0 && (
-  <section class="otros" aria-labelledby="h-otros">
-    <h2 id="h-otros">Otros manuscritos premiados o finalistas</h2>
-    <ul>{otros.map((o) => <li><a href={`/obras/${o.id}`}>{o.t}</a><span>{junta([o.g, o.r, o.cer])}</span>{DISPONIBLES.has(o.id) && <span>Disponible para publicación · <a class="esc" href={consulta(o.t)}>escribir al autor</a></span>}</li>)}</ul>
-  </section>)}
 </main>
 </Base>
