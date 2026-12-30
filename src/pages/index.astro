@@ -4,9 +4,8 @@ import { color, ruta } from '../lib/sitio.mjs';
 import { abre, empeza, fragmentos, inicio } from '../lib/plantillas.mjs';
 import TapasLibros from '../components/TapasLibros.astro';
 import Base from '../layouts/Base.astro';
-// Primera pantalla: el fragmento, con la última palabra partida como la E del logo
+// Primera pantalla: el fragmento, en grande
 const portada = (O as any[]).find((o) => o.id === 'hijos-de-algo');
-const [, antes, ultima] = portada.frag.match(/^([^]*\s)(\S+)$/);
 const libro = abre(portada.id);
 const premio = portada.cer.match(/«[^»]+»/)[0];
 const d = inicio();
@@ -21,14 +20,10 @@ const css = `
 .hero .bio{margin:4px 0 0;font-size:16px;line-height:1.5;color:var(--mute)}
 .hero .bio a{color:var(--ink);white-space:nowrap}
 .hero blockquote{margin:44px 0 0;font-family:var(--serif);font-size:clamp(35px,4.85vw,62px);line-height:1.14;letter-spacing:-.022em;text-wrap:pretty}
-.partida{position:relative;display:inline-block;white-space:nowrap}
-.partida span{display:block;clip-path:polygon(-3% -20%,103% -20%,103% 56%,-3% 67%)}
-.partida::after{content:attr(data-t);content:attr(data-t)/"";position:absolute;inset:0;color:var(--n2);clip-path:polygon(-3% 67.3%,103% 56.3%,103% 130%,-3% 130%);transform:translate(-.145em,.05em)}
 .hero .src{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;margin-top:34px}
 .hero .src p{margin:0;font-size:17px}
 .hero .src small{font-size:15px;color:var(--mute)}
 @media(max-width:700px){.hero{padding:22px 0 30px;display:flex;flex-direction:column}.hero .yo{display:contents}.hero h1{font-size:27px}.hero .de{font-size:15px;margin-top:4px}.hero blockquote{order:1;margin-top:26px;font-size:clamp(30px,9vw,46px);line-height:1.17}.hero .src{order:2;margin-top:24px}.hero .src p{flex-basis:100%}.hero .bio{order:3;margin-top:28px;font-size:17px}}
-@media print,(forced-colors:active){.partida span{clip-path:none}.partida::after{content:none}}
 .nums{list-style:none;margin:0;padding:22px 0;display:grid;grid-template-columns:repeat(3,auto) auto;justify-content:space-between;gap:16px 28px;border-top:1px solid var(--line)}
 .nums li{display:flex;align-items:baseline;gap:10px}
 .nums b{font-family:var(--serif);font-size:40px;font-weight:500;line-height:1}
@@ -95,7 +90,7 @@ a.book:hover h3{text-decoration:underline}
       </div>
       <p class="bio">Escribe narrativa, poesía y microficción. Sus personajes heredan cosas que no pidieron: un silencio, una deuda, un oficio, el gesto de un padre o de una madre. Muchas de sus obras toman la forma de un documento —un expediente, un inventario, un instructivo, una fe de erratas— para contar lo que ese papel deja afuera. <a href="/autor">Más sobre el autor</a></p>
     </div>
-    <blockquote>{antes}<span class="partida" data-t={ultima}><span>{ultima}</span></span></blockquote>
+    <blockquote>{portada.frag}</blockquote>
     <div class="src">
       <p><a href={ruta(portada.id)}>{portada.t}</a>, {portada.g.toLowerCase()}. <span class={color(portada.n)}>{portada.r}</span> {premio}, {portada.pais}</p>
       <a class="btn" href={libro.url} target="_blank" rel="noopener" aria-label={`Leer el libro ${portada.t} (se abre en otra pestaña)`}>Leer el libro ↗</a>
