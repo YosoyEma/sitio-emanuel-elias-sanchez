@@ -113,6 +113,15 @@ async def funciones(b, S):
 
     g = await abre(b, S + '/obras/trenza-torcida'); await g.click('a[data-lb] >> nth=0'); await g.wait_for_timeout(300); exige(await g.locator('dialog.lb[open] img[src]').count() == 1, 'Ficha: abre el visor')
     await g.keyboard.press('Escape'); exige(await g.locator('dialog.lb[open]').count() == 0, 'Ficha: el visor cierra con Esc'); await g.context.close()
+    g = await abre(b, S + '/libros', 390); await g.click('.ant .ob a >> nth=0'); await g.wait_for_selector('a[data-lb]'); u = g.url; await g.click('a[data-lb] >> nth=0'); await g.go_back(); await g.wait_for_timeout(300)
+    exige(g.url == u and await g.locator('dialog.lb[open]').count() == 0, 'Ficha: «atrás» cierra el visor sin salir de la ficha'); await g.context.close()
+    foco = "document.activeElement.dataset.id || document.activeElement.id"
+    g = await abre(b, S + '/mapa?vista=plano'); await g.wait_for_selector('#sellos .st'); await g.focus('#list button >> nth=2'); id = await g.evaluate(foco); await g.keyboard.press('Enter'); await g.wait_for_timeout(200); exige(await g.evaluate(foco) == id, 'Mapa: al abrir una obra con el teclado no se pierde el foco')
+    await g.focus('#sellos .st >> nth=0'); await g.keyboard.press('Enter'); await g.wait_for_timeout(200); exige(await g.evaluate(foco) == 'clrp', 'Mapa: al elegir un sello con el teclado no se pierde el foco'); await g.context.close()
+    g = await (await b.new_context()).new_page()
+    async def lento(x): await asyncio.sleep(1); await x.continue_()
+    await g.route('**/obras.json', lento); await g.goto(S + '/mapa?vista=plano'); await g.fill('#fq', 'raiz'); await g.wait_for_selector('#list button[data-id]'); await g.wait_for_timeout(1900); exige((await g.inner_text('#cnt')).startswith('1 de'), 'Mapa: busca lo escrito antes de terminar de cargar'); await g.context.close()
+    g = await abre(b, S + '/cyber-naufrago', quieto=False); await g.emulate_media(media='print', reduced_motion='no-preference'); await g.wait_for_timeout(200); exige(await g.evaluate("[...document.querySelectorAll('.rv, .log')].every(e => getComputedStyle(e).opacity === '1' && getComputedStyle(e).clipPath === 'none')"), 'Al imprimir no falta ningún bloque'); await g.context.close()
     g = await abre(b, S + '/libros/hijos-de-algo'); await g.click('.flip'); await g.wait_for_timeout(700); exige('Contratapa' in (await g.get_attribute('.flip img', 'alt') or ''), 'Libro: gira a la contratapa'); await g.context.close()
     g = await abre(b, S + '/libros', 390); await g.click('.nav-t'); exige(await g.locator('#menu a:visible').count() == 7, 'Menú del celular: abre'); await g.keyboard.press('Escape'); exige(await g.locator('#menu a:visible').count() == 0, 'Menú del celular: cierra'); await g.context.close()
     g = await abre(b, S + '/obras/sector-de-solo-lectura'); exige(g.url.endswith('/libros/sector-de-solo-lectura'), 'Las fichas de los libros redirigen'); await g.context.close()

@@ -3,6 +3,8 @@ const $=s=>document.querySelector(s);
 const {NIVELES:NIV,ENLACES}=JSON.parse($('#mapa-datos').textContent);
 const RANK={'Primer premio':0,'Premio':1,'Mención':1,'Finalista':1,'Publicación':2};
 let O=[],G=null,GEO=null,VIEW='globo',S={g:[],n:[],p:'',q:'',cn:false,lee:false,y:'',ord:'r',place:'',sel:'',todas:false};
+/* lleva: la lista se corre hasta la obra solo cuando se la elige, no en cada letra del buscador */
+let lleva=false;
 const CORTA=12,movil=matchMedia('(max-width:820px)');
 /* S.place guarda uno o varios lugares (los de un grupo), separados por | */
 const enLugar=k=>S.place.split('|').includes(k);
@@ -73,8 +75,8 @@ function render(){
   clearTimeout(window._cst);window._cst=setTimeout(()=>{$('#cntsr').textContent=`${vis.length} de ${O.length} obras, ${pl(P.length,'lugar','lugares')}, ${pl(paises.size,'país','países')}`},400);
   {const b=$('#cnt b');if(window.M&&b){if(window._cv==null&&M.seen('cifras:mapa'))b.textContent=vis.length;else M.tween(b,window._cv??0,vis.length,window._cv==null?1500:380);if(window._cv==null)M.mark('cifras:mapa')}window._cv=vis.length}
   const nf=ocultos();$('#fnum').textContent=nf?` (${nf})`:'';$('#flimpia').hidden=!nf&&!S.n.length&&!S.q;
-  const plc=$('#place');
-  if(S.place){const m=P.filter(x=>enLugar(x.k)),p=m.length>1?{name:nombre(m)}:m[0];plc.hidden=false;plc.innerHTML=`<span>En <b>${esc(p?p.name:'')}</b></span><button type="button" id="clrp">Quitar lugar</button>`;$('#clrp').onclick=()=>{S.place='';fly(null);render()}}
+  const plc=$('#place'),foco=document.activeElement?.closest?.('#list button[data-id]')?.dataset.id;
+  if(S.place){const m=P.filter(x=>enLugar(x.k)),p=m.length>1?{name:nombre(m)}:m[0];plc.hidden=false;plc.innerHTML=`<span>En <b>${esc(p?p.name:'')}</b></span><button type="button" id="clrp">Quitar lugar</button>`;$('#clrp').onclick=()=>{S.place='';fly(null);render();$('#list').focus({preventScroll:true})}}
   else plc.hidden=true;
   $('#reset').hidden=!S.place&&!S.sel;
   const L=$('#list'),mas=$('#mas');mas.hidden=true;
@@ -90,7 +92,9 @@ function render(){
       <span class="t"${o.lang?` lang="${o.lang}"`:''}>${esc(o.t)}</span><span class="w${o.r.length>16?' largo':''}">${esc(o.r)}</span>
       <span class="m">${esc(o.g)} · ${esc(where(o))}</span>
     </button>${o.id===S.sel?card(o):''}</li>`).join('');
-  const on=L.querySelector('li.on');if(on)on.scrollIntoView({block:'nearest'});
+  const on=L.querySelector('li.on');if(on&&lleva)on.scrollIntoView({block:'nearest'});lleva=false;
+  /* La lista se rehace: el foco del teclado vuelve a la misma obra */
+  if(foco)L.querySelector(`button[data-id="${foco}"]`)?.focus({preventScroll:true});
 }
 function card(o){
   return `<div class="card"><h3${o.lang?` lang="${o.lang}"`:''}>${esc(o.t)}</h3>${o.frag?`<blockquote class="frag"${o.lang?` lang="${o.lang}"`:''}>${esc(o.frag).replace(/\S*—\S*/g,'<span class="raya">$&</span>')}</blockquote>`:''}<p class="k ${NV(o.n)}">${esc(o.r)}${o.ff?` · ${MESC[+o.ff.slice(5,7)-1]} ${o.ff.slice(0,4)}`:o.anio?` · ${o.anio}`:''}</p><p>${esc(o.cer)}${o.inst?` · ${esc(o.inst)}`:''}${o.part?`. ${esc(o.part)}`:''}.</p>
@@ -99,7 +103,7 @@ function card(o){
 }
 function fly(p){if(VIEW==='plano'){flatTo(p);return}if(!G)return;G.pointOfView(p?{lat:p.lat,lng:p.lng,altitude:p.m&&p.m.length>1?Math.min(1.1,Math.max(.22,($('#globe').clientHeight/2)*Math.PI/180/Math.tan(25*Math.PI/180)*ancho(p.m)/260)):1.1}:{lat:3,lng:-38,altitude:1.95},1200)}
 function select(id){
-  S.sel=S.sel===id?'':id;
+  S.sel=S.sel===id?'':id;lleva=true;
   const o=O.find(x=>x.id===S.sel);
   if(o&&o.lat!=null)fly({lat:o.lat,lng:o.lon});
   try{history.replaceState(null,'',S.sel?'#'+S.sel:location.pathname)}catch(e){}
@@ -114,7 +118,9 @@ const MERLO={lat:-34.66,lng:-58.73,merlo:true,k:'merlo'};
 const RAD=p=>p.obras.length>1?8.5+Math.sqrt(p.obras.length)*1.7:p.r===0?10:8;
 function stampInner(p,cx,cy,k=1){const R=RAD(p)*k,c=col(p.r),on=!!S.place&&p.k.split('|').some(enLugar),n=p.obras.length;return `<circle cx="${cx}" cy="${cy}" r="${R}" fill="${css('--bg')}" fill-opacity="${n>1?.88:.6}" stroke="${c}" stroke-width="${(on?2.6:1.5)*k}"${p.prec?'':` stroke-dasharray="${3*k} ${2.4*k}"`}/>${n>1?`<text x="${cx}" y="${cy+4*k}" text-anchor="middle" font-family="var(--mono)" font-size="${11.5*k}" fill="${c}">${n}</text>`:`<circle cx="${cx}" cy="${cy}" r="${(p.r===0?3:2.2)*k}" fill="${c}"/>`}${on?`<circle class="pl" cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${c}" stroke-width="${1.2*k}"/>`:''}`}
 const lbl=p=>`${p.name}: ${p.obras.length} ${p.obras.length>1?'obras':'obra'}`;
-function pick(p){if(G)G.controls().autoRotate=false;S.place=p.k;S.todas=false;S.sel=p.obras.length===1?p.obras[0].id:'';fly(p);render()}
+function pick(p){if(G)G.controls().autoRotate=false;S.place=p.k;S.todas=false;S.sel=p.obras.length===1?p.obras[0].id:'';lleva=true;
+  /* Los sellos se dibujan de nuevo: el foco pasa a «Quitar lugar», justo antes de las obras de ese lugar */
+  const enSello=document.activeElement?.closest?.('.st,.stamp');fly(p);render();if(enSello)$('#clrp')?.focus({preventScroll:true})}
 let FZ=null;
 function drawFlat(P){
   const el=$('#flat');if(!window.d3||!d3.geoEqualEarth||!GEO){el.innerHTML='';return}
@@ -231,6 +237,8 @@ function boot(){
   $('#mas').onclick=()=>{const i=CORTA;S.todas=true;render();$('#list').children[i]?.querySelector('button').focus({preventScroll:true})};
   movil.addEventListener('change',render);
   chips('#fg','g');chips('#fn','n');
+  $('#list').tabIndex=-1;
+  S.q=$('#fq').value.trim(); /* lo que se haya escrito mientras el mapa cargaba */
   $('#fp').onchange=e=>{S.p=e.target.value;S.place='';render()};
   $('#fq').oninput=e=>{S.q=e.target.value.trim();render()};
   $('#fc').onclick=e=>{S.cn=!S.cn;e.target.setAttribute('aria-pressed',S.cn);render()};
@@ -243,7 +251,7 @@ function boot(){
   /* /mapa?pais=España llega con el país ya elegido (enlaces del Inicio) */
   const qp=new URLSearchParams(location.search).get('pais');if(qp&&!S.p&&O.some(o=>o.pais===qp)){S.p=qp;controles()}
   $('#list').onclick=e=>{const b=e.target.closest('button[data-id]');if(b)select(b.dataset.id)};
-  $('#reset').onclick=()=>{S.place='';S.sel='';fly(null);render()};
+  $('#reset').onclick=()=>{S.place='';S.sel='';fly(null);render();$('#view [aria-pressed=true]').focus({preventScroll:true})};
   document.getElementById('view').onclick=e=>{const b=e.target.closest('button');if(b)setView(b.dataset.v)};
   $('#flat').onclick=e=>{const g=e.target.closest('.st');if(g){const p=FZ.Q.find(x=>x.k===g.dataset.k);if(p)pick(p)}};
   $('#flat').onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('.st')){e.preventDefault();e.target.closest('.st').dispatchEvent(new MouseEvent('click',{bubbles:true}))}};

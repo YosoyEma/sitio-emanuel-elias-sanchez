@@ -12,9 +12,13 @@ const d=document.createElement('dialog');d.className='lb';d.setAttribute('aria-l
 d.innerHTML='<div class="lb-f"><img alt=""></div><button class="x" type="button">Cerrar ✕</button><button class="pv" type="button" aria-label="Anterior">←</button><button class="nx" type="button" aria-label="Siguiente">→</button><p class="cap" aria-live="polite"></p>';
 document.body.appendChild(d);const im=d.querySelector('img'),cap=d.querySelector('.cap'),pv=d.querySelector('.pv'),nx=d.querySelector('.nx');let i=0,back=null;
 const show=n=>{i=(n+ls.length)%ls.length;const a=ls[i];im.src=a.getAttribute('href');im.alt=a.dataset.lb;cap.textContent=a.dataset.lb+(ls.length>1?' · '+(i+1)+' de '+ls.length:'');pv.hidden=nx.hidden=ls.length<2};
-ls.forEach((a,n)=>a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();back=a;show(n);d.showModal();d.querySelector('.x').focus()}));
+const abre=n=>{back=ls[n];show(n);d.showModal();d.querySelector('.x').focus()};
+ls.forEach((a,n)=>a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();abre(n);history.pushState({visor:n},'')}));
+/* «Atrás» cierra el visor y deja la ficha donde estaba */
+addEventListener('popstate',e=>{const n=e.state?.visor;if(n==null){if(d.open)d.close()}else if(!d.open&&ls[n])abre(n)});
+if(history.state?.visor!=null)history.replaceState(null,'');
 pv.onclick=()=>show(i-1);nx.onclick=()=>show(i+1);d.querySelector('.x').onclick=()=>d.close();
 d.addEventListener('click',e=>{if(e.target===d||e.target.classList.contains('lb-f'))d.close()});
 d.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();show(i-1)}else if(e.key==='ArrowRight'){e.preventDefault();show(i+1)}});
 let x0=null;d.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});d.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)show(i+(dx<0?1:-1));x0=null});
-d.addEventListener('close',()=>{im.removeAttribute('src');if(back)back.focus()});}}
+d.addEventListener('close',()=>{im.removeAttribute('src');if(back)back.focus({preventScroll:true});if(history.state?.visor!=null)history.back()});}}

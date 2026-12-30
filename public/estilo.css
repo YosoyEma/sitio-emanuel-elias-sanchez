@@ -72,10 +72,15 @@ dt{font-family:var(--mono);font-size:var(--t1);letter-spacing:.04em;text-transfo
 .franja{background:var(--band);box-shadow:0 0 0 100vmax var(--band);clip-path:inset(0 -100vmax)}
 
 /* Micro movimientos (motion.js). La regla de reduced-motion de arriba los apaga. */
-.rv{opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+/* Los bloques arrancan atenuados, no invisibles: el texto se puede leer desde que asoma */
+.rv{opacity:.55;transform:translateY(10px);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
 .rv.rv-in{opacity:1;transform:none}
+.rv:not(.rv-in) .rv:not(.rv-in){opacity:1} /* uno dentro de otro: no se atenúan dos veces */
 .frag{border-left:0;position:relative;padding-left:18px}
 .frag::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--barra);transform-origin:top;animation:grow .9s cubic-bezier(.2,.7,.2,1) .15s both}
+/* La barra crece, y el cursor de Cyber Náufrago titila, cuando su bloque entra en pantalla */
+.rv:not(.rv-in) .frag::before,.rv:not(.rv-in) .cur::after{animation-play-state:paused}
+@media print{.rv,.log{opacity:1!important;transform:none!important;transition:none!important;animation:none!important;clip-path:none!important}.frag::before{animation:none!important}.prog,.where,.rail{display:none!important}}
 @keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 .nav ul a{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .25s ease,color .2s}
 .nav ul a:hover{text-decoration:none;background-size:100% 1px}
