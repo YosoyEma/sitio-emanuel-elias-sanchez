@@ -3,8 +3,8 @@
 import O from '../obras.json';
 import REVISION from '../revision.json';
 import { fino } from './texto.mjs';
-import { FIRMA } from './relacionadas.mjs';
-import { NIVELES, GENEROS, ENLACES, MESES, color, donde, esLibro, fecha, ruta, sinLugar } from './sitio.mjs';
+import { FIRMA, ciclo, relacionadas } from './relacionadas.mjs';
+import { LIBROS, NIVELES, GENEROS, ENLACES, MESES, color, donde, esLibro, fecha, ruta, sinLugar } from './sitio.mjs';
 
 export const esc = (s) => fino(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const LANG = (o) => (o.lang ? ` lang="${o.lang}"` : '');
@@ -93,25 +93,61 @@ export function cyber() {
   };
 }
 
+/* ---------- Lecturas: qué se abre y cuánto dura ---------- */
+const GRUPO = (g) => (/libro|poemario|novela/i.test(g) ? 'Libro' : /cuento/i.test(g) ? 'Cuento' : /poes/i.test(g) ? 'Poesía' : 'Formas breves');
+const LEER = { 'hijos-de-algo': 'https://ri.uaemex.mx/bitstream/handle/20.500.11799/144659/Hijos%20de%20algo.pdf?sequence=1&isAllowed=y' };
+// Qué se abre al tocar «Leer». Lo que no se deduce de la dirección va en FORMATO (página: src/impresos.json o la nota de enlaces.tsv).
+const FORMATO = { 'el-que-volvio-del-continente': 'descarga gratuita', 'el-ojo-que-parpadea': 'descarga en PDF, 67 MB', antoce: 'PDF, p. 115', 'ruidos-molestos': 'PDF, p. 43', bye: 'PDF, desde la página del concurso', apagon: 'visor digital: cuento, p. 28; poemas, pp. 5 y 6', 'el-primer-borrador': 'visor digital, p. 5' };
+const fmt = (o, u) => FORMATO[o.id] || (/calameo|heyzine|cochayuyo/.test(u) ? 'visor digital' : /\.pdf|dropbox|bitstream/.test(u) ? 'PDF' : /instagram/.test(u) ? 'Instagram' : 'página web');
+// Primero lo que se lee sin pasos intermedios; después visores y redes; al final, lo que hay que bajar.
+const PASO = (f) => (f === 'página web' ? 0 : /visor|Instagram/.test(f) ? 1 : 2);
+// Minutos de lectura de los cuentos: palabras del original de Ema, a 200 por minuto, redondeado. Si falta, no se muestra nada.
+const MINUTOS = { 'el-verde-que-quedo-ciego': 5, 'ciclo-de-lavado': 5, 'latencia': 6, 'memoria-muscular': 6, 'el-jardin-de-las-plantas-sin-nombre': 6, 'ruidos-molestos': 7, 'el-idioma-de-los-perros': 7, 'el-ojo-que-parpadea': 9, antoce: 12, apagon: 13, 'el-que-volvio-del-continente': 13 };
+// Dirección, formato y duración de una obra que se puede leer en línea
+const lectura = (o) => { const url = LEER[o.id] || o.url; return { url, fmt: fmt(o, url), min: MINUTOS[o.id] }; };
+const una = (id) => {
+  const o = O.find((x) => x.id === id);
+  if (o?.ut !== 'obra' || !o.url) throw new Error(`${id} no se puede leer en línea: elegir otra obra`);
+  return { o, ...lectura(o) };
+};
+const QUE = { Cuento: 'Un cuento', 'Poesía': 'Un poema', Microrrelato: 'Un microrrelato', 'Libro de relatos': 'Un libro de relatos' };
+const dura = (l) => (l.min ? `${l.min}\u00a0min` : LIBROS.find((b) => b.id === l.o.id)?.ficha.numberOfPages ? `${LIBROS.find((b) => b.id === l.o.id).ficha.numberOfPages}\u00a0páginas` : '');
+
+/* ---------- Inicio: «Empezá por acá» ---------- */
+export const empeza = (ids) => ids.map(una).map((l) => `<li><p class="q">${[QUE[l.o.g] || l.o.g, dura(l), l.fmt === 'página web' ? '' : esc(l.fmt)].filter(Boolean).join(' · ')}</p>
+  <h3><a href="${ruta(l.o.id)}">${esc(l.o.t)}</a></h3>
+  <p class="r"><span class="${color(l.o.n)}">${esc(l.o.r)}</span> · ${esc(l.o.lugar || l.o.pais)}</p>
+  <a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener" aria-label="Leer ${esc(l.o.t)} (se abre en otra pestaña)">Leer ↗</a></li>`).join('');
+
+/* ---------- Fichas: qué leer completo ---------- */
+// Textos que se abren directo, en una página web. En las fichas del ciclo, un relato del ciclo. Se reparten entre las fichas en el orden de la base.
+const SALIDA = {
+  cuento: ['el-verde-que-quedo-ciego', 'el-idioma-de-los-perros', 'el-jardin-de-las-plantas-sin-nombre'],
+  poema: ['es-marzo', 'a-contraluz'],
+  ciclo: ['ciclo-de-lavado', 'el-ojo-que-parpadea'],
+};
+const turno = { cuento: 0, poema: 0 };
+const SALE = new Map(O.map((o) => {
+  if (ciclo(o)) return [o.id, SALIDA.ciclo.find((id) => id !== o.id)];
+  const k = /poes|haiku|poemario/i.test(o.g) ? 'poema' : 'cuento', rel = new Set(relacionadas(o.id).map((x) => x.id));
+  const otras = SALIDA[k].filter((id) => id !== o.id), nuevas = otras.filter((id) => !rel.has(id)), xs = nuevas.length ? nuevas : otras; // mejor una que no esté ya entre las relacionadas
+  return [o.id, xs[turno[k]++ % xs.length]];
+}));
+export function salida(o) {
+  const l = una(SALE.get(o.id));
+  return { id: l.o.id, t: l.o.t, url: l.url, dato: [l.o.r, dura(l), l.fmt === 'página web' ? '' : l.fmt].filter(Boolean), que: ciclo(o) ? 'Un relato del ciclo' : QUE[l.o.g] };
+}
+
 /* ---------- Leer en línea ---------- */
 export function leer() {
-  const GRUPO = (g) => (/libro|poemario|novela/i.test(g) ? 'Libro' : /cuento/i.test(g) ? 'Cuento' : /poes/i.test(g) ? 'Poesía' : 'Formas breves');
   const ORDEN = ['Cuento', 'Poesía', 'Formas breves', 'Libro'];
-  const LEER = { 'hijos-de-algo': 'https://ri.uaemex.mx/bitstream/handle/20.500.11799/144659/Hijos%20de%20algo.pdf?sequence=1&isAllowed=y' };
   const PUB = { 'hijos-de-algo': 'Editorial de la UAEMéx · repositorio institucional', 'inventario-de-lo-que-permanece': 'Sporting Club de les Lletres · edición completa', 'ciclo-de-lavado': '«Mundos de aquí y de allá» · Ghazal Editorial' };
-  // Qué se abre al tocar «Leer». Lo que no se deduce de la dirección va en FORMATO (página: src/impresos.json o la nota de enlaces.tsv).
-  const FORMATO = { 'el-que-volvio-del-continente': 'descarga gratuita', 'el-ojo-que-parpadea': 'descarga en PDF, 67 MB', antoce: 'PDF, p. 115', 'ruidos-molestos': 'PDF, p. 43', bye: 'PDF, desde la página del concurso', apagon: 'visor digital: cuento, p. 28; poemas, pp. 5 y 6', 'el-primer-borrador': 'visor digital, p. 5' };
-  const fmt = (o, u) => FORMATO[o.id] || (/calameo|heyzine|cochayuyo/.test(u) ? 'visor digital' : /\.pdf|dropbox|bitstream/.test(u) ? 'PDF' : /instagram/.test(u) ? 'Instagram' : 'página web');
-  // Primero lo que se lee sin pasos intermedios; después visores y redes; al final, lo que hay que bajar.
-  const PASO = (f) => (f === 'página web' ? 0 : /visor|Instagram/.test(f) ? 1 : 2);
-  // Minutos de lectura de los cuentos: palabras del original de Ema, a 200 por minuto, redondeado. Si falta, no se muestra nada.
-  const MINUTOS = { 'el-verde-que-quedo-ciego': 5, 'ciclo-de-lavado': 5, 'latencia': 6, 'memoria-muscular': 6, 'el-jardin-de-las-plantas-sin-nombre': 6, 'ruidos-molestos': 7, 'el-idioma-de-los-perros': 7, 'el-ojo-que-parpadea': 9, antoce: 12, apagon: 13, 'el-que-volvio-del-continente': 13 };
   const rows = O.filter((o) => o.ut === 'obra' && o.url), by = new Map();
   for (const o of rows) {
     if (!by.has(o.url)) by.set(o.url, { url: o.url, pub: PUB[o.id] || o.cer.replace(/ \(antología\)$/, ''), obras: [], grupos: new Set() });
     const g = by.get(o.url); g.obras.push(o); g.grupos.add(GRUPO(o.g));
   }
-  for (const g of by.values()) { g.leer = LEER[g.obras[0].id] || g.url; g.fmt = fmt(g.obras[0], g.leer); g.libro = g.grupos.has('Libro'); }
+  for (const g of by.values()) { const l = lectura(g.obras[0]); g.leer = l.url; g.fmt = l.fmt; g.libro = g.grupos.has('Libro'); }
   const G = [...by.values()].sort((a, b) => a.libro - b.libro || PASO(a.fmt) - PASO(b.fmt) || ORDEN.indexOf(GRUPO(a.obras[0].g)) - ORDEN.indexOf(GRUPO(b.obras[0].g)) || (b.obras[0].ff || '').localeCompare(a.obras[0].ff || ''));
   const item = (g) => {
     const o = g.obras[0];

@@ -6,6 +6,7 @@ import IMP from '../../impresos.json';
 import { ENLACES, FECHAS, SITIO, color, donde, esLibro, fecha, ruta, sinLugar } from '../../lib/sitio.mjs';
 import { fino, junta } from '../../lib/texto.mjs';
 import { relacionadas, ciclo } from '../../lib/relacionadas.mjs';
+import { salida } from '../../lib/plantillas.mjs';
 import { punto, W, H } from '../../lib/minimapa.mjs';
 
 // Los cuatro libros no tienen ficha acá: su dirección redirige a /libros/… desde vercel.json
@@ -14,6 +15,7 @@ export function getStaticPaths() {
 }
 const { o } = Astro.props as any;
 const rel = relacionadas(o.id) as any[];
+const sig = salida(o);
 const nivel = color(o.n);
 // Fragmentos extensos o versos largos: cuerpo menor, para no partir las líneas
 const largo = !!o.frag && (o.frag.length > 190 || (o.frag.includes('\n') && o.frag.split('\n').some((l: string) => l.length > 44)));
@@ -66,6 +68,12 @@ const css = `
 .pgs a{display:block}
 @media(max-width:980px){.imp-l.dos{grid-template-columns:minmax(0,1fr)}.imp-c img{width:140px}}
 @media(max-width:620px){.imp-g{grid-template-columns:minmax(0,1fr)}.imp-g.sola{grid-template-columns:112px minmax(0,1fr);gap:18px}.imp-g.sola .imp-c img{width:112px}.pgs img{height:130px}}
+.sal{margin-top:36px;border-top:1px solid var(--line);padding-top:26px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px 48px}
+.sal h2{font-size:clamp(23px,2.4vw,28px);margin:0 0 10px}
+.sal .st{margin:0;font-family:var(--serif);font-size:21px;line-height:1.3}
+.sal .sd{margin:4px 0 16px;font-size:14px;color:var(--mute)}
+.sal .sa{margin:0 0 10px;max-width:44ch}
+@media(max-width:860px){.sal{grid-template-columns:minmax(0,1fr)}}
 .volver{margin:34px 0 0}
 .lb{border:0;padding:0;margin:0;max-width:none;max-height:none;width:100vw;height:100vh;background:rgba(8,12,13,.94);color:var(--ink)}
 .lb::backdrop{background:rgba(8,12,13,.94)}
@@ -126,11 +134,24 @@ const css = `
       </div>
     </div>))}</div>
   </section>)}
-  <p class="volver"><a class="back" href={`/mapa#${o.id}`}>← Volver al mapa de obra</a></p>
+  <div class="sal">
+    <section aria-labelledby="h-sal">
+      <h2 id="h-sal">{sig.que} para leer completo</h2>
+      <p class="st"><a href={ruta(sig.id)}>{sig.t}</a></p>
+      <p class="sd">{junta(sig.dato)}</p>
+      <a class="btn ghost" href={sig.url} target="_blank" rel="noopener" aria-label={`Leer ${sig.t} (se abre en otra pestaña)`}>Leer ↗</a>
+    </section>
+    <section aria-labelledby="h-aut">
+      <h2 id="h-aut">El autor</h2>
+      <p class="sa">Emanuel Elías Sánchez escribe narrativa, poesía y microficción. Vive en Merlo, Buenos Aires.</p>
+      <a href="/autor">Más sobre el autor →</a>
+    </section>
+  </div>
+  <p class="volver"><a class="back" href={`/mapa#${o.id}`}>Ver en el mapa de obra →</a></p>
   {rel.length > 0 && (
   <section class="rel" aria-labelledby="h-rel">
     <h2 id="h-rel">{ciclo(o) ? 'Más del ciclo Cyber Náufrago' : 'Obras relacionadas'}</h2>
-    <ul>{rel.map((x: any) => <li><a href={ruta(x.id)}><b lang={x.lang || undefined}>{x.t}</b><span>{junta([x.r, x.lugar || (x.pais === 'Sin dato' ? '' : x.pais)])}</span></a></li>)}</ul>
+    <ul>{rel.map((x: any) => <li><a href={ruta(x.id)}><b lang={x.lang || undefined}>{x.t}</b><span>{junta([x.r, x.lugar || (x.pais === 'Sin dato' ? '' : x.pais), x.ut === 'obra' && 'se\u00a0lee en\u00a0línea'])}</span></a></li>)}</ul>
   </section>)}
 </main>
 </Base>

@@ -47,6 +47,7 @@ Con la fecha cargada, la obra aparece sola en su ficha, el Mapa, Novedades, las 
 ## Qué hay que mirar a mano
 - **Novedades:** la salida de un libro o de un número de revista no es un resultado; se carga en `EXTRA`, en `src/lib/plantillas.mjs`. De ahí pasa a Novedades y a «Últimas novedades» del Inicio.
 - **Leer en línea:** si la obra se puede leer, mirar en `leer()` (`plantillas.mjs`) que diga bien qué se abre (página web, visor, PDF, descarga); si no, corregirlo en `FORMATO`. En los cuentos, sumar los minutos en `MINUTOS`: palabras del original, a 200 por minuto.
+- **Inicio y fichas:** los tres textos de «Empezá por acá» se eligen en `src/pages/index.astro`; los que ofrece cada ficha, en `SALIDA` (`plantillas.mjs`). Si una de esas obras deja de poder leerse, el armado avisa.
 - **Cyber Náufrago:** entra en «También del ciclo». Para sumarla al orden de lectura, va en `ORDER` (`plantillas.mjs`). Si solo lleva la firma, en `FIRMA` (`src/lib/relacionadas.mjs`).
 - **Biografías** de Autor y Prensa: si cambia la lista de países o de premios.
 - **Género o nivel nuevo:** sumarlo en `src/lib/sitio.mjs`.
