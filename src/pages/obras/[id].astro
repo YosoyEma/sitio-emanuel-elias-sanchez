@@ -3,7 +3,7 @@
 import Base from '../../layouts/Base.astro';
 import O from '../../obras.json';
 import IMP from '../../impresos.json';
-import { DISPONIBLES, ENLACES, FECHAS, MANUSCRITOS, SITIO, consulta, color, donde, esLibro, fecha, ruta, sinLugar } from '../../lib/sitio.mjs';
+import { DISPONIBLES, ENLACES, FECHAS, MANUSCRITOS, SITIO, VARIOS, consulta, color, donde, enPlural, esLibro, fecha, ruta, sinLugar } from '../../lib/sitio.mjs';
 import { fino, junta } from '../../lib/texto.mjs';
 import { relacionadas, ciclo } from '../../lib/relacionadas.mjs';
 import { cita, comoSeLee, salida } from '../../lib/plantillas.mjs';
@@ -20,7 +20,8 @@ const lee = comoSeLee(o);
 const man = (MANUSCRITOS as any)[o.id];
 const nivel = color(o.n);
 // «1.er premio, microrrelato»: si el rótulo ya dice el género, no se repite
-const rec = o.r.replace(/, ([^,]+)$/, (m: string, x: string) => (o.g.toLowerCase().split(' ')[0] === x.split(' ')[0] ? '' : m));
+const rec = o.r.replace(/, ([^,]+)$/, (m: string, x: string) => (o.g.toLowerCase().split(' ')[0] === x.split(' ')[0] ? '' : m)).replace(/, (tanka|italiano)$/, ' en $1'); // «Accésit en tanka»
+const certamen = o.cer.replace(/^Primera edición/, 'primera edición'); // va después de una coma
 // El fragmento abre la ficha. El verso va línea por línea y el cuerpo sale de la línea más larga; la prosa, del largo total
 const lineas: string[] = o.frag ? o.frag.split(/\n+/) : [];
 const verso = lineas.length > 1 && !o.frag.includes('\n\n');
@@ -31,22 +32,35 @@ const cuerpo = verso ? Math.round(Math.min(lineas.length > 5 ? 42 : 56, 2300 / m
 const chico = verso ? 25 : n <= 130 ? 31 : n <= 200 ? 28 : 25;
 // Los datos del certamen o de la publicación, en oraciones
 const punto = (x: string) => (/[.»]$/.test(x) && !/[^.]»$/.test(x) ? x : x + '.');
-const donde1 = sinLugar(o) ? '' : (o.ded ? (donde(o) + ' (ubicación deducida)').replace(') (', ', ') : donde(o));
+// La ciudad no se repite si ya está en el nombre de la institución: «Ayuntamiento de Zaragoza, España». Si el lugar aclara
+// la provincia («Güemes (Salta)»), queda la provincia, siempre que el nombre de la institución termine en la ciudad
+const conPais = (l: string) => (l ? l + (l.includes(o.pais) ? '' : ', ' + o.pais) : o.pais);
+const [, ciudad, aclara] = o.lugar.match(/^(.*?)(?: \((.*)\))?$/)!;
+const lugar = !ciudad || !o.inst.includes(ciudad) ? o.lugar : !aclara ? '' : o.inst.endsWith(ciudad) ? aclara : o.lugar;
+const donde1 = sinLugar(o) ? '' : conPais(lugar) + (o.ded ? ' (ubicación deducida)' : '');
 const salio = o.r === 'Revista' || o.r === 'Antología';
 // «Publicado» solo si la edición ya salió: tiene tapa cargada o se lee en línea. Lo demás dice dónde va, sin afirmarlo
 const en = (IMP as any[]).some((b) => b.obras.some((x: any) => x.id === o.id)) || o.ut === 'obra' ? 'Publicado en ' : 'En ';
-const pub = !salio ? '' : /^Antología/.test(o.cer) ? en + 'la ' + o.cer.replace(/^Antología «/, 'antología «') : o.prev ? 'Seleccionado para antología: ' + o.cer
-  : /^Revista/.test(o.cer) ? en + 'la ' + o.cer.replace(/^Revista digital/, 'revista digital') : o.r === 'Revista' && !/^IV Conv/.test(o.cer) ? en + o.cer : `${en}${o.r.toLowerCase()}: ${o.cer}`;
-const sede = [o.inst, donde1].filter(Boolean).join(', ');
+const pub = enPlural(o.id, !salio ? '' : o.nota?.pub ? o.nota.pub : /^Antología/.test(o.cer) ? en + 'la ' + o.cer.replace(/^Antología «/, 'antología «') : o.prev ? 'Seleccionado para antología: ' + o.cer
+  : /^Revista/.test(o.cer) ? en + 'la ' + o.cer.replace(/^Revista digital/, 'revista digital') : o.r === 'Revista' && !/^IV Conv/.test(o.cer) ? en + o.cer : `${en}${o.r.toLowerCase()}: ${o.cer}`);
+const sede = [o.nota?.pub?.includes(o.inst) ? '' : o.inst, donde1].filter(Boolean).join(', ');
+// Si la publicación no tiene institución aparte, el lugar sigue en la misma oración: «Revista Mordedor n.º 10, Uruguay»
+const junto = salio && sede === donde1 && !/»\. /.test(pub);
 const datos = [
-  sede && (salio || !o.inst ? sede : 'Organiza: ' + sede), o.part && 'Participaron ' + o.part[0].toLowerCase() + o.part.slice(1),
+  sede && !junto && (salio || !o.inst ? sede : 'Organiza: ' + sede), o.part && (/escritores/.test(o.part) ? 'Participaron ' : 'Se presentaron ') + o.part[0].toLowerCase() + o.part.slice(1),
   o.nota?.fecha || (o.ff && `${(FECHAS as any)[o.ft]}: ${fecha(o.ff)}`),
-  o.prev && (/^Prevista/.test(o.prev) ? 'Publicación prevista' + o.prev.slice(8) : o.prev),
+  o.prev && !(o.nota?.pub && /^Seleccionado/.test(o.prev)) && (/^Prevista/.test(o.prev) ? 'Publicación prevista' + o.prev.slice(8) : o.prev),
   o.nota?.suma,
 ].filter(Boolean).map((x: string) => punto(fino(x))).join(' ');
 const lang = o.lang || undefined;
 const imps = (IMP as any[]).filter((b) => b.obras.some((x: any) => x.id === o.id)).map((imp) => ({ imp, impo: imp.obras.find((x: any) => x.id === o.id) }));
-const desc = `${o.t}, ${o.g.toLowerCase()} de Emanuel Elías Sánchez. ${o.r} · ${o.cer}${o.inst ? ', ' + o.inst : ''}. ${sinLugar(o) ? '' : `${donde(o)}, `}${o.anio}.`;
+// Descripción para buscadores: qué es, qué obtuvo y dónde. Google corta cerca de los 160 caracteres: si no entran, se van el país y el año
+const FORMA: Record<string, string> = { duramen: 'tanka', custodio: 'siglema', 'el-loro': 'epitafio', 'nunca-olvides-que-no-fue-debilidad': 'carta' };
+const forma = FORMA[o.id] || (o.g === 'Poesía' ? (VARIOS.has(o.id) ? 'poemas' : 'poema') : o.g.toLowerCase());
+const quien = `${o.t}, ${/^(Haiku|Tres|Diez) /.test(o.t) ? '' : forma + ' '}de Emanuel Elías Sánchez. `;
+const logro = salio ? pub : `${rec.replace(' en ' + forma, '')} en ${/^The /.test(certamen) ? '' : /edición/.test(certamen) ? 'la ' : 'el '}${certamen}`;
+const larga = `${quien}${logro}. ${o.pais}, ${o.anio}.`;
+const desc = sinLugar(o) || larga.length > 160 ? `${quien}${logro}.` : larga;
 const jsonld = {
   '@context': 'https://schema.org', '@type': 'CreativeWork', name: o.t, inLanguage: o.lang || 'es', genre: o.g,
   author: { '@type': 'Person', name: SITIO.autor }, dateCreated: String(o.anio),
@@ -129,8 +143,8 @@ const css = `
       {o.cert && <a class="btn ghost" href={o.cert} target="_blank" rel="noopener">Ver el certificado ↗</a>}
       {lee.length > 0 && <p>{junta(lee)}</p>}
     </div>}
-    <p class="dat">{salio ? punto(fino(pub)) : <><span class={nivel}>{rec}</span>, {punto(fino(o.cer))}</>} {datos} <a href={`/mapa#${o.id}`}>Ver en el mapa</a></p>
-    {(man || DISPONIBLES.has(o.id)) && <p class="dat">{man && `Extensión: ${punto(man.extension[0].toLowerCase() + man.extension.slice(1))} `}{DISPONIBLES.has(o.id) && <>Disponible para publicación: <a href={consulta(o.t)}>escribir al autor</a>.</>}</p>}
+    <p class="dat">{salio ? punto(fino(junto ? [pub, sede].filter(Boolean).join(', ') : pub)) : <><span class={nivel}>{rec}</span>, {punto(fino(certamen))}</>} {datos} <a href={`/mapa#${o.id}`}>Ver en el mapa</a></p>
+    {(man || DISPONIBLES.has(o.id)) && <p class="dat">{man && `Extensión: ${punto(man.extension[0].toLowerCase() + man.extension.slice(1))} `}{DISPONIBLES.has(o.id) && <>Disponible para publicación: <a href={consulta(o.t)}>escribile al autor</a>.</>}</p>}
     {o.ut === 'organizador' && <p class="dat">Resultado comunicado por el organizador. <a href="/notas#respaldo">Qué respalda cada dato</a></p>}
   </article>
   {imps.map(({ imp, impo }, i) => (

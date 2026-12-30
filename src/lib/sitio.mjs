@@ -1,6 +1,7 @@
 // Datos fijos del sitio. Se escriben una sola vez, acá.
 export const SITIO = {
   direccion: 'https://errordelectura.com', // al cambiarla, cambiar también la primera redirección de vercel.json (la revisión lo controla)
+  nombre: 'Error de lectura',
   autor: 'Emanuel Elías Sánchez',
   correo: 'emanueldejuncal@gmail.com',
   instagram: 'https://www.instagram.com/yosoyelprincipemestizo/',
@@ -41,5 +42,8 @@ export const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'ju
 // Color de cada nivel: n1 ámbar, n2 verde agua, n3 gris
 export const color = (nivel) => (nivel === 'Primer premio' ? 'n1' : nivel === 'Publicación' ? 'n3' : 'n2');
 export const donde = (o) => (o.lugar ? o.lugar + (o.lugar.includes(o.pais) ? '' : ', ' + o.pais) : o.pais === 'Sin dato' ? 'Lugar sin dato' : o.pais + ' (sin ciudad declarada)');
+// Entradas que reúnen varios poemas: la ficha y Novedades hablan en plural («Publicados en…»)
+export const VARIOS = new Set(['para-toda-ocasion-y-mejoria', 'telegrama-de-renuncia-y-las-paralelas', 'tres-haikus-en-poemas-en-espera', 'tres-poemas-en-gritos-en-susurros', 'diez-poemas']);
+export const enPlural = (id, s) => (VARIOS.has(id) ? s.replace(/^(Publicado|Seleccionado)(?= )/, '$1s') : s);
 export const sinLugar = (o) => !o.lugar && o.pais === 'Sin dato'; // no se sabe la sede: fuera del Mapa no se muestra la línea del lugar
 export const fecha = (f) => { const [a, m, d] = f.split('-').map(Number); return `${d} de ${MESES[m - 1]} de ${a}`; };

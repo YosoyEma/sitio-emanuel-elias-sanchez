@@ -8,9 +8,9 @@ import { fino, junta } from '../lib/texto.mjs';
 const T = Object.fromEntries((O as any[]).map((o) => [o.id, o.t]));
 const otros = (O as any[]).filter((o) => o.sec === 'Libros' && !esLibro(o.id));
 const ANT = (IMP as any[]).filter((b) => b.tipo !== 'revista');
-// Cuántas antologías muestran páginas en su ficha, en letras hasta doce («ellos»: los libros)
+// Cuántas antologías muestran páginas en su ficha, en letras hasta doce
 const fotos = ANT.filter((b) => b.obras.some((x: any) => x.imgs.length)).length;
-const enFotos = ['', 'uno', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez', 'once', 'doce'][fotos] || fotos;
+const enFotos = ['', 'un', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez', 'once', 'doce'][fotos] || fotos;
 const REV = (IMP as any[]).filter((b) => b.tipo === 'revista');
 const css = `
 .books{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
@@ -76,11 +76,11 @@ h2[id]{scroll-margin-top:28px}
   {otros.length > 0 && (
   <section class="otros" aria-labelledby="h-otros">
     <h2 id="h-otros">Otros manuscritos premiados o finalistas</h2>
-    <ul>{otros.map((o) => <li><a href={`/obras/${o.id}`}>{o.t}</a><span>{junta([o.g, o.r, o.cer])}</span>{DISPONIBLES.has(o.id) && <span>Disponible para publicación · <a class="esc" href={consulta(o.t)}>escribir al autor</a></span>}</li>)}</ul>
+    <ul>{otros.map((o) => <li><a href={`/obras/${o.id}`}>{o.t}</a><span>{junta([o.g, o.r, o.cer])}</span>{DISPONIBLES.has(o.id) && <span>Disponible para publicación · <a class="esc" href={consulta(o.t)}>escribile al autor</a></span>}</li>)}</ul>
   </section>)}
   <section class="ant" aria-labelledby="h-ant">
     <h2 id="h-ant">En antologías</h2>
-    <p>Libros colectivos que incluyen textos de Emanuel. Cada tapa lleva a la ficha de la obra; en {enFotos} de ellos, con las páginas fotografiadas.</p>
+    <p>Libros colectivos con textos del autor. Cada tapa lleva a la ficha de la obra. Las de {enFotos} libros muestran también las páginas fotografiadas.</p>
     <ul>{ANT.map((b) => (
       <li>
         <a href={`/obras/${b.obras[0].id}`}><img src={b.mini} alt={`Tapa de ${b.t}`} loading="lazy" width="360" height="520"></a>
@@ -91,7 +91,7 @@ h2[id]{scroll-margin-top:28px}
   </section>
   <section class="ant franja" aria-labelledby="h-rev">
     <h2 id="h-rev">En revistas</h2>
-    <p>Números que publicaron cuentos y poemas de Emanuel. Cada tapa lleva a la ficha de la obra, con el enlace a la revista.</p>
+    <p>Números con cuentos y poemas del autor. Cada tapa lleva a la ficha de la obra, con el enlace a la revista.</p>
     <ul class="rev">{REV.map((b) => (
       <li>
         <a href={`/obras/${b.obras[0].id}`}><img src={b.mini} alt={`Tapa de ${b.t}`} loading="lazy" width="360" height="504"></a>

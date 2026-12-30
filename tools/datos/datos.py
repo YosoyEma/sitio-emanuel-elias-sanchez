@@ -67,7 +67,7 @@ O = [
 ("Arqueología Recursiva","Cuento",PR,"4.º puesto","I Concurso de Ciencia Ficción «Umbral» · Ghazal Editorial. Finalista de «Errores del tiempo».","Bogotá","Premios",CN,""),
 ("Devolución","Cuento",PR,"Accésit","V Certamen «Agustín Sánchez Rodrigo» · Ayuntamiento de Serradilla.","Serradilla","Premios",0,""),
 ("Las instrucciones de mi padre","Cuento",ME,"Mención de honor (6.º puesto)","II Concurso de Escritura «Relato Vivo» · Ghazal Editorial.","Bogotá","Premios",0,""),
-("Bye","Poesía",ME,"1.ª mención de honor","1.° Concurso Provincial de Poesía y Ajedrez «GM Sandro Mareco» · UNLP.","La Plata","Premios",0,"https://ajedrezunlp.blogspot.com/2026/12/obras-ganadoras-del-primer-concurso.html"),
+("Bye","Poesía",ME,"1.ª mención de honor","1.º Concurso Provincial de Poesía y Ajedrez «GM Sandro Mareco» · UNLP.","La Plata","Premios",0,"https://ajedrezunlp.blogspot.com/2026/12/obras-ganadoras-del-primer-concurso.html"),
 ("Pintura fresca","Cuento",ME,"Mención especial","«Escritos al primer amor» · Belgrano Cultura. Más de 150 escritores de 11 países.","Córdoba","Premios",0,""),
 ("Despertar","Cuento",PU,"Antología","Concurso «Cortito y al pie» · Editorial Camalote.","Paraná","Cyber Náufrago",CN,""),
 ("Nueva Venecia","Cuento",PU,"Antología","Concurso de Relato Breve «Osvaldo Soriano».","La Plata","Cyber Náufrago",CN,""),
@@ -84,7 +84,7 @@ O = [
 ("La bocamina","Cuento",FI,"Finalista","Concurso «La Anomalía» · Ediciones Vértigo (Editorial Etérea).","Colombia","Narrativa",0,""),
 ("La comunión","Cuento",PR,"2.º lugar","Concurso de cuento «Objetos» · Comunidad Literaria Establo de Letras. Uno de los cinco finalistas.","Santiago de Chile","Premios",0,""),
 ("Por aquí todo bien","Cuento",FI,"Entre los quince primeros","I Concurso «Reina Urraca I de León».","León","Narrativa",0,""),
-("Levante la mano cuando lo escuche","Cuento",FI,"Finalista","VII «El Rinoceronte de Oro» · Revista Pájaro Azul. Más de 600 textos.","Madrid","Narrativa",0,""),
+("Levante la mano cuando lo escuche","Cuento",FI,"Finalista","VII edición de «El Rinoceronte de Oro» · Revista Pájaro Azul. Más de 600 textos.","Madrid","Narrativa",0,""),
 ("Treinta y dos","Cuento",FI,"Finalista","I Certamen Literario Océanos de Tinta.","Alcalá de Henares","Narrativa",0,""),
 ("La última exposición","Cuento",FI,"Finalista","3.er Concurso de Relatos de Ciencia Ficción · El discurso de la imagen.","España","Narrativa",0,""),
 ("Punto y raya","Microrrelato",FI,"Finalista","XIII Concurso de Microrrelatos «El Roblón» · Asociación Félix de Martino.","Soto de Sajambre","Narrativa",0,""),
@@ -98,7 +98,7 @@ O = [
 ("El jardín de las plantas sin nombre","Cuento",PU,"Revista","Gaceta Queer n.º 12.","Ciudad de México","Narrativa",0,""),
 ("Sin figura","Cuento",PU,"Revista","Gaceta Queer n.º 13.","Ciudad de México","Narrativa",0,""),
 ("Memoria muscular","Cuento",PU,"Revista","PACTUM «Fleshunger».","Ciudad de México","Narrativa",0,"https://www.calameo.com/read/007505240d6ae926e9f46"),
-("Latencia","Cuento",PU,"Revista","PACTUM «War: Post Mortem». Firmado como Cyber Náufrago.","Ciudad de México","Narrativa",CN,"https://www.calameo.com/read/007505240a6a26b5a68f7"),
+("Latencia","Cuento",PU,"Revista","PACTUM «War Post-Mortem». Firmado como Cyber Náufrago.","Ciudad de México","Narrativa",CN,"https://www.calameo.com/read/007505240a6a26b5a68f7"),
 ("Las mujeres que no lloraban","Cuento",ME,"Mención honrosa","IV Concurso de Cuentos de la Asociación Peruano China (APCH).","Lima","Premios",0,""),
 ("En cómodas cuotas","Cuento",PU,"Revista","Revista Periferias n.º IV, convocatoria «Imaginar desde los márgenes».","Brasil","Narrativa",0,""),
 ("Nunca olvides que no fue debilidad","Otras formas",PU,"Antología","11.º Concurso Internacional Versos Compartidos, libro «Nunca Olvides».","Montevideo","Narrativa",0,""),
@@ -106,16 +106,16 @@ O = [
 ("Cinco y cuarenta","Cuento",PU,"Antología","«Pequeñas anomalías» · La Hora del Cuento.","Río Cuarto","Narrativa",0,""),
 ("Pausa de hidratación","Cuento",PU,"Antología","«Goles que cuentan: Mujeres en el fútbol» · Universidad Iberoamericana León.","León (Guanajuato)","Narrativa",0,""),
 ("Pronunciación","Cuento",PU,"Antología","II Concurso de Escritura «Relato Vivo».","Bogotá","Narrativa",0,""),
-("Una vez","Cuento",PU,"Antología","«90 años de memoria y relatos» · Editorial Una Página Propia.","España","Narrativa",0,""),
+("Una vez","Cuento",PU,"Antología","«90 años de memoria y relatos» · Una Página Propia Editorial.","España","Narrativa",0,""),
 ("La fiesta ajena","Cuento",PU,"Antología","Concurso «22 de junio de 1986» · Revista Meta-Sentidos en juego.","Argentina","Narrativa",0,""),
-("Nadie la pintó","Cuento",PU,"Antología","Antología de terror del conurbano · Obrador Editorial Artesanal.","José León Suárez","Narrativa",0,""),
+("Nadie la pintó","Cuento",PU,"Antología","Antología de terror conurbano · Obrador Editorial Artesanal.","José León Suárez","Narrativa",0,""),
 ("El remedio no autorizado","Cuento",PU,"Antología","«Huellas de Mujer 2» · Mujeres para el Diálogo y la Educación.","Madrid","Narrativa",0,""),
 ("Fondeo","Cuento",PU,"Antología","Concurso «Con vista al mar» · Cepes Ediciones.","Mar del Plata","Narrativa",0,""),
 ("El inventario","Microrrelato",PU,"Antología","«Lo hermoso es vivir» · Trazo Lunar Editora.","Río Cuarto","Narrativa",0,""),
 ("La deuda del panadero","Microrrelato",PU,"Antología","«Lo hermoso es vivir» · Trazo Lunar Editora.","Río Cuarto","Narrativa",0,""),
 ("Lo que aprendió a no decir","Microrrelato",PU,"Antología","«Lo hermoso es vivir» · Trazo Lunar Editora.","Río Cuarto","Narrativa",0,""),
-("A su izquierda","Cuento",PU,"Antología","«Amores Náufragos» · La Hora del Cuento.","Río Cuarto","Narrativa",0,""),
-("Lo que también se pierde","Cuento",PU,"Antología","«Amores Náufragos» · La Hora del Cuento.","Río Cuarto","Narrativa",0,""),
+("A su izquierda","Cuento",PU,"Antología","«Amores náufragos» · La Hora del Cuento.","Río Cuarto","Narrativa",0,""),
+("Lo que también se pierde","Cuento",PU,"Antología","«Amores náufragos» · La Hora del Cuento.","Río Cuarto","Narrativa",0,""),
 ("Agua a la cabeza","Cuento",PU,"Antología","«Se busca futuro» (Cyberpunk / Hopepunk) · revista Fragmentos del Sur. Edición digital.","","Narrativa",CN,""),
 ("El pirata sabía","Microrrelato",PU,"Antología","V Concurso Internacional de Microrrelatos «Entre piratas anda el micro» · Diversidad Literaria.","Madrid","Narrativa",0,""),
 ("El currículum del infiltrado","Cuento",PU,"Antología","«Defensem la Cinètika. Narra Karcelona».","Barcelona","Narrativa",0,""),
@@ -131,7 +131,7 @@ O = [
 ("Haiku (Hotaru)","Haiku y formas breves",PU,"Antología","«Flores en la acera» · II Certamen de Haiku Hotaru.","Córdoba (Andalucía)","Poesía",0,""),
 ("El caldo","Poesía",PU,"Antología","Antología Poesía Postal 2027 · Almas Viejas Editorial.","Chihuahua","Poesía",0,""),
 ("Talle único","Poesía",PU,"Revista","Revista Explorando Arte y Cultura de Latinoamérica n.º 3.","Cali","Poesía",0,""),
-("Endoparásito","Poesía",PU,"Revista","PACTUM «War: Post Mortem» y selección anual «In Sulfur We Trust». Firmado como Cyber Náufrago.","Ciudad de México","Poesía",CN,"https://www.calameo.com/read/007505240a6a26b5a68f7"),
+("Endoparásito","Poesía",PU,"Revista","PACTUM «War Post-Mortem» y selección anual «In Sulfur We Trust». Firmado como Cyber Náufrago.","Ciudad de México","Poesía",CN,"https://www.calameo.com/read/007505240a6a26b5a68f7"),
 ("El cuerpo no distingue","Poesía",PU,"Revista","PACTUM «Fleshunger».","Ciudad de México","Poesía",0,"https://www.calameo.com/read/007505240d6ae926e9f46"),
 ("Aura","Poesía",PU,"Revista","Revista Cuerpescritura n.º 5 · Universidad Nacional de San Juan.","San Juan","Poesía",0,""),
 ("El primer borrador","Poesía",PU,"Revista","El Cochayuyo, tomo I.","Santiago de Chile","Poesía",0,""),
@@ -189,9 +189,10 @@ PV={r["id"]:r["texto"] for r in csv.DictReader(open(os.path.join(D,"previstas.ts
 assert not set(PV)-{d["id"] for d in out}
 for d in out:
     if d["id"] in PV: d["prev"]=PV[d["id"]]
-# Aclaraciones de la ficha: «fecha» reemplaza la frase de la fecha; «suma» se agrega al final de los datos
+# Aclaraciones de la ficha: «fecha» reemplaza la frase de la fecha; «suma» se agrega al final de los datos;
+# «pub» es la frase de la publicación cuando el certamen y el libro se llaman distinto
 for r in csv.DictReader(open(os.path.join(D,"notas.tsv")),delimiter="\t"):
-    d=next(d for d in out if d["id"]==r["id"]); assert r["tipo"] in ("fecha","suma"); d.setdefault("nota",{})[r["tipo"]]=r["texto"]
+    d=next(d for d in out if d["id"]==r["id"]); assert r["tipo"] in ("fecha","suma","pub"); d.setdefault("nota",{})[r["tipo"]]=r["texto"]
 # Año: el de la fecha del resultado. Las obras sin fecha son de 2026, salvo que se anoten acá: ANIO={"id":2027}
 ANIO={}
 for d in out: d["anio"]=ANIO.get(d["id"],2026)

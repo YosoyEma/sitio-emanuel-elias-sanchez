@@ -5,7 +5,7 @@ import IMP from '../impresos.json';
 import REVISION from '../revision.json';
 import { fino } from './texto.mjs';
 import { FIRMA, ciclo, relacionadas } from './relacionadas.mjs';
-import { LIBROS, NIVELES, GENEROS, ENLACES, MESES, color, donde, esLibro, fecha, ruta, sinLugar } from './sitio.mjs';
+import { LIBROS, NIVELES, GENEROS, ENLACES, MESES, color, donde, enPlural, esLibro, fecha, ruta, sinLugar } from './sitio.mjs';
 
 export const esc = (s) => fino(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 // Fragmento: la raya de diálogo no se separa de su palabra al cambiar de renglón
@@ -50,15 +50,15 @@ export const autor = () => ({
 export function notas() {
   const ob = (k) => `${k} ${k === 1 ? 'obra' : 'obras'}`;
   const L = [['obra', 'La obra', 'el texto publicado, para leerlo'], ['publicacion', 'La publicación', 'la revista o el libro, cuando el texto no está abierto'], ['fallo', 'El fallo', 'el acta o el anuncio de resultados del certamen'], ['organizador', 'El organizador', 'el sitio o la red de quien convocó, cuando el resultado se comunicó en privado']];
-  const F = [['fallo', 'Fallo', 'la fecha del acta o del fallo publicado por el certamen'], ['aviso', 'Resultado', 'el día en que el organizador comunicó el resultado'], ['seleccion', 'Selección', 'el aviso de selección para una antología o revista'], ['publicacion', 'Publicación', 'el día en que la revista comunicó que el texto ya se podía leer'], ['entrega', 'Entrega de premios', 'el acto público, cuando no hay otra fecha']];
+  const F = [['fallo', 'Fallo', 'la fecha del acta o del fallo publicado por el certamen'], ['aviso', 'Resultado', 'el día en que el organizador comunicó el resultado'], ['seleccion', 'Selección', 'el aviso de que la obra fue seleccionada para una antología, una revista o un certamen'], ['publicacion', 'Publicación', 'el día en que la revista comunicó que el texto ya se podía leer'], ['entrega', 'Entrega de premios', 'el acto público de premiación, cuando el puesto se conoció ahí']];
   const def = (xs, campo) => xs.map(([k, t, d]) => `<dt>${t}</dt><dd>${d} <span>· ${ob(cuenta((o) => o[campo] === k))}</span></dd>`).join('');
-  const sin = O.filter((o) => !o.url && !o.cert), ded = cuenta((o) => o.ded);
+  const sin = O.filter((o) => !o.url && !o.cert), ded = cuenta((o) => o.ded), prov = cuenta((o) => !o.preciso && o.lat != null && o.lugar), nada = cuenta((o) => o.lat == null);
   return {
     cifras: [[O.length, 'obras en la base'], [paisesDe(O).size, 'países'], [cuenta((o) => o.url), 'con enlace público'], [cuenta((o) => o.ff), 'con fecha del resultado']].map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join(''),
     enlaces: def(L, 'ut'),
     fechas: def(F, 'ft'),
     sinRespaldo: `${cuenta((o) => o.cert)} fichas muestran certificado. ${sin.length === 0 ? 'Todas las obras tienen algún respaldo.' : `${sin.length} obras todavía no tienen enlace ni certificado: ${sin.map((o) => esc(o.t)).join(', ')}.`}`,
-    lugares: `<li>${cuenta((o) => o.preciso)} obras tienen la localidad exacta de la sede.</li><li>${cuenta((o) => !o.preciso && o.lat != null)} solo tienen el país, porque la institución no declara ciudad: el punto va al centro aproximado del país y la ficha no nombra una ciudad.</li>${ded ? `<li>${ded} ${ded === 1 ? 'tiene' : 'tienen'} la ubicación deducida de la institución organizadora, y la ficha lo indica.</li>` : ''}`,
+    lugares: `<li>${cuenta((o) => o.preciso)} obras tienen la localidad exacta de la sede.</li><li>${cuenta((o) => !o.preciso && o.lat != null && !o.lugar)} tienen solo el país, porque la institución no declara ciudad: el punto va al centro aproximado del país y la ficha no nombra una ciudad.</li>${prov ? `<li>${prov} ${prov === 1 ? 'tiene' : 'tienen'} solo la provincia: el punto va a la capital.</li>` : ''}${nada ? `<li>${nada} no ${nada === 1 ? 'tiene' : 'tienen'} lugar conocido y no ${nada === 1 ? 'lleva' : 'llevan'} punto.</li>` : ''}${ded ? `<li>En ${ded} ${ded === 1 ? 'obra' : 'obras'}, la ubicación se dedujo de la institución organizadora, y la ficha lo indica.</li>` : ''}`,
     sinFecha: `Esas obras no aparecen en Novedades, pero sí en el mapa. Hoy son ${cuenta((o) => !o.ff)}.`,
     participacion: `Hoy ${cuenta((o) => o.part)} fichas muestran esa cifra.`,
     revision: `Última revisión de la base: ${fecha(REVISION.fecha)}.`,
@@ -103,7 +103,7 @@ export function cyber() {
 const GRUPO = (g) => (/libro|poemario|novela/i.test(g) ? 'Libro' : /cuento/i.test(g) ? 'Cuento' : /poes/i.test(g) ? 'Poesía' : 'Formas breves');
 const LEER = { 'hijos-de-algo': 'https://ri.uaemex.mx/bitstream/handle/20.500.11799/144659/Hijos%20de%20algo.pdf?sequence=1&isAllowed=y' };
 // Qué se abre al tocar «Leer». Lo que no se deduce de la dirección va en FORMATO (página: src/impresos.json o la nota de enlaces.tsv).
-const FORMATO = { 'el-que-volvio-del-continente': 'descarga gratuita', 'el-ojo-que-parpadea': 'descarga en PDF, 67 MB', antoce: 'PDF, p. 115', 'ruidos-molestos': 'PDF, p. 43', bye: 'PDF, desde la página del concurso', 'es-marzo': 'es el tercero de la página', apagon: 'visor digital, p. 28', 'para-toda-ocasion-y-mejoria': 'visor digital, pp. 5 y 6', 'el-primer-borrador': 'visor digital, p. 5', endoparasito: 'visor digital, p. 16' };
+const FORMATO = { 'el-que-volvio-del-continente': 'descarga gratuita', 'el-ojo-que-parpadea': 'descarga en PDF, 67 MB', antoce: 'PDF, p. 115', 'ruidos-molestos': 'PDF, p. 43', bye: 'PDF, desde la página del concurso', 'es-marzo': 'tercer poema de la página', apagon: 'visor digital, p. 28', 'para-toda-ocasion-y-mejoria': 'visor digital, pp. 5 y 6', 'el-primer-borrador': 'visor digital, p. 5', endoparasito: 'visor digital, p. 16' };
 const fmt = (o, u) => FORMATO[o.id] || (/calameo|heyzine|cochayuyo/.test(u) ? 'visor digital' : /\.pdf|dropbox|bitstream/.test(u) ? 'PDF' : /instagram/.test(u) ? 'Instagram' : 'página web');
 // Primero lo que se lee sin pasos intermedios; después visores y redes; al final, lo que hay que bajar.
 const PASO = (f) => (/PDF|descarga/.test(f) ? 2 : /visor|Instagram/.test(f) ? 1 : 0);
@@ -120,7 +120,7 @@ const QUE = { Cuento: 'Un cuento', 'Poesía': 'Un poema', Microrrelato: 'Un micr
 const dura = (l) => (l.min ? `${l.min}\u00a0min` : LIBROS.find((b) => b.id === l.o.id)?.ficha.numberOfPages ? `${LIBROS.find((b) => b.id === l.o.id).ficha.numberOfPages}\u00a0páginas` : '');
 
 /* ---------- Inicio: «Empezá por acá» ---------- */
-export const empeza = (ids) => ids.map(una).map((l) => `<li><p class="q">${[QUE[l.o.g] || l.o.g, dura(l), l.fmt === 'página web' ? '' : esc(l.fmt)].filter(Boolean).join(' · ')}</p>
+export const empeza = (ids) => ids.map(una).map((l) => `<li><p class="q">${[QUE[l.o.g] || l.o.g, dura(l), l.fmt === 'página web' ? '' : esc(l.fmt.replace(/^tercer poema/, 'el tercero'))].filter(Boolean).join(' · ')}</p>
   <h3><a href="${ruta(l.o.id)}">${esc(l.o.t)}</a></h3>
   <p class="r"><span class="${color(l.o.n)}">${esc(l.o.r)}</span> · ${esc(l.o.lugar || l.o.pais)}</p>
   <a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener" aria-label="Leer ${esc(l.o.t)} (se abre en otra pestaña)">Leer ↗</a></li>`).join('');
@@ -162,13 +162,14 @@ export function leer() {
   const item = (l) => {
     const { o } = l, tapa = TAPA(o), d = dura(l);
     return `<li${tapa ? '' : ' class="sin"'}>${tapa ? `<img src="${tapa}" alt="" width="76" height="108" loading="lazy">` : ''}
-      <div class="q"><h3><a href="${ruta(o.id)}">${esc(o.t)}</a></h3><p>${esc(PUB[o.id] || o.cer.replace(/ \(antología\)$/, ''))} · ${esc(o.pais)}<br>${esc(l.fmt)}</p></div>
+      <div class="q"><h3><a href="${ruta(o.id)}">${esc(o.t)}</a></h3><p>${esc(PUB[o.id] || o.cer)} · ${esc(o.pais)}<br>${esc(l.fmt)}</p></div>
       <blockquote${verso(o.frag) ? ' class="v"' : ''}>${o.frag.split(/\n+/).map((x) => `<span>${cita(x)}</span>`).join('')}</blockquote>
       <div class="d">${d ? `<b>${d}</b>` : ''}<a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener" aria-label="Leer ${esc(o.t)} (se abre en otra pestaña)">Leer ↗</a></div></li>`;
   };
   const GRUPOS = [['Cuento', 'Cuentos', 'del más corto al más largo'], ['Poesía', 'Poemas', ''], ['Formas breves', 'Formas breves', 'microrrelatos y haikus'], ['Libro', 'Libros completos', '']];
   return {
-    bajada: `${rows.length} obras que se pueden leer enteras en internet, en ${salidas} publicaciones de ${new Set(rows.map(({ o }) => o.pais)).size} países. Los cuentos, ordenados por lo que lleva leerlos; al final, los libros completos.`,
+    bajada: `${rows.length} obras completas, en ${salidas} publicaciones de ${new Set(rows.map(({ o }) => o.pais)).size} países. Primero los cuentos; al final, los libros.`,
+    total: rows.length,
     grupos: GRUPOS.map(([g, t, nota], i) => {
       const xs = rows.filter((l) => l.g === g).sort((a, b) => (a.min || 999) - (b.min || 999) || PASO(a.fmt) - PASO(b.fmt) || (b.o.ff || '').localeCompare(a.o.ff || ''));
       return xs.length ? `<section class="ix" aria-labelledby="h-g${i}"><h2 id="h-g${i}">${t}</h2>${nota ? `<p class="nota">${nota}</p>` : ''}<ul class="list">${xs.map(item).join('')}</ul></section>` : '';
@@ -189,7 +190,7 @@ const ABIERTOS = 3; // meses que van desplegados; el mismo número está en publ
 function eventos() {
   const verbo = (o) => (o.ft === 'publicacion' ? 'Publicado en revista' : o.ft === 'seleccion' && o.r !== 'Seleccionado' ? (o.r === 'Revista' ? 'Seleccionado para la revista' : 'Seleccionado para la antología') : o.n === 'Finalista' ? 'Finalista' : o.r);
   return O.filter((o) => o.ff).map((o) => ({
-    f: o.ff, tipo: o.ft === 'seleccion' || o.ft === 'publicacion' ? 'pub' : 'premio', big: esLibro(o.id) && o.n === 'Primer premio', t: o.t, n: o.n, lang: o.lang, what: verbo(o), corto: o.ft === 'seleccion' ? 'Seleccionado' : o.ft === 'publicacion' ? 'Publicado' : o.r, donde: o.cer,
+    f: o.ff, tipo: o.ft === 'seleccion' || o.ft === 'publicacion' ? 'pub' : 'premio', big: esLibro(o.id) && o.n === 'Primer premio', t: o.t, n: o.n, lang: o.lang, what: enPlural(o.id, verbo(o)), corto: o.ft === 'seleccion' ? enPlural(o.id, 'Seleccionado ').trim() : o.ft === 'publicacion' ? 'Publicado' : o.r, donde: o.cer,
     p: `${o.cer}${o.inst && o.n !== 'Publicación' ? `, ${o.inst}` : ''}${sinLugar(o) ? '' : ` · ${o.lugar ? o.lugar + ', ' : ''}${o.pais}`}`, href: ruta(o.id), out: o.url, outl: ENLACES[o.ut] || 'Ver enlace',
   })).concat(EXTRA).sort((a, b) => b.f.localeCompare(a.f) || (!!b.big - !!a.big));
 }

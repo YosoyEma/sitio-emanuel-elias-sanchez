@@ -33,7 +33,7 @@ El **id** es el título en minúsculas, sin tildes ni signos y con guiones: «En
    ```python
    "id": ("Certamen", "Institución", "2027-01-15", "aviso", "", None),
    ```
-   La fecha es la del resultado, y el tipo dice de dónde sale: `fallo`, `aviso`, `seleccion`, `publicacion` (la revista avisó que el texto ya salió) o `entrega`. Si hace falta aclarar algo en la ficha, va en `notas.tsv`. Sin fecha, van las dos vacías. El quinto dato es la participación, solo si es pública. El último queda siempre en `None`.
+   La fecha es la del resultado, y el tipo dice de dónde sale: `fallo`, `aviso`, `seleccion`, `publicacion` (la revista avisó que el texto ya salió) o `entrega`. Si hace falta aclarar algo en la ficha, va en `notas.tsv`. Si la obra sale en la antología de un certamen, la frase completa va ahí, con el tipo `pub`: «Publicado en la antología «X», del I Concurso…». «Publicado» solo si ya salió; si no, «Seleccionado para…» o «En…». Al salir, cambiarla. Sin fecha, van las dos vacías. El quinto dato es la participación, solo si es pública. El último queda siempre en `None`.
 5. **`tools/datos/enlaces.tsv`:** un solo enlace, el mejor que haya: `obra`, `publicacion`, `fallo` u `organizador`, en ese orden. Cuatro columnas separadas por tabulador: id, tipo, dirección y nota (de dónde salió). Si el texto está alojado en el sitio, con permiso de quien lo editó, la dirección es `/lecturas/archivo.pdf`. Si es un visor, enlazar a la página de la obra (`#page/92`, `/29/`) y comprobarlo: a veces el visor cuenta la tapa y el número no coincide con el impreso.
 6. **Certificado, si hay:** imagen en `public/certificados/` y una línea en `certificados.tsv`. Tapar antes correos, domicilios y teléfonos.
 7. **Tapa o páginas, si salió impresa:** ver abajo.
