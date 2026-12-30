@@ -1,6 +1,7 @@
 // Plantillas del contenido que sale de la base (src/obras.json) y se escribe al armar el sitio.
 // Las páginas se leen enteras sin JavaScript; los scripts de public/js/ solo filtran, despliegan y mueven.
 import O from '../obras.json';
+import IMP from '../impresos.json';
 import REVISION from '../revision.json';
 import { fino } from './texto.mjs';
 import { FIRMA, ciclo, relacionadas } from './relacionadas.mjs';
@@ -102,9 +103,7 @@ export function cyber() {
 const GRUPO = (g) => (/libro|poemario|novela/i.test(g) ? 'Libro' : /cuento/i.test(g) ? 'Cuento' : /poes/i.test(g) ? 'Poesía' : 'Formas breves');
 const LEER = { 'hijos-de-algo': 'https://ri.uaemex.mx/bitstream/handle/20.500.11799/144659/Hijos%20de%20algo.pdf?sequence=1&isAllowed=y' };
 // Qué se abre al tocar «Leer». Lo que no se deduce de la dirección va en FORMATO (página: src/impresos.json o la nota de enlaces.tsv).
-const FORMATO = { 'el-que-volvio-del-continente': 'descarga gratuita', 'el-ojo-que-parpadea': 'descarga en PDF, 67 MB', antoce: 'PDF, p. 115', 'ruidos-molestos': 'PDF, p. 43', bye: 'PDF, desde la página del concurso', 'es-marzo': 'es el tercero de la página', apagon: 'visor digital: cuento, p. 28; poemas, pp. 5 y 6', 'el-primer-borrador': 'visor digital, p. 5' };
-// En la ficha, cuando el rótulo de Leer en línea habla de dos obras juntas
-const PROPIO = { apagon: 'visor digital, p. 28', 'para-toda-ocasion-y-mejoria': 'visor digital, pp. 5 y 6' };
+const FORMATO = { 'el-que-volvio-del-continente': 'descarga gratuita', 'el-ojo-que-parpadea': 'descarga en PDF, 67 MB', antoce: 'PDF, p. 115', 'ruidos-molestos': 'PDF, p. 43', bye: 'PDF, desde la página del concurso', 'es-marzo': 'es el tercero de la página', apagon: 'visor digital, p. 28', 'para-toda-ocasion-y-mejoria': 'visor digital, pp. 5 y 6', 'el-primer-borrador': 'visor digital, p. 5' };
 const fmt = (o, u) => FORMATO[o.id] || (/calameo|heyzine|cochayuyo/.test(u) ? 'visor digital' : /\.pdf|dropbox|bitstream/.test(u) ? 'PDF' : /instagram/.test(u) ? 'Instagram' : 'página web');
 // Primero lo que se lee sin pasos intermedios; después visores y redes; al final, lo que hay que bajar.
 const PASO = (f) => (/PDF|descarga/.test(f) ? 2 : /visor|Instagram/.test(f) ? 1 : 0);
@@ -146,37 +145,34 @@ export function salida(o) {
 }
 
 // Lo que se abre con «Leer la obra» en la ficha de una obra que está en línea
-export const comoSeLee = (o) => (o.ut === 'obra' && o.url ? ((l) => [dura(l), l.fmt === 'página web' ? '' : (PROPIO[o.id] || l.fmt)].filter(Boolean))({ o, ...lectura(o) }) : []);
+export const comoSeLee = (o) => (o.ut === 'obra' && o.url ? ((l) => [dura(l), l.fmt === 'página web' ? '' : l.fmt].filter(Boolean))({ o, ...lectura(o) }) : []);
 
 /* ---------- Leer en línea ---------- */
+// Una fila por obra: tapa, dónde salió, fragmento y botón. Los cuentos, del más corto al más largo; el resto, primero lo que se abre directo
+const TAPA = (o) => {
+  const libro = LIBROS.find((l) => l.id === o.id), bs = IMP.filter((b) => b.obras.some((x) => x.id === o.id));
+  return libro ? libro.tapa : (bs.find((b) => b.link?.href === o.url) || bs[0])?.mini; // si salió en dos números, la tapa del que se abre
+};
 export function leer() {
-  const ORDEN = ['Cuento', 'Poesía', 'Formas breves', 'Libro'];
   const PUB = { 'hijos-de-algo': 'Editorial de la UAEMéx · repositorio institucional', 'inventario-de-lo-que-permanece': 'Sporting Club de les Lletres · edición completa', 'ciclo-de-lavado': '«Mundos de aquí y de allá» · Ghazal Editorial' };
-  const rows = O.filter((o) => o.ut === 'obra' && o.url), by = new Map();
-  for (const o of rows) {
-    const visor = o.url.replace(/(#flipbook-[^/]+)\/\d+\/$/, '$1'); // dos obras del mismo número, cada una con su página, van juntas
-    if (!by.has(visor)) by.set(visor, { url: o.url, pub: PUB[o.id] || o.cer.replace(/ \(antología\)$/, ''), obras: [], grupos: new Set() });
-    const g = by.get(visor); g.obras.push(o); g.grupos.add(GRUPO(o.g));
-  }
-  for (const g of by.values()) { const l = lectura(g.obras[0]); g.leer = l.url; g.fmt = l.fmt; g.libro = g.grupos.has('Libro'); }
-  const G = [...by.values()].sort((a, b) => a.libro - b.libro || PASO(a.fmt) - PASO(b.fmt) || ORDEN.indexOf(GRUPO(a.obras[0].g)) - ORDEN.indexOf(GRUPO(b.obras[0].g)) || (b.obras[0].ff || '').localeCompare(a.obras[0].ff || ''));
-  const item = (g) => {
-    const o = g.obras[0];
-    return `<li data-g="${[...g.grupos].join('|')}" data-n="${g.obras.length}">
-      <p class="pub">${esc(g.pub)} · ${esc(o.pais)}</p>
-      <ul class="ts">${g.obras.map((x) => `<li><a href="${ruta(x.id)}">${esc(x.t)}</a><small>${esc(x.g)}${MINUTOS[x.id] ? ` · ${MINUTOS[x.id]}\u00a0min` : ''}</small></li>`).join('')}</ul>
-      ${o.frag ? `<blockquote class="frag">${cita(o.frag).replace(/\n\n/g, '<span class="aire"></span>')}</blockquote>` : ''}
-      <div class="row">
-        <a class="btn" href="${esc(g.leer)}" target="_blank" rel="noopener">Leer ↗</a>
-        <span class="key">${esc(g.fmt)}</span>
-      </div></li>`;
+  const rows = O.filter((o) => o.ut === 'obra' && o.url).map((o) => ({ o, ...lectura(o), g: GRUPO(o.g) }));
+  // Dos obras del mismo número de una revista cuentan como una publicación
+  const salidas = new Set(rows.map(({ o }) => o.url.replace(/(#flipbook-[^/]+)\/\d+\/$/, '$1'))).size;
+  const verso = (f) => /\n/.test(f) && !/\n\n/.test(f);
+  const item = (l) => {
+    const { o } = l, tapa = TAPA(o), d = dura(l);
+    return `<li${tapa ? '' : ' class="sin"'}>${tapa ? `<img src="${tapa}" alt="" width="76" height="108" loading="lazy">` : ''}
+      <div class="q"><h3><a href="${ruta(o.id)}">${esc(o.t)}</a></h3><p>${esc(PUB[o.id] || o.cer.replace(/ \(antología\)$/, ''))} · ${esc(o.pais)}<br>${esc(l.fmt)}</p></div>
+      <blockquote${verso(o.frag) ? ' class="v"' : ''}>${o.frag.split(/\n+/).map((x) => `<span>${cita(x)}</span>`).join('')}</blockquote>
+      <div class="d">${d ? `<b>${d}</b>` : ''}<a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener" aria-label="Leer ${esc(o.t)} (se abre en otra pestaña)">Leer ↗</a></div></li>`;
   };
+  const GRUPOS = [['Cuento', 'Cuentos', 'del más corto al más largo'], ['Poesía', 'Poemas', ''], ['Formas breves', 'Formas breves', 'microrrelatos y haikus'], ['Libro', 'Libros completos', '']];
   return {
-    bajada: `${rows.length} obras que se pueden leer enteras en internet, en ${by.size} publicaciones de ${new Set(rows.map((o) => o.pais)).size} países. Primero, las que se abren directo; al final, los libros completos.`,
-    filtros: ['', ...ORDEN.filter((x) => G.some((g) => g.grupos.has(x)))].map((x) => `<button type="button" data-g="${x}" aria-pressed="${x === ''}">${x || 'Todo'}</button>`).join(''),
-    cuenta: `${G.length} ${G.length === 1 ? 'publicación' : 'publicaciones'} · ${rows.length} ${rows.length === 1 ? 'obra' : 'obras'}`,
-    lista: G.filter((g) => !g.libro).map(item).join(''),
-    libros: G.filter((g) => g.libro).map(item).join(''),
+    bajada: `${rows.length} obras que se pueden leer enteras en internet, en ${salidas} publicaciones de ${new Set(rows.map(({ o }) => o.pais)).size} países. Los cuentos, ordenados por lo que lleva leerlos; al final, los libros completos.`,
+    grupos: GRUPOS.map(([g, t, nota], i) => {
+      const xs = rows.filter((l) => l.g === g).sort((a, b) => (a.min || 999) - (b.min || 999) || PASO(a.fmt) - PASO(b.fmt) || (b.o.ff || '').localeCompare(a.o.ff || ''));
+      return xs.length ? `<section class="ix" aria-labelledby="h-g${i}"><h2 id="h-g${i}">${t}</h2>${nota ? `<p class="nota">${nota}</p>` : ''}<ul class="list">${xs.map(item).join('')}</ul></section>` : '';
+    }).join(''),
   };
 }
 
