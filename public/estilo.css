@@ -1,11 +1,11 @@
 /* Dirección visual: Ciudad anegada (23/12/2026) */
 :root{color-scheme:dark;
 --serif:"Source Serif 4",Georgia,"Times New Roman",serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
---bg:#0F1517;--ink:#E6E1D6;--mute:#93A6A6;--line:#34434A;--band:#162023;--globe:#162024;--land:#3E5156;--acc:#E0A458;--acc2:#5FB3A8;--soft:#6F8789;--panel:#1C2A2E;--arc:rgba(95,179,168,.2);
-/* Reconocimientos, el mismo código en todo el sitio: primer premio, premio/mención/final, publicación */
+--bg:#0F1517;--ink:#E6E1D6;--mute:#93A6A6;--line:#34434A;--band:#162023;--globe:#162024;--land:#3E5156;--acc:#E6E1D6;--barra:#6F8789;--soft:#6F8789;--panel:#1C2A2E;--arc:rgba(95,179,168,.2);
+/* Reconocimientos, el mismo código en todo el sitio. El ámbar es solo para primeros premios: primer premio, premio/mención/final, publicación */
 --n1:#E0A458;--n2:#5FB3A8;--n3:#93A6A6}
 /* Cyber Náufrago: el ciclo invierte los acentos */
-body.noche{--acc:#5FB3A8;--acc2:#E0A458}
+body.noche{--acc:#5FB3A8;--barra:#5FB3A8}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--serif);overflow-x:clip}
@@ -29,7 +29,7 @@ button,input,select{font:inherit;color:inherit}
 .eyebrow{font:13px/1.4 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--mute);margin:0 0 10px}
 .k{color:var(--acc);font-family:var(--mono);font-size:max(13px,.82em);letter-spacing:.04em}
 .n1{color:var(--n1)}.n2{color:var(--n2)}.n3{color:var(--n3)}
-.frag{margin:0;padding:2px 0 2px 16px;border-left:2px solid var(--acc);white-space:pre-line;font-style:italic;font-family:var(--serif);font-size:20px;line-height:1.5}
+.frag{margin:0;padding:2px 0 2px 16px;border-left:2px solid var(--barra);white-space:pre-line;font-style:italic;font-family:var(--serif);font-size:20px;line-height:1.5}
 .raya{white-space:nowrap}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:2px;background:var(--ink);color:var(--bg);text-decoration:none;font:13px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
@@ -45,7 +45,7 @@ dt{font-family:var(--mono);font-size:13px;letter-spacing:.04em;text-transform:up
 .pie li{break-inside:avoid}
 .pie a{color:var(--ink);text-decoration:none;display:inline-block;padding:7px 0;line-height:1.35}
 .pie a:hover{text-decoration:underline}
-.pie a[aria-current=page]{color:var(--acc)}
+.pie a[aria-current=page]{color:var(--acc);text-decoration:underline}
 .firma{color:var(--ink)}.firma .marca{width:min(100%,280px)}.firma p{font:400 18px/1.2 var(--serif);color:var(--mute);margin:12px 0 0}
 @media(max-width:820px){.pie{grid-template-columns:1fr 1fr}.firma{grid-column:1/-1}}
 @media(max-width:560px){.pie{grid-template-columns:1fr;gap:16px}.pie a{padding:12px 0}.firma{padding-bottom:6px}}
@@ -68,7 +68,7 @@ dt{font-family:var(--mono);font-size:13px;letter-spacing:.04em;text-transform:up
 .rv{opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
 .rv.rv-in{opacity:1;transform:none}
 .frag{border-left:0;position:relative;padding-left:18px}
-.frag::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--acc);transform-origin:top;animation:grow .9s cubic-bezier(.2,.7,.2,1) .15s both}
+.frag::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--barra);transform-origin:top;animation:grow .9s cubic-bezier(.2,.7,.2,1) .15s both}
 @keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 .nav ul a{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .25s ease,color .2s}
 .nav ul a:hover{text-decoration:none;background-size:100% 1px}

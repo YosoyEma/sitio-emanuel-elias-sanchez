@@ -9,7 +9,7 @@ const enLugar=k=>S.place.split('|').includes(k);
 
 const probe=document.createElement('i');probe.hidden=true;document.body.append(probe);
 const css=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color};
-const col=r=>[css('--acc'),css('--acc2'),css('--soft')][r];
+const col=r=>[css('--n1'),css('--n2'),css('--soft')][r];
 
 const plain=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const pl=(n,s,p)=>n+'\u00a0'+(n===1?s:p);
@@ -240,6 +240,8 @@ function boot(){
   /* Al volver desde una obra (atrás), los filtros quedan como estaban */
   if(performance.getEntriesByType('navigation')[0]?.type==='back_forward'){try{Object.assign(S,JSON.parse(sessionStorage.getItem('mapa-filtros'))||{})}catch(e){}
     controles()}
+  /* /mapa?pais=España llega con el país ya elegido (enlaces del Inicio) */
+  const qp=new URLSearchParams(location.search).get('pais');if(qp&&!S.p&&O.some(o=>o.pais===qp)){S.p=qp;controles()}
   $('#list').onclick=e=>{const b=e.target.closest('button[data-id]');if(b)select(b.dataset.id)};
   $('#reset').onclick=()=>{S.place='';S.sel='';fly(null);render()};
   document.getElementById('view').onclick=e=>{const b=e.target.closest('button');if(b)setView(b.dataset.v)};

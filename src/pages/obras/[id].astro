@@ -19,6 +19,8 @@ const sig = salida(o);
 const lee = comoSeLee(o);
 const man = (MANUSCRITOS as any)[o.id];
 const nivel = color(o.n);
+// «1.er premio, microrrelato»: si el rótulo ya dice el género, no se repite
+const rec = o.r.replace(/, ([^,]+)$/, (m: string, x: string) => (o.g.toLowerCase().split(' ')[0] === x.split(' ')[0] ? '' : m));
 // Fragmentos extensos o versos largos: cuerpo menor, para no partir las líneas
 const largo = !!o.frag && (o.frag.length > 190 || (o.frag.includes('\n') && o.frag.split('\n').some((l: string) => l.length > 44)));
 const [px, py] = o.lat != null ? punto(o.lon, o.lat) : [0, 0];
@@ -97,11 +99,11 @@ const css = `
     <div>
       <p class="eyebrow">{o.g}{o.cn && <> · <a href="/cyber-naufrago">{ciclo(o) ? 'Ciclo Cyber Náufrago' : 'Firmado como Cyber Náufrago'}</a></>}</p>
       <h1 lang={lang}>{o.t}</h1>
-      <p class="rec"><span class:list={["k", nivel]}>{o.r}</span> · {o.anio}</p>
+      <p class="rec"><span class:list={["k", nivel]}>{rec}</span> · {o.anio}</p>
       {o.frag && <blockquote class:list={['frag', largo && 'largo']} lang={lang} set:html={cita(o.frag)}></blockquote>}
       {man && <p class="syn">{man.sinopsis}</p>}
       <div class="links">
-        {o.url && <a class="btn" href={o.url} target="_blank" rel="noopener">{(ENLACES as any)[o.ut] || 'Ver enlace'} ↗</a>}
+        {o.url && <a class:list={["btn", o.ut !== 'obra' && 'ghost']} href={o.url} target="_blank" rel="noopener">{(ENLACES as any)[o.ut] || 'Ver enlace'} ↗</a>}
         {o.cert && <a class="btn ghost" href={o.cert} target="_blank" rel="noopener">Ver el certificado ↗</a>}
       </div>
       {lee.length > 0 && <p class="resp">{junta(lee)}</p>}
