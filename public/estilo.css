@@ -90,7 +90,6 @@ dt{font-family:var(--mono);font-size:13px;letter-spacing:.04em;text-transform:up
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 var(--ink);opacity:1}60%{box-shadow:0 0 0 6px transparent;opacity:.7}}
 .prog{position:fixed;left:0;right:0;top:0;height:3px;background:var(--acc);transform-origin:left;transform:scaleX(0);z-index:50;pointer-events:none;transition:none}
 
-.hero .more{display:inline-block;margin-top:14px;font:13px/1 var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--acc)}
 
 /* Accesibilidad (24/12/2026) */
 .sr{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
