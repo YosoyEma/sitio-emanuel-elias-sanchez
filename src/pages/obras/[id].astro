@@ -40,8 +40,9 @@ const pub = !salio ? '' : /^Antología/.test(o.cer) ? en + 'la ' + o.cer.replace
 const sede = [o.inst, donde1].filter(Boolean).join(', ');
 const datos = [
   sede && (salio || !o.inst ? sede : 'Organiza: ' + sede), o.part && 'Participaron ' + o.part[0].toLowerCase() + o.part.slice(1),
-  o.ff && `${(FECHAS as any)[o.ft]}: ${fecha(o.ff)}`,
+  o.nota?.fecha || (o.ff && `${(FECHAS as any)[o.ft]}: ${fecha(o.ff)}`),
   o.prev && (/^Prevista/.test(o.prev) ? 'Publicación prevista' + o.prev.slice(8) : o.prev),
+  o.nota?.suma,
 ].filter(Boolean).map((x: string) => punto(fino(x))).join(' ');
 const lang = o.lang || undefined;
 const imps = (IMP as any[]).filter((b) => b.obras.some((x: any) => x.id === o.id)).map((imp) => ({ imp, impo: imp.obras.find((x: any) => x.id === o.id) }));

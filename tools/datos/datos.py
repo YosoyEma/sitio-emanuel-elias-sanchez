@@ -73,7 +73,7 @@ O = [
 ("Nueva Venecia","Cuento",PU,"Antología","Concurso de Relato Breve «Osvaldo Soriano».","La Plata","Cyber Náufrago",CN,""),
 ("Ciclo de lavado","Cuento",PU,"Antología","I Concurso de Ciencia Ficción «Umbral» · Ghazal Editorial. Antología «Mundos de aquí y de allá».","Bogotá","Cyber Náufrago",CN,""),
 ("Actualización 4.7","Cuento",FI,"Finalista","Concurso «100 de 100».","España","Cyber Náufrago",CN,""),
-("Lo que no puedo borrar","Microrrelato",FI,"Finalista","I Certamen de Microrrelatos · Festival Literario Atlántica.","Huelva","Cyber Náufrago",CN,""),
+("Lo que no puedo borrar","Microrrelato",PU,"Seleccionado","I Certamen de Microrrelatos · Festival Literario Atlántica.","Huelva","Cyber Náufrago",CN,""),
 ("El Ojo Que Parpadea","Cuento",FI,"Finalista","VI Concurso Letraheridos. Publicado en la Revista Letraheridos n.º 48.","Barcelona","Cyber Náufrago",CN,"https://letraheridos.es/2026/08/24/revista-letraheridas-482026-agosto-ano-8/"),
 ("El peso de la galena","Cuento",FI,"Finalista","Concurso «Mi Semana Santa» · Cofradía del Santo Entierro de Cristo.","Linares","Cyber Náufrago",CN,""),
 ("La dispensa","Cuento",FI,"Finalista","Concurso «Un café, una historia» · Programa Bares Notables, Ciudad de Buenos Aires.","Buenos Aires","Narrativa",0,""),
@@ -81,7 +81,7 @@ O = [
 ("El remate","Cuento",FI,"Finalista","I Certamen «Masacre de San Patricio – Mártires Palotinos».","Buenos Aires","Narrativa",0,""),
 ("Perlas de Baily","Microrrelato",FI,"Finalista","Concurso «Un eclipse, mil historias» · Diputación de Burgos.","Burgos","Narrativa",0,""),
 ("Surmenage","Cuento",FI,"Finalista","III Concurso Fábulis de Relatos Históricos.","Argentina","Narrativa",0,""),
-("La bocamina","Cuento",FI,"Finalista","Concurso «La Anomalía» · Editorial Etérea.","Colombia","Narrativa",0,""),
+("La bocamina","Cuento",FI,"Finalista","Concurso «La Anomalía» · Ediciones Vértigo (Editorial Etérea).","Colombia","Narrativa",0,""),
 ("La comunión","Cuento",PR,"2.º lugar","Concurso de cuento «Objetos» · Comunidad Literaria Establo de Letras. Uno de los cinco finalistas.","Santiago de Chile","Premios",0,""),
 ("Por aquí todo bien","Cuento",FI,"Entre los quince primeros","I Concurso «Reina Urraca I de León».","León","Narrativa",0,""),
 ("Levante la mano cuando lo escuche","Cuento",FI,"Finalista","VII «El Rinoceronte de Oro» · Revista Pájaro Azul. Más de 600 textos.","Madrid","Narrativa",0,""),
@@ -111,9 +111,9 @@ O = [
 ("Nadie la pintó","Cuento",PU,"Antología","Antología de terror del conurbano · Obrador Editorial Artesanal.","José León Suárez","Narrativa",0,""),
 ("El remedio no autorizado","Cuento",PU,"Antología","«Huellas de Mujer 2» · Mujeres para el Diálogo y la Educación.","Madrid","Narrativa",0,""),
 ("Fondeo","Cuento",PU,"Antología","Concurso «Con vista al mar» · Cepes Ediciones.","Mar del Plata","Narrativa",0,""),
-("El inventario","Microrrelato",PU,"Antología","«Lo hermoso es vivir» · Trazo Lunar Editora.","Córdoba","Narrativa",0,""),
-("La deuda del panadero","Microrrelato",PU,"Antología","«Lo hermoso es vivir» · Trazo Lunar Editora.","Córdoba","Narrativa",0,""),
-("Lo que aprendió a no decir","Microrrelato",PU,"Antología","«Lo hermoso es vivir» · Trazo Lunar Editora.","Córdoba","Narrativa",0,""),
+("El inventario","Microrrelato",PU,"Antología","«Lo hermoso es vivir» · Trazo Lunar Editora.","Río Cuarto","Narrativa",0,""),
+("La deuda del panadero","Microrrelato",PU,"Antología","«Lo hermoso es vivir» · Trazo Lunar Editora.","Río Cuarto","Narrativa",0,""),
+("Lo que aprendió a no decir","Microrrelato",PU,"Antología","«Lo hermoso es vivir» · Trazo Lunar Editora.","Río Cuarto","Narrativa",0,""),
 ("A su izquierda","Cuento",PU,"Antología","«Amores Náufragos» · La Hora del Cuento.","Río Cuarto","Narrativa",0,""),
 ("Lo que también se pierde","Cuento",PU,"Antología","«Amores Náufragos» · La Hora del Cuento.","Río Cuarto","Narrativa",0,""),
 ("Agua a la cabeza","Cuento",PU,"Antología","«Se busca futuro» (Cyberpunk / Hopepunk) · revista Fragmentos del Sur. Edición digital.","","Narrativa",CN,""),
@@ -122,9 +122,9 @@ O = [
 ("Trenza torcida","Cuento",PU,"Antología","«Rumbos de papel» · PuertaBlanca Ediciones.","Río Cuarto","Narrativa",0,""),
 ("Con o sin laurel","Cuento",PU,"Antología","«Rumbos de papel» · PuertaBlanca Ediciones.","Río Cuarto","Narrativa",0,""),
 ("Antoce","Cuento",PU,"Antología","III Premio Memoria Escolar Rural · Ayuntamiento de Fonfría y Universidad de Salamanca.","Fonfría (Zamora)","Narrativa",0,""),
-("Aire prestado","Cuento",PU,"Antología","«Mientras algo comienza» · Trazo Lunar Editora.","Córdoba","Narrativa",0,""),
-("Dice que sos muy lista","Cuento",PU,"Antología","«Mientras algo comienza» · Trazo Lunar Editora.","Córdoba","Narrativa",0,""),
-("Fe de erratas (Trazo Lunar)","Cuento",PU,"Antología","«Mientras algo comienza» · Trazo Lunar Editora.","Córdoba","Narrativa",0,""),
+("Aire prestado","Cuento",PU,"Antología","«Mientras algo comienza» · Trazo Lunar Editora.","Río Cuarto","Narrativa",0,""),
+("Dice que sos muy lista","Cuento",PU,"Antología","«Mientras algo comienza» · Trazo Lunar Editora.","Río Cuarto","Narrativa",0,""),
+("Fe de erratas (Trazo Lunar)","Cuento",PU,"Antología","«Mientras algo comienza» · Trazo Lunar Editora.","Río Cuarto","Narrativa",0,""),
 ("Costado","Poesía",FI,"Finalista","I Concurso Nacional de Poesía · Biblioteca Popular Manuel Belgrano.","Pinamar","Poesía",0,""),
 ("Te lo digo con las manos","Poesía",PU,"Antología","11.º Concurso Versos Compartidos, libro «El Amor».","Montevideo","Poesía",0,""),
 ("Custodio","Haiku y formas breves",PU,"Antología","12.º Certamen de Siglema 575 · Scriba NYC.","Nueva York","Poesía",0,""),
@@ -140,9 +140,9 @@ O = [
 ("Tres poemas en «Gritos en Susurros»","Poesía",PU,"Antología","Sello Editorial Poesía Increíble.","Venezuela","Poesía",0,""),
 ("Lo que dicen las tijeras","Poesía",PU,"Antología","«Las horas del alba» · La Hora del Cuento.","Río Cuarto","Poesía",0,""),
 ("Telegrama de renuncia y Las paralelas","Poesía",PU,"Antología","«Poemas para el camino» · La Hora del Cuento.","Río Cuarto","Poesía",0,""),
-("Lo que dura la ropa de alguien que se fue","Poesía",PU,"Antología","«Lo hermoso es vivir» · Trazo Lunar Editora.","Córdoba","Poesía",0,""),
+("Lo que dura la ropa de alguien que se fue","Poesía",PU,"Antología","«Lo hermoso es vivir» · Trazo Lunar Editora.","Río Cuarto","Poesía",0,""),
 ("Tres haikus en «Poemas en espera»","Haiku y formas breves",PU,"Antología","PuertaBlanca Ediciones.","Río Cuarto","Poesía",0,""),
-("Nenito","Poesía",PU,"Antología","«Mientras algo comienza» · Trazo Lunar Editora.","Córdoba","Poesía",0,""),
+("Nenito","Poesía",PU,"Antología","«Mientras algo comienza» · Trazo Lunar Editora.","Río Cuarto","Poesía",0,""),
 ("Diez poemas","Poesía",PU,"Revista","Revista digital Flor de Ave.","Buenos Aires","Poesía",0,""),
 ]
 
@@ -189,6 +189,9 @@ PV={r["id"]:r["texto"] for r in csv.DictReader(open(os.path.join(D,"previstas.ts
 assert not set(PV)-{d["id"] for d in out}
 for d in out:
     if d["id"] in PV: d["prev"]=PV[d["id"]]
+# Aclaraciones de la ficha: «fecha» reemplaza la frase de la fecha; «suma» se agrega al final de los datos
+for r in csv.DictReader(open(os.path.join(D,"notas.tsv")),delimiter="\t"):
+    d=next(d for d in out if d["id"]==r["id"]); assert r["tipo"] in ("fecha","suma"); d.setdefault("nota",{})[r["tipo"]]=r["texto"]
 # Año: el de la fecha del resultado. Las obras sin fecha son de 2026, salvo que se anoten acá: ANIO={"id":2027}
 ANIO={}
 for d in out: d["anio"]=ANIO.get(d["id"],2026)

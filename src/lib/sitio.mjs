@@ -35,7 +35,7 @@ export const ruta = (id) => (esLibro(id) ? '/libros/' : '/obras/') + id; // dire
 export const NIVELES = ['Primer premio', 'Premio', 'Mención', 'Finalista', 'Publicación'];
 export const GENEROS = ['Libro de relatos', 'Novela', 'Poemario', 'Cuento', 'Microrrelato', 'Poesía', 'Haiku y formas breves', 'Otras formas'];
 export const ENLACES = { obra: 'Leer la obra', publicacion: 'Ver la publicación', fallo: 'Ver el fallo', organizador: 'Sitio del organizador' };
-export const FECHAS = { fallo: 'Fallo', aviso: 'Resultado', seleccion: 'Selección', entrega: 'Entrega de premios' };
+export const FECHAS = { fallo: 'Fallo', aviso: 'Resultado', seleccion: 'Selección', publicacion: 'Publicación', entrega: 'Entrega de premios' };
 export const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 
 // Color de cada nivel: n1 ámbar, n2 verde agua, n3 gris

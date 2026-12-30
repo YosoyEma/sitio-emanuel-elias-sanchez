@@ -50,7 +50,7 @@ export const autor = () => ({
 export function notas() {
   const ob = (k) => `${k} ${k === 1 ? 'obra' : 'obras'}`;
   const L = [['obra', 'La obra', 'el texto publicado, para leerlo'], ['publicacion', 'La publicación', 'la revista o el libro, cuando el texto no está abierto'], ['fallo', 'El fallo', 'el acta o el anuncio de resultados del certamen'], ['organizador', 'El organizador', 'el sitio o la red de quien convocó, cuando el resultado se comunicó en privado']];
-  const F = [['fallo', 'Fallo', 'la fecha del acta o del fallo publicado por el certamen'], ['aviso', 'Resultado', 'el día en que el organizador comunicó el resultado'], ['seleccion', 'Selección', 'el aviso de selección para una antología o revista'], ['entrega', 'Entrega de premios', 'el acto público, cuando no hay otra fecha']];
+  const F = [['fallo', 'Fallo', 'la fecha del acta o del fallo publicado por el certamen'], ['aviso', 'Resultado', 'el día en que el organizador comunicó el resultado'], ['seleccion', 'Selección', 'el aviso de selección para una antología o revista'], ['publicacion', 'Publicación', 'el día en que la revista comunicó que el texto ya se podía leer'], ['entrega', 'Entrega de premios', 'el acto público, cuando no hay otra fecha']];
   const def = (xs, campo) => xs.map(([k, t, d]) => `<dt>${t}</dt><dd>${d} <span>· ${ob(cuenta((o) => o[campo] === k))}</span></dd>`).join('');
   const sin = O.filter((o) => !o.url && !o.cert), ded = cuenta((o) => o.ded);
   return {
@@ -95,7 +95,7 @@ export function cyber() {
     firma: firma.map((o) => item(o)).join(''),
     // Relato del ciclo que se abre en su página del visor
     ahora: ((l) => `<span><b>Para empezar ahora:</b> <a href="${ruta(l.o.id)}">${esc(l.o.t)}</a></span> <a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener" aria-label="Leer ${esc(l.o.t)} (se abre en otra pestaña)">Leer ↗</a> <small>${dura(l)} · ${esc(l.fmt)}</small>`)(una('ciclo-de-lavado')),
-    datos: `<dt>Relatos</dt><dd>${arc.length} en orden de lectura${rest.length ? ` y ${rest.length} más` : ''}</dd><dt>Novela</dt><dd>Sector de sólo lectura (en edición)</dd><dt>Premios</dt><dd>${all.filter((o) => /premio|puesto/i.test(o.r)).length} relatos premiados; el resto, finalistas o publicados</dd><dt>Países</dt><dd>${[...paisesDe(all)].join(', ')}</dd>`,
+    datos: `<dt>Relatos</dt><dd>${arc.length} en orden de lectura${rest.length ? ` y ${rest.length} más` : ''}</dd><dt>Novela</dt><dd>Sector de sólo lectura (en edición)</dd><dt>Premios</dt><dd>${all.filter((o) => /premio|puesto/i.test(o.r)).length} relatos premiados; el resto, finalistas, seleccionados o publicados</dd><dt>Países</dt><dd>${[...paisesDe(all)].join(', ')}</dd>`,
   };
 }
 
@@ -103,7 +103,7 @@ export function cyber() {
 const GRUPO = (g) => (/libro|poemario|novela/i.test(g) ? 'Libro' : /cuento/i.test(g) ? 'Cuento' : /poes/i.test(g) ? 'Poesía' : 'Formas breves');
 const LEER = { 'hijos-de-algo': 'https://ri.uaemex.mx/bitstream/handle/20.500.11799/144659/Hijos%20de%20algo.pdf?sequence=1&isAllowed=y' };
 // Qué se abre al tocar «Leer». Lo que no se deduce de la dirección va en FORMATO (página: src/impresos.json o la nota de enlaces.tsv).
-const FORMATO = { 'el-que-volvio-del-continente': 'descarga gratuita', 'el-ojo-que-parpadea': 'descarga en PDF, 67 MB', antoce: 'PDF, p. 115', 'ruidos-molestos': 'PDF, p. 43', bye: 'PDF, desde la página del concurso', 'es-marzo': 'es el tercero de la página', apagon: 'visor digital, p. 28', 'para-toda-ocasion-y-mejoria': 'visor digital, pp. 5 y 6', 'el-primer-borrador': 'visor digital, p. 5' };
+const FORMATO = { 'el-que-volvio-del-continente': 'descarga gratuita', 'el-ojo-que-parpadea': 'descarga en PDF, 67 MB', antoce: 'PDF, p. 115', 'ruidos-molestos': 'PDF, p. 43', bye: 'PDF, desde la página del concurso', 'es-marzo': 'es el tercero de la página', apagon: 'visor digital, p. 28', 'para-toda-ocasion-y-mejoria': 'visor digital, pp. 5 y 6', 'el-primer-borrador': 'visor digital, p. 5', endoparasito: 'visor digital, p. 16' };
 const fmt = (o, u) => FORMATO[o.id] || (/calameo|heyzine|cochayuyo/.test(u) ? 'visor digital' : /\.pdf|dropbox|bitstream/.test(u) ? 'PDF' : /instagram/.test(u) ? 'Instagram' : 'página web');
 // Primero lo que se lee sin pasos intermedios; después visores y redes; al final, lo que hay que bajar.
 const PASO = (f) => (/PDF|descarga/.test(f) ? 2 : /visor|Instagram/.test(f) ? 1 : 0);
@@ -187,9 +187,9 @@ const EXTRA = [
 const ABIERTOS = 3; // meses que van desplegados; el mismo número está en public/js/novedades.js
 // Resultados con fecha de la base y salidas de EXTRA, de lo más nuevo a lo más viejo
 function eventos() {
-  const verbo = (o) => (o.ft === 'seleccion' ? (o.r === 'Revista' ? 'Seleccionado para la revista' : 'Seleccionado para la antología') : o.n === 'Finalista' ? 'Finalista' : o.r);
+  const verbo = (o) => (o.ft === 'publicacion' ? 'Publicado en revista' : o.ft === 'seleccion' && o.r !== 'Seleccionado' ? (o.r === 'Revista' ? 'Seleccionado para la revista' : 'Seleccionado para la antología') : o.n === 'Finalista' ? 'Finalista' : o.r);
   return O.filter((o) => o.ff).map((o) => ({
-    f: o.ff, tipo: o.ft === 'seleccion' ? 'pub' : 'premio', big: esLibro(o.id) && o.n === 'Primer premio', t: o.t, n: o.n, lang: o.lang, what: verbo(o), corto: o.ft === 'seleccion' ? 'Seleccionado' : o.r, donde: o.cer,
+    f: o.ff, tipo: o.ft === 'seleccion' || o.ft === 'publicacion' ? 'pub' : 'premio', big: esLibro(o.id) && o.n === 'Primer premio', t: o.t, n: o.n, lang: o.lang, what: verbo(o), corto: o.ft === 'seleccion' ? 'Seleccionado' : o.ft === 'publicacion' ? 'Publicado' : o.r, donde: o.cer,
     p: `${o.cer}${o.inst && o.n !== 'Publicación' ? `, ${o.inst}` : ''}${sinLugar(o) ? '' : ` · ${o.lugar ? o.lugar + ', ' : ''}${o.pais}`}`, href: ruta(o.id), out: o.url, outl: ENLACES[o.ut] || 'Ver enlace',
   })).concat(EXTRA).sort((a, b) => b.f.localeCompare(a.f) || (!!b.big - !!a.big));
 }
