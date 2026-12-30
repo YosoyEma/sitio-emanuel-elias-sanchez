@@ -7,7 +7,7 @@ import { DISPONIBLES, ENLACES, FECHAS, MANUSCRITOS, SITIO, consulta, color, dond
 import { fino, junta } from '../../lib/texto.mjs';
 import { relacionadas, ciclo } from '../../lib/relacionadas.mjs';
 import { cita, comoSeLee, salida } from '../../lib/plantillas.mjs';
-import { punto, W, H } from '../../lib/minimapa.mjs';
+import { tinta } from '../../lib/color.mjs';
 
 // Los cuatro libros no tienen ficha acá: su dirección redirige a /libros/… desde vercel.json
 export function getStaticPaths() {
@@ -21,12 +21,30 @@ const man = (MANUSCRITOS as any)[o.id];
 const nivel = color(o.n);
 // «1.er premio, microrrelato»: si el rótulo ya dice el género, no se repite
 const rec = o.r.replace(/, ([^,]+)$/, (m: string, x: string) => (o.g.toLowerCase().split(' ')[0] === x.split(' ')[0] ? '' : m));
-// Fragmentos extensos o versos largos: cuerpo menor, para no partir las líneas
-const largo = !!o.frag && (o.frag.length > 190 || (o.frag.includes('\n') && o.frag.split('\n').some((l: string) => l.length > 44)));
-const [px, py] = o.lat != null ? punto(o.lon, o.lat) : [0, 0];
+// El fragmento abre la ficha. El verso va línea por línea y el cuerpo sale de la línea más larga; la prosa, del largo total
+const lineas: string[] = o.frag ? o.frag.split(/\n+/) : [];
+const verso = lineas.length > 1 && !o.frag.includes('\n\n');
+const max = Math.max(0, ...lineas.map((l) => l.length));
+const haiku = verso && lineas.length === 3 && max <= 26;
+const n = (o.frag || '').length;
+const cuerpo = verso ? Math.round(Math.min(lineas.length > 5 ? 42 : 56, 2300 / max)) : n <= 130 ? 54 : n <= 200 ? 46 : 38;
+const chico = verso ? 25 : n <= 130 ? 31 : n <= 200 ? 28 : 25;
+// Los datos del certamen o de la publicación, en oraciones
+const punto = (x: string) => (/[.»]$/.test(x) && !/[^.]»$/.test(x) ? x : x + '.');
+const donde1 = sinLugar(o) ? '' : (o.ded ? (donde(o) + ' (ubicación deducida)').replace(') (', ', ') : donde(o));
+const salio = o.r === 'Revista' || o.r === 'Antología';
+// «Publicado» solo si la edición ya salió: tiene tapa cargada o se lee en línea. Lo demás dice dónde va, sin afirmarlo
+const en = (IMP as any[]).some((b) => b.obras.some((x: any) => x.id === o.id)) || o.ut === 'obra' ? 'Publicado en ' : 'En ';
+const pub = !salio ? '' : /^Antología/.test(o.cer) ? en + 'la ' + o.cer.replace(/^Antología «/, 'antología «') : o.prev ? 'Seleccionado para antología: ' + o.cer
+  : /^Revista/.test(o.cer) ? en + 'la ' + o.cer.replace(/^Revista digital/, 'revista digital') : o.r === 'Revista' && !/^IV Conv/.test(o.cer) ? en + o.cer : `${en}${o.r.toLowerCase()}: ${o.cer}`;
+const sede = [o.inst, donde1].filter(Boolean).join(', ');
+const datos = [
+  sede && (salio || !o.inst ? sede : 'Organiza: ' + sede), o.part && 'Participaron ' + o.part[0].toLowerCase() + o.part.slice(1),
+  o.ff && `${(FECHAS as any)[o.ft]}: ${fecha(o.ff)}`,
+  o.prev && (/^Prevista/.test(o.prev) ? 'Publicación prevista' + o.prev.slice(8) : o.prev),
+].filter(Boolean).map((x: string) => punto(fino(x))).join(' ');
 const lang = o.lang || undefined;
 const imps = (IMP as any[]).filter((b) => b.obras.some((x: any) => x.id === o.id)).map((imp) => ({ imp, impo: imp.obras.find((x: any) => x.id === o.id) }));
-const imp0 = imps[0]?.imp;
 const desc = `${o.t}, ${o.g.toLowerCase()} de Emanuel Elías Sánchez. ${o.r} · ${o.cer}${o.inst ? ', ' + o.inst : ''}. ${sinLugar(o) ? '' : `${donde(o)}, `}${o.anio}.`;
 const jsonld = {
   '@context': 'https://schema.org', '@type': 'CreativeWork', name: o.t, inLanguage: o.lang || 'es', genre: o.g,
@@ -34,20 +52,25 @@ const jsonld = {
   award: `${o.r} · ${o.cer}`, ...(o.url && o.ut === 'obra' ? { url: o.url } : {}),
 };
 const css = `
-.ob{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:48px;padding:44px 0 8px}
-@media(max-width:860px){.ob{grid-template-columns:minmax(0,1fr);gap:28px;padding-top:30px}}
-.ob h1{font-size:clamp(38px,6vw,72px);margin:4px 0 18px}
-.ob .rec{font-size:18px;margin:0 0 26px}
-.ob .frag{font-size:clamp(21px,2.4vw,28px);line-height:1.42;max-width:34em;text-wrap:pretty}
-.ob .frag.largo{font-size:clamp(19px,1.9vw,22px)}
-.ob .syn{margin:26px 0 0;max-width:60ch}
-.ob .links{margin-top:24px}
-.ob .resp{margin:14px 0 0;font-size:14px;color:var(--mute)}
-.facts{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 16px;font-size:15px;border-top:1px solid var(--line);padding-top:16px}
-.facts dt{color:var(--mute)}
-.facts dd{margin:0}
-.map{margin-top:22px;aspect-ratio:3/2;border:1px solid var(--line);border-radius:2px;background:var(--bg);position:relative;overflow:hidden}
-.map svg,.map img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ob{padding:30px 0 40px}
+.ob .t{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px}
+.ob h1{font-size:28px;line-height:1.2;letter-spacing:-.01em}
+.ob .t p{margin:0;font-size:17px;color:var(--mute)}
+.fr{margin:0;padding:56px 0 60px;font-family:var(--serif);font-size:clamp(var(--min),calc(var(--max)/12.8*1vw),calc(var(--max)*1px));line-height:1.2;letter-spacing:-.02em;text-wrap:pretty}
+.fr p{margin:0;max-width:23em}
+.fr p+p{margin-top:.28em}
+.fr.v{line-height:1.28;letter-spacing:-.015em}
+.fr.v p{max-width:none;padding-left:1em;text-indent:-1em;margin:0}
+.fr.h{font-size:clamp(29px,6.9vw,88px);line-height:1.18}
+.fr.h p:nth-child(2){padding-left:2.1em}
+.fr.h p:nth-child(3){padding-left:3.9em}
+.ob .links{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin:0 0 20px}
+.ob .links p{margin:0;font-size:15px;color:var(--mute)}
+.ob .dat,.ob .syn{margin:0;max-width:62ch;font-size:17px;color:var(--mute);text-wrap:pretty}
+.ob .dat a{white-space:nowrap}
+.ob .dat+.dat{margin-top:10px}
+.ob .syn{margin:0 0 20px;color:var(--ink)}
+@media(max-width:700px){.ob{padding:22px 0 30px}.ob h1{font-size:24px}.ob .t p{font-size:16px}.fr{padding:32px 0 36px}.fr.h{padding:44px 0 50px;line-height:1.35}.fr.h p:nth-child(2){padding-left:1.4em}.fr.h p:nth-child(3){padding-left:2.4em}}
 .back{display:inline-block;font-size:15px;padding:4px 0}
 .rel{padding:34px 0 0;border-top:1px solid var(--line);margin-top:40px}
 .rel h2{font-size:clamp(23px,2.4vw,28px);margin-bottom:16px}
@@ -57,29 +80,29 @@ const css = `
 .rel b{font-family:var(--serif);font-size:19px;font-weight:500;display:block}
 .rel a:hover b{text-decoration:underline}
 .rel span{font-size:13px;color:var(--mute)}
-.imp{margin-top:36px;border-top:1px solid var(--line);padding-top:28px}
-.imp h2{font-size:clamp(23px,2.4vw,28px);margin:0 0 20px}
-.imp-l{display:grid;gap:36px 48px}
-.imp-l.dos{grid-template-columns:repeat(2,minmax(0,1fr))}
-.imp-g{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px 32px;align-items:start}
-.imp-c{display:flex;gap:16px}
-.imp-c a{display:block}
-.imp-c img{width:180px;height:auto;aspect-ratio:2/3;object-fit:cover;display:block;border:1px solid var(--line);border-radius:2px}
-.imp-c.ent img{aspect-ratio:auto}
-.imp-c span,.pgs span{display:block;font-size:13px;color:var(--mute);margin-top:6px}
-.imp-t{margin:0;font-family:var(--serif);font-size:21px;line-height:1.3}
-.imp-m{margin:6px 0 0;font-size:15px;color:var(--mute);max-width:60ch}
-.pgs{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:14px}
-.pgs img{height:170px;width:auto;display:block;border:1px solid var(--line);background:#fff}
-.pgs a{display:block}
-@media(max-width:980px){.imp-l.dos{grid-template-columns:minmax(0,1fr)}.imp-c img{width:140px}}
-@media(max-width:620px){.imp-g{grid-template-columns:minmax(0,1fr)}.imp-g.sola{grid-template-columns:112px minmax(0,1fr);gap:18px}.imp-g.sola .imp-c img{width:112px}.pgs img{height:130px}}
-.sal{margin-top:36px;border-top:1px solid var(--line);padding-top:26px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px 48px}
+.imp{background:var(--c);color:var(--ct);border-image:conic-gradient(var(--c) 0 0) fill 0//0 100vw;padding:44px 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px 44px;align-items:end}
+.imp a{color:inherit}
+.imp :focus-visible{outline-color:var(--ct)}
+.imp-c{display:flex;gap:16px;align-items:flex-end}
+.imp-c a,.pgs a{display:block}
+.imp-c img{width:230px;height:auto;display:block}
+.imp-c .ct img{width:150px}
+.imp h2{font-size:clamp(25px,3.2vw,40px);max-width:18em;overflow-wrap:anywhere}
+.imp-m{margin:8px 0 0;font-size:17px;max-width:52ch}
+.pgs{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:14px}
+.pgs img{height:150px;width:auto;display:block;background:#fff}
+.pgs span{display:block;font-size:14px;margin-top:6px}
+@media(max-width:980px){.imp-c img{width:170px}.imp-c .ct img{width:112px}}
+@media(max-width:700px){.imp{padding:28px 0;gap:20px;grid-template-columns:112px minmax(0,1fr);align-items:start}.imp-c img,.imp-c .ct img{width:112px}.imp-c{flex-direction:column;gap:10px;align-items:flex-start}.imp-m{font-size:15px}.pgs{margin-top:16px}.pgs img{height:120px}}
+@media(max-width:360px){.imp h2{font-size:21px;hyphens:auto}}
+@media print{.imp{--c:#fff!important;--ct:#000!important}}
+.sal{border-top:1px solid var(--line);padding-top:26px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px 48px}
 .sal h2{font-size:clamp(23px,2.4vw,28px);margin:0 0 10px}
 .sal .st{margin:0;font-family:var(--serif);font-size:21px;line-height:1.3}
 .sal .sd{margin:4px 0 16px;font-size:14px;color:var(--mute)}
 .sal .sa{margin:0 0 10px;max-width:44ch}
 @media(max-width:860px){.sal{grid-template-columns:minmax(0,1fr)}}
+.imp+.sal{border-top:0;padding-top:36px}
 .volver{margin:34px 0 0}
 .lb{border:0;padding:0;margin:0;max-width:none;max-height:none;width:100vw;height:100vh;background:rgba(8,12,13,.94);color:var(--ink)}
 .lb::backdrop{background:rgba(8,12,13,.94)}
@@ -96,55 +119,33 @@ const css = `
 <Base title={`${o.t} · Emanuel Elías Sánchez`} description={desc} path={`/obras/${o.id}`} css={css} jsonld={jsonld} scripts={['/js/ficha.js']}>
 <main class="wrap" id="main" tabindex="-1">
   <article class="ob">
-    <div>
-      <p class="eyebrow">{o.g}{o.cn && <> · <a href="/cyber-naufrago">{ciclo(o) ? 'Ciclo Cyber Náufrago' : 'Firmado como Cyber Náufrago'}</a></>}</p>
-      <h1 lang={lang}>{o.t}</h1>
-      <p class="rec"><span class:list={["k", nivel]}>{rec}</span> · {o.anio}</p>
-      {o.frag && <blockquote class:list={['frag', largo && 'largo']} lang={lang} set:html={cita(o.frag)}></blockquote>}
-      {man && <p class="syn">{man.sinopsis}</p>}
-      <div class="links">
-        {o.url && <a class:list={["btn", o.ut !== 'obra' && 'ghost']} href={o.url} target="_blank" rel="noopener">{(ENLACES as any)[o.ut] || 'Ver enlace'} ↗</a>}
-        {o.cert && <a class="btn ghost" href={o.cert} target="_blank" rel="noopener">Ver el certificado ↗</a>}
-      </div>
-      {lee.length > 0 && <p class="resp">{junta(lee)}</p>}
-      {o.ut === 'organizador' && <p class="resp">Resultado comunicado por el organizador. <a href="/notas#respaldo">Qué respalda cada dato</a></p>}
-    </div>
-    <aside>
-      <dl class="facts">
-        <dt>{o.r === 'Revista' ? 'Publicación' : 'Certamen'}</dt><dd>{fino(o.cer)}</dd>
-        {o.inst && <><dt>Organiza</dt><dd>{o.inst}</dd></>}
-        {o.ff ? <><dt>{(FECHAS as any)[o.ft]}</dt><dd>{fecha(o.ff)}</dd></> : null}
-        {o.part && <><dt>Participación</dt><dd>{o.part}</dd></>}
-        {o.prev && <><dt>Publicación</dt><dd>{o.prev}</dd></>}
-        {man && <><dt>Extensión</dt><dd>{man.extension}</dd></>}
-        {DISPONIBLES.has(o.id) && <><dt>Edición</dt><dd>Disponible para publicación · <a href={consulta(o.t)}>escribir al autor</a></dd></>}
-        {!sinLugar(o) && <><dt>Lugar</dt><dd>{donde(o)}{o.ded && ' · ubicación deducida'}</dd></>}
-      </dl>
-      {o.lat != null && <div class="map" role="img" aria-label={`Ubicación: ${donde(o)}`}>
-        <img src="/mapa-chico.svg" alt="" width={W} height={H}>
-        <svg viewBox={`0 0 ${W} ${H}`} aria-hidden="true" class={nivel}><circle cx={px} cy={py} r="7" fill="var(--bg)" fill-opacity=".6" stroke="currentColor" stroke-width="1.4" stroke-dasharray={o.preciso ? undefined : '2.8 2.3'} /><circle cx={px} cy={py} r="2.3" fill="currentColor" /></svg>
-      </div>}
-    </aside>
+    <div class="t"><h1 lang={lang}>{o.t}</h1><p>{o.g}, {o.anio}{o.cn && <> · <a href="/cyber-naufrago">{ciclo(o) ? 'Ciclo Cyber Náufrago' : 'Firmado como Cyber Náufrago'}</a></>}</p></div>
+    {o.frag && <blockquote class:list={['fr', verso && 'v', haiku && 'h']} lang={lang} style={`--max:${cuerpo};--min:${chico}px`}>{lineas.map((l) => <p set:html={cita(l)} />)}</blockquote>}
+    {man && <p class="syn">{man.sinopsis}</p>}
+    {(o.url || o.cert) && <div class="links">
+      {o.url && <a class:list={["btn", o.ut !== 'obra' && 'ghost']} href={o.url} target="_blank" rel="noopener">{(ENLACES as any)[o.ut] || 'Ver enlace'} ↗</a>}
+      {o.cert && <a class="btn ghost" href={o.cert} target="_blank" rel="noopener">Ver el certificado ↗</a>}
+      {lee.length > 0 && <p>{junta(lee)}</p>}
+    </div>}
+    <p class="dat">{salio ? punto(fino(pub)) : <><span class={nivel}>{rec}</span>, {punto(fino(o.cer))}</>} {datos} <a href={`/mapa#${o.id}`}>Ver en el mapa</a></p>
+    {(man || DISPONIBLES.has(o.id)) && <p class="dat">{man && `Extensión: ${punto(man.extension[0].toLowerCase() + man.extension.slice(1))} `}{DISPONIBLES.has(o.id) && <>Disponible para publicación: <a href={consulta(o.t)}>escribir al autor</a>.</>}</p>}
+    {o.ut === 'organizador' && <p class="dat">Resultado comunicado por el organizador. <a href="/notas#respaldo">Qué respalda cada dato</a></p>}
   </article>
-  {imp0 && (
-  <section class="imp" data-sec={imp0.tipo === 'revista' ? 'h-rev' : 'h-ant'} aria-labelledby="h-imp">
-    <h2 id="h-imp">{imp0.tipo === 'revista' ? (imps.length > 1 ? 'En las revistas' : 'En la revista') : imp0.tipo === 'antologia' ? 'En la antología' : 'Edición impresa'}</h2>
-    <div class:list={['imp-l', imps.length > 1 && 'dos']}>{imps.map(({ imp, impo }) => (
-    <div class:list={['imp-g', !imp.contra && 'sola']}>
-      <div class:list={['imp-c', imp.tipo && 'ent']}>
-        <div><a href={imp.tapa} data-lb={`Tapa de ${imp.t}`}><img src={imp.mini} alt={`Tapa de ${imp.t}`} loading="lazy" width="360" height="520"></a><span>Tapa</span></div>
-        {imp.contra && <div><a href={imp.contra} data-lb={`Contratapa de ${imp.t}`}><img src={imp.contraMini} alt={`Contratapa de ${imp.t}`} loading="lazy" width="360" height="520"></a><span>Contratapa</span></div>}
-      </div>
-      <div>
-        <p class="imp-t"><i>{fino(imp.t)}</i></p>
-        <p class="imp-m">{junta([imp.sub, imp.ed, impo.pags && (impo.pags.includes('–') ? 'pp. ' : 'p. ') + impo.pags])}</p>
-        {imp.extra && <p class="imp-m">{fino(imp.extra)}</p>}
-        {imp.nota && <p class="imp-m">{imp.nota}</p>}
-        {imp.link && <p class="imp-m"><a href={imp.link.href} target="_blank" rel="noopener">Ver en {imp.link.label}</a>{imp.link2 && <> · <a href={imp.link2.href} target="_blank" rel="noopener">{imp.link2.label}</a></>}</p>}
-        {impo.imgs.length > 0 && <ul class="pgs">{impo.imgs.map((i: any) => <li><a href={i.img} data-lb={`Página ${i.n} de ${imp.t}`}><img src={i.mini} alt={`Página ${i.n} de ${imp.t}`} loading="lazy"></a><span>p. {i.n}</span></li>)}</ul>}
-      </div>
-    </div>))}</div>
-  </section>)}
+  {imps.map(({ imp, impo }, i) => (
+  <section class="imp" data-sec={imp.tipo === 'revista' ? 'h-rev' : 'h-ant'} aria-labelledby={`h-imp-${i}`} style={`--c:${imp.color};--ct:${tinta(imp.color)}`}>
+    <div class="imp-c">
+      <a href={imp.tapa} data-lb={`Tapa de ${imp.t}`}><img src={imp.mini} alt={`Tapa de ${imp.t}`} loading="lazy" width="360" height="520"></a>
+      {imp.contra && <a class="ct" href={imp.contra} data-lb={`Contratapa de ${imp.t}`}><img src={imp.contraMini} alt={`Contratapa de ${imp.t}`} loading="lazy" width="360" height="520"></a>}
+    </div>
+    <div>
+      <h2 id={`h-imp-${i}`}>{fino(imp.t)}</h2>
+      <p class="imp-m">{junta([imp.sub, imp.ed, impo.pags && (impo.pags.includes('–') ? 'pp. ' : 'p. ') + impo.pags])}</p>
+      {imp.extra && <p class="imp-m">{fino(imp.extra)}</p>}
+      {imp.nota && <p class="imp-m">{imp.nota}</p>}
+      {imp.link && <p class="imp-m"><a href={imp.link.href} target="_blank" rel="noopener">Ver en {imp.link.label}</a>{imp.link2 && <> · <a href={imp.link2.href} target="_blank" rel="noopener">{imp.link2.label}</a></>}</p>}
+      {impo.imgs.length > 0 && <ul class="pgs">{impo.imgs.map((i: any) => <li><a href={i.img} data-lb={`Página ${i.n} de ${imp.t}`}><img src={i.mini} alt={`Página ${i.n} de ${imp.t}`} loading="lazy"></a><span>p. {i.n}</span></li>)}</ul>}
+    </div>
+  </section>))}
   <div class="sal">
     <section aria-labelledby="h-sal">
       <h2 id="h-sal">{sig.que} para leer completo</h2>
@@ -158,7 +159,7 @@ const css = `
       <a href="/autor">Más sobre el autor →</a>
     </section>
   </div>
-  <p class="volver"><a class="back" href={`/mapa#${o.id}`}>Ver en el mapa de obra →</a></p>
+  <p class="volver" hidden><a class="back" href={`/mapa#${o.id}`}>Mapa de obra</a></p>
   {rel.length > 0 && (
   <section class="rel" aria-labelledby="h-rel">
     <h2 id="h-rel">{ciclo(o) ? 'Más del ciclo Cyber Náufrago' : 'Obras relacionadas'}</h2>

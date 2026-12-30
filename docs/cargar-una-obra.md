@@ -54,7 +54,7 @@ Con la fecha cargada, la obra aparece sola en su ficha, el Mapa, Novedades, las 
 - **Género o nivel nuevo:** sumarlo en `src/lib/sitio.mjs`.
 
 ## Tapa y páginas de una antología o revista
-En `src/impresos.json`, copiar una entrada parecida. Campos: `id`, `tipo` (`antologia` o `revista`; sin él es una antología escaneada, con «Edición impresa»), `t` título, `sub`, `ed` editorial, `extra` edición e ISBN, `tapa`, `mini`, `contra`, `contraMini`, `link` y `obras` (id de cada obra, página e imágenes).
+En `src/impresos.json`, copiar una entrada parecida. Campos: `id`, `color` (el dominante de la tapa, `#RRGGBB`; pinta la franja de la ficha y la revisión avisa si el texto no se lee encima), `tipo` (`antologia` o `revista`; sin él es una antología escaneada, con «Edición impresa»), `t` título, `sub`, `ed` editorial, `extra` edición e ISBN, `tapa`, `mini`, `contra`, `contraMini`, `link` y `obras` (id de cada obra, página e imágenes).
 Imágenes en `public/impresos/`: unos 800 px de ancho la tapa y 360 la miniatura (`-mini`).
 
 ## Un libro nuevo

@@ -1,6 +1,7 @@
 [
  {
   "id": "donde-nacen-las-historias",
+  "color": "#0F4A57",
   "t": "Donde nacen las historias",
   "sub": "I Certamen Literario Océanos de Tinta",
   "ed": "Art Literum · Asociación Océanos de Tinta",
@@ -29,6 +30,7 @@
  },
  {
   "id": "poemas-en-espera",
+  "color": "#8A4434",
   "t": "Poemas en espera",
   "sub": "antología poética",
   "ed": "PuertaBlanca · Colección Aura",
@@ -72,6 +74,7 @@
  },
  {
   "id": "rumbos-de-papel",
+  "color": "#2E3B4A",
   "t": "Rumbos de papel",
   "sub": "antología de narrativa breve",
   "ed": "PuertaBlanca · Colección Ficcionaria",
@@ -121,6 +124,7 @@
  },
  {
   "id": "las-horas-del-alba",
+  "color": "#3F5661",
   "t": "Las horas del alba",
   "sub": "antología literaria",
   "ed": "La Hora del Cuento · Colección Letras Mediterráneas",
@@ -160,6 +164,7 @@
  },
  {
   "id": "amores-naufragos",
+  "color": "#444E5F",
   "t": "Amores náufragos",
   "sub": "antología literaria",
   "ed": "La Hora del Cuento · Colección Dualidad",
@@ -199,6 +204,7 @@
  },
  {
   "id": "poemas-para-el-camino",
+  "color": "#C6D1D1",
   "t": "Poemas para el camino",
   "sub": "",
   "ed": "La Hora del Cuento · Colección Poesía Viva",
@@ -232,6 +238,7 @@
  },
  {
   "id": "breve-90-cuentos-argentinos",
+  "color": "#3B3526",
   "t": "Breve. 90 cuentos argentinos",
   "sub": "",
   "ed": "Camalote · Monte",
@@ -264,6 +271,7 @@
  },
  {
   "id": "antologia-de-terror-conurbano",
+  "color": "#CFCBC6",
   "t": "Antología de terror conurbano",
   "sub": "",
   "ed": "Obrador Editorial Artesanal",
@@ -307,6 +315,7 @@
  },
  {
   "id": "antologia-capparelli-2026",
+  "color": "#FCF2E9",
   "tipo": "antologia",
   "t": "Antología 2026",
   "sub": "XVIII Encuentro de Poesía y Cuento «José Carlos Capparelli»",
@@ -324,6 +333,7 @@
  },
  {
   "id": "iii-premio-memoria-escolar-rural",
+  "color": "#779736",
   "tipo": "antologia",
   "t": "III Premio Memoria Escolar Rural",
   "sub": "",
@@ -341,6 +351,7 @@
  },
  {
   "id": "un-eclipse-mil-historias",
+  "color": "#F3EDE2",
   "tipo": "antologia",
   "t": "Un eclipse, mil historias",
   "sub": "folleto con una selección del Concurso de Microrrelatos",
@@ -366,6 +377,7 @@
  },
  {
   "id": "la-barricada",
+  "color": "#3D120E",
   "tipo": "antologia",
   "t": "La barricada y 11 fabulosos relatos",
   "sub": "III Concurso de Relatos Históricos Fábulis",
@@ -383,6 +395,7 @@
  },
  {
   "id": "flores-en-la-acera",
+  "color": "#F2BB83",
   "tipo": "antologia",
   "t": "Flores en la acera",
   "sub": "antología benéfica, II Certamen de Haiku Hotaru",
@@ -400,6 +413,7 @@
  },
  {
   "id": "mundos-de-aqui-y-de-alla",
+  "color": "#3D4A46",
   "tipo": "antologia",
   "t": "Mundos de aquí y de allá",
   "sub": "antología de cuentos, I Concurso de Escritura de Cuento de Ciencia Ficción «Umbral»",
@@ -421,6 +435,7 @@
  },
  {
   "id": "ficciones",
+  "color": "#F1F2F4",
   "tipo": "antologia",
   "t": "Ficciones",
   "sub": "antología de cuentos, II Concurso de Escritura «Relato Vivo»",
@@ -438,6 +453,7 @@
  },
  {
   "id": "90-anos-de-memoria-y-relatos",
+  "color": "#CBB69C",
   "tipo": "antologia",
   "t": "90 años de memoria y relatos",
   "sub": "",
@@ -455,6 +471,7 @@
  },
  {
   "id": "huellas-de-mujer-2",
+  "color": "#A1543A",
   "tipo": "antologia",
   "t": "Huellas de Mujer 2",
   "sub": "III Certamen de Relatos «Descubre las mujeres en la historia de tu lugar de veraneo»",
@@ -474,6 +491,7 @@
  },
  {
   "id": "di-lo-que-quieres-decir-2026",
+  "color": "#2B3A52",
   "tipo": "antologia",
   "t": "Di lo que quieres decir 2026",
   "sub": "antología de siglemas 575",
@@ -491,6 +509,7 @@
  },
  {
   "id": "narra-karcelona",
+  "color": "#E790A6",
   "tipo": "antologia",
   "t": "Narra Karcelona",
   "sub": "antología de relatos, «10 anys revoltant el Palomar»",
@@ -510,6 +529,7 @@
  },
  {
   "id": "explorando-3",
+  "color": "#A49886",
   "tipo": "revista",
   "t": "Explorando Arte y Cultura de Latinoamérica n.º 3",
   "sub": "«Horizontes que nos unen»",
@@ -527,6 +547,7 @@
  },
  {
   "id": "pactum-in-sulfur-we-trust",
+  "color": "#823511",
   "tipo": "revista",
   "t": "PACTUM: In Sulfur We Trust",
   "sub": "Edición de aniversario",
@@ -549,6 +570,7 @@
  },
  {
   "id": "el-cochayuyo-2",
+  "color": "#F8F4E9",
   "tipo": "revista",
   "t": "El Cochayuyo, tomo II",
   "sub": "Primavera: «La fiesta»",
@@ -571,6 +593,7 @@
  },
  {
   "id": "letraheridos-48",
+  "color": "#2A1D39",
   "tipo": "revista",
   "t": "Letraheridos n.º 48",
   "sub": "especial VI Concurso de Relatos",
@@ -588,6 +611,7 @@
  },
  {
   "id": "el-nahual-errante-23",
+  "color": "#5F6776",
   "tipo": "revista",
   "t": "El Nahual Errante n.º 23",
   "sub": "«Body Horror»",
@@ -605,6 +629,7 @@
  },
  {
   "id": "pactum-fleshunger",
+  "color": "#5E3408",
   "tipo": "revista",
   "t": "PACTUM: Fleshunger",
   "sub": "",
@@ -627,6 +652,7 @@
  },
  {
   "id": "en-sentido-figurado-131",
+  "color": "#1B2F6B",
   "tipo": "revista",
   "t": "En sentido figurado n.º 131",
   "sub": "con los ganadores del X Premio «Letras de Iberoamérica»",
@@ -644,6 +670,7 @@
  },
  {
   "id": "mordedor-10",
+  "color": "#3B4230",
   "tipo": "revista",
   "t": "Mordedor n.º 10",
   "sub": "«Lo que viene a cobrarse»",
@@ -661,6 +688,7 @@
  },
  {
   "id": "el-cochayuyo-1",
+  "color": "#344739",
   "tipo": "revista",
   "t": "El Cochayuyo, tomo I",
   "sub": "Invierno: «El viaje»",
@@ -678,6 +706,7 @@
  },
  {
   "id": "dogevena-silentia",
+  "color": "#C5BBB1",
   "tipo": "revista",
   "t": "Dogevena: Silentia",
   "sub": "",
@@ -695,6 +724,7 @@
  },
  {
   "id": "gaceta-queer-12",
+  "color": "#E87F52",
   "tipo": "revista",
   "t": "Gaceta Queer n.º 12",
   "sub": "«Colectividad»",
@@ -712,6 +742,7 @@
  },
  {
   "id": "koma-1",
+  "color": "#0C4E95",
   "tipo": "revista",
   "t": "KOMA, tomo 1",
   "sub": "«Japón y el mundo»",
@@ -729,6 +760,7 @@
  },
  {
   "id": "pactum-war-post-mortem",
+  "color": "#6C160C",
   "tipo": "revista",
   "t": "PACTUM: War Post-Mortem",
   "sub": "",
@@ -755,6 +787,7 @@
  },
  {
   "id": "distancia-6",
+  "color": "#A58669",
   "tipo": "revista",
   "t": "Distancia n.º 6",
   "sub": "Entrega de otoño",

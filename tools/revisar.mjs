@@ -8,6 +8,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Script } from 'node:vm';
 import { ENLACES, FECHAS, LIBROS, NIVELES, SITIO } from '../src/lib/sitio.mjs';
+import { contraste, tinta } from '../src/lib/color.mjs';
 
 const RAIZ = fileURLToPath(new URL('..', import.meta.url));
 const lee = (p) => readFileSync(join(RAIZ, p), 'utf8');
@@ -41,6 +42,8 @@ function datos() {
   }
   for (const l of LIBROS) if (!IDS.has(l.id)) mal('base', `falta el libro «${l.id}»`);
   for (const b of JSON.parse(lee('src/impresos.json'))) {
+    if (!/^#[0-9A-F]{6}$/i.test(b.color ?? '')) mal(`antología «${b.id}»`, 'falta el color de la tapa (#RRGGBB)');
+    else if (contraste(b.color, tinta(b.color)) < 4.5) mal(`antología «${b.id}»`, `el texto no se lee bien sobre ${b.color}: aclararlo u oscurecerlo`);
     for (const x of b.obras) if (!IDS.has(x.id)) mal(`antología «${b.id}»`, `nombra una obra que no está en la base: ${x.id}`);
     for (const f of [b.tapa, b.mini, b.contra, b.contraMini, ...b.obras.flatMap((x) => x.imgs.flatMap((i) => [i.img, i.mini]))])
       if (f && !existsSync(join(RAIZ, 'public', f))) mal(`antología «${b.id}»`, `falta la imagen ${f}`);

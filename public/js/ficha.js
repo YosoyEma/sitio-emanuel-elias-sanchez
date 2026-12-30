@@ -3,7 +3,7 @@
 {const b=document.querySelector('.back');if(b){const S={'/':'Volver al inicio','/libros':'Volver a Publicaciones','/libros/sector-de-solo-lectura':'Volver a Sector de sólo lectura','/leer':'Volver a Leer en línea','/novedades':'Volver a Novedades','/cyber-naufrago':'Volver a Cyber Náufrago','/autor':'Volver a Autor','/notas':'Volver a Notas','/prensa':'Volver a Prensa','/mapa':'Volver al mapa de obra'};
 let ref='';try{const u=new URL(document.referrer);if(u.origin===location.origin)ref=u.pathname.replace(/\.html$/,'').replace(/^\/index$/,'/')}catch(e){}
 let from=S[ref]?ref:'';try{if(from)sessionStorage.setItem('volver',from);else if(ref.startsWith('/obras/'))from=sessionStorage.getItem('volver')||'';else sessionStorage.removeItem('volver')}catch(e){}
-if(S[from]){b.textContent='← '+S[from];if(from!=='/mapa')b.setAttribute('href',from==='/libros'&&document.querySelector('.imp')?'/libros#'+document.querySelector('.imp').dataset.sec:from)}
+if(S[from]){b.parentElement.hidden=false;b.textContent='← '+S[from];if(from!=='/mapa')b.setAttribute('href',from==='/libros'&&document.querySelector('.imp')?'/libros#'+document.querySelector('.imp').dataset.sec:from)}
 /* Volver atrás de verdad conserva los filtros y el lugar de la página */
 if(S[ref]&&history.length>1)b.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();history.back()})}}
 /* Visor de tapas y páginas: se abre encima, se cierra con Esc, la X o tocando afuera */

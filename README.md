@@ -19,18 +19,18 @@ Sitio estático hecho con Astro 7. Publicado en https://errordelectura.com (Verc
   - `picks.py`: el fragmento de cada obra.
   - `enlaces.tsv`: el enlace de cada ficha (orden: obra, publicación, fallo, organizador).
   - `certificados.tsv`: qué ficha muestra «Ver el certificado».
-  - `previstas.tsv`: publicaciones anunciadas que todavía no consta que hayan salido; la ficha lo dice en «Publicación». Al salir, se borra la línea.
+  - `previstas.tsv`: publicaciones anunciadas que todavía no consta que hayan salido; la ficha lo dice entre los datos. Al salir, se borra la línea.
   - `certamenes.py`: certamen, institución, fecha del resultado y participación pública. La columna de cifras que solo figuran en correos va vacía: el repositorio es público.
 - `public/lecturas/`: libros completos en PDF, solo con autorización de la editorial (*Inventario de lo que permanece*, 27/12/2026). Tienen su propia política de seguridad en `vercel.json`, para que el navegador pueda mostrarlos.
 - `marca/`: el logo en SVG y PNG para imprenta, prensa y redes (cuándo usar cada uno, en `LEEME.txt`). Lo genera `tools/marca/marca.py` desde `src/components/Marca.astro`. No se publica en el sitio.
 - `src/impresos.json`: las antologías impresas (tapa, contratapa, editorial, datos legales, páginas por obra, enlaces). Imágenes en `public/impresos/`.
-- `src/pages/obras/[id].astro`: molde de la página de cada obra (`/obras/ajo-blando`), con el fragmento, los datos, el bloque de la publicación a todo el ancho, el visor de tapas y páginas y, al pie, otro texto para leer completo y una línea sobre el autor.
+- `src/pages/obras/[id].astro`: molde de la página de cada obra (`/obras/ajo-blando`), con el fragmento en cuerpo grande (el tamaño sale solo, según el largo y si es verso o prosa), los datos en oraciones, la franja con el color de la tapa, el visor de tapas y páginas y, al pie, otro texto para leer completo y una línea sobre el autor.
 - `src/pages/libros.astro` y `src/pages/libros/*.astro`: la página de Publicaciones (con «En antologías» y «En revistas», que salen de `src/impresos.json`) y una por libro.
 - `src/pages/prensa.astro`: bios para copiar y las cuatro fotos de Luis Quiroz en alta.
 - `src/lib/plantillas.mjs`: arma, al construir el sitio, todo lo que sale de la base (Inicio, Autor, Notas, Mapa, Leer en línea, Novedades, Cyber Náufrago y los fragmentos de los libros). Las salidas de libros que no están en la base se cargan a mano en `EXTRA`. Las páginas se leen enteras aunque no corra ningún script.
 - `public/js/`: los scripts, que solo suman interacción. `motion.js` (movimientos, menú, cartel «Nuevo» durante 14 días) va en todas las páginas; `mapa.js`, `novedades.js`, `leer.js`, `prensa.js`, `ficha.js` y `cubierta.js`, cada uno en la suya; `comun.js` tiene `esc`, que escapa el texto que el Mapa y las tapas insertan como HTML.
 - `src/pages/*.astro`: cada página, con su texto a la vista. Los textos se corrigen ahí. `src/layouts/Base.astro` es el molde común y `Libro.astro`, el de los cuatro libros. `src/components/OtrosLibros.astro` es el pie de esas cuatro páginas.
-- `src/lib/`: `relacionadas.mjs` (obras relacionadas de cada ficha), `minimapa.mjs` (mapa chico, dibujado al armar el sitio en `/mapa-chico.svg`) y `texto.mjs` (espacios que no se cortan).
+- `src/lib/`: `relacionadas.mjs` (obras relacionadas de cada ficha), `color.mjs` (texto claro u oscuro sobre la franja de cada publicación), `minimapa.mjs` (mapa chico de `/mapa-chico.svg`; ya no lo usa ninguna página) y `texto.mjs` (espacios que no se cortan).
 - `src/layouts/Base.astro`: cabecera, menú, pie y datos para buscadores, comunes a todas las páginas.
 - `public/`: estilos (`estilo.css`), fotos, tapas, certificados, contornos del mapa.
 - `public/documentos/`: la semblanza en PDF que se descarga desde Prensa. Se rehace con cada versión nueva, sin el Anexo ni las convocatorias periódicas.
@@ -39,7 +39,7 @@ Sitio estático hecho con Astro 7. Publicado en https://errordelectura.com (Verc
 - `tools/tapas/livianas.py`: hace la versión liviana (`.webp`) de cada tapa, que es la que muestran las páginas. El `.jpg` queda como original y para descargar en Prensa. Correrla al cambiar una tapa.
 - `tools/tapas/compartir.py`: hace la imagen de cada libro para compartir en WhatsApp y redes (`public/compartir/`). Correrla al cambiar una tapa.
 - `src/lib/librerias.mjs`: las librerías del globo y del mapa plano. Se toman de los paquetes al armar el sitio y se sirven desde `/vendor/`, sin servicios externos. Las licencias están en `public/vendor/LICENCIAS.txt`.
-- Colores de los reconocimientos (`--n1`, `--n2`, `--n3` en `estilo.css`): ámbar, primer premio; verde agua, premio, mención o final; gris, publicación.
+- Colores de los reconocimientos (`--n1`, `--n2`, `--n3` en `estilo.css`): ámbar, solo para primeros premios (no se usa en otra cosa); verde agua, premio, mención o final; gris, publicación.
 - `src/lib/sitio.mjs`: los datos fijos, escritos una sola vez: dirección del sitio, correo, Instagram, los libros con su tapa, los manuscritos libres (`DISPONIBLES` y `MANUSCRITOS`) y los géneros, reconocimientos y tipos de enlace. Si cambia el dominio, se cambia `direccion` ahí y las redirecciones de las direcciones viejas en `vercel.json`; si no coinciden, la revisión corta el armado.
 - `vercel.json`: direcciones limpias, sin `.html`; redirecciones (las dos direcciones viejas de Vercel, que van a errordelectura.com, y las fichas de los cuatro libros, que van a `/libros/…`); encabezados de seguridad y caché. Si se suma un servicio externo (video, mapa, fuente), hay que habilitarlo en `Content-Security-Policy` o el navegador lo bloquea.
 - No se admiten scripts escritos en la página: van en `public/js/`. La única excepción es la línea del comienzo de `src/layouts/Base.astro`, autorizada en `vercel.json` por su huella. Si esa línea cambia, la huella nueva se calcula con `printf '%s' "document.documentElement.classList.add('js')" | openssl dgst -sha256 -binary | base64`.
