@@ -34,7 +34,7 @@ El **id** es el título en minúsculas, sin tildes ni signos y con guiones: «En
    "id": ("Certamen", "Institución", "2027-01-15", "aviso", "", None),
    ```
    La fecha es la del resultado, y el tipo dice de dónde sale: `fallo`, `aviso`, `seleccion` o `entrega`. Sin fecha, van las dos vacías. El quinto dato es la participación, solo si es pública. El último queda siempre en `None`.
-5. **`tools/datos/enlaces.tsv`:** un solo enlace, el mejor que haya: `obra`, `publicacion`, `fallo` u `organizador`, en ese orden. Cuatro columnas separadas por tabulador: id, tipo, dirección y nota (de dónde salió). Si el texto está alojado en el sitio, con permiso de quien lo editó, la dirección es `/lecturas/archivo.pdf`.
+5. **`tools/datos/enlaces.tsv`:** un solo enlace, el mejor que haya: `obra`, `publicacion`, `fallo` u `organizador`, en ese orden. Cuatro columnas separadas por tabulador: id, tipo, dirección y nota (de dónde salió). Si el texto está alojado en el sitio, con permiso de quien lo editó, la dirección es `/lecturas/archivo.pdf`. Si es un visor, enlazar a la página de la obra (`#page/92`, `/29/`) y comprobarlo: a veces el visor cuenta la tapa y el número no coincide con el impreso.
 6. **Certificado, si hay:** imagen en `public/certificados/` y una línea en `certificados.tsv`. Tapar antes correos, domicilios y teléfonos.
 7. **Tapa o páginas, si salió impresa:** ver abajo.
 
@@ -46,9 +46,9 @@ Con la fecha cargada, la obra aparece sola en su ficha, el Mapa, Novedades, las 
 
 ## Qué hay que mirar a mano
 - **Novedades:** la salida de un libro o de un número de revista no es un resultado; se carga en `EXTRA`, en `src/lib/plantillas.mjs`. De ahí pasa a Novedades y a «Últimas novedades» del Inicio.
-- **Leer en línea:** si la obra se puede leer, mirar en `leer()` (`plantillas.mjs`) que diga bien qué se abre (página web, visor, PDF, descarga); si no, corregirlo en `FORMATO`. En los cuentos, sumar los minutos en `MINUTOS`: palabras del original, a 200 por minuto.
+- **Leer en línea:** si la obra se puede leer, mirar en `leer()` (`plantillas.mjs`) que diga bien qué se abre (página web, visor, PDF, descarga); si no, corregirlo en `FORMATO`. Es lo mismo que muestra la ficha debajo de «Leer la obra»; si dos obras comparten la entrada, el rótulo de cada ficha va en `PROPIO`. En los cuentos, sumar los minutos en `MINUTOS`: palabras del original, a 200 por minuto.
 - **Inicio y fichas:** los tres textos de «Empezá por acá» se eligen en `src/pages/index.astro`; los que ofrece cada ficha, en `SALIDA` (`plantillas.mjs`). Si una de esas obras deja de poder leerse, el armado avisa.
-- **Manuscritos libres:** los que se ofrecen a editoriales están en `DISPONIBLES` (`src/lib/sitio.mjs`). Al firmar un contrato, sacar el id.
+- **Manuscritos libres:** los que se ofrecen a editoriales están en `DISPONIBLES` (`src/lib/sitio.mjs`), y su sinopsis y extensión, en `MANUSCRITOS`, en el mismo archivo. Al firmar un contrato, sacar el id de `DISPONIBLES`.
 - **Cyber Náufrago:** entra en «También del ciclo». Para sumarla al orden de lectura, va en `ORDER` (`plantillas.mjs`). Si solo lleva la firma, en `FIRMA` (`src/lib/relacionadas.mjs`).
 - **Biografías** de Autor y Prensa: si cambia la lista de países o de premios.
 - **Género o nivel nuevo:** sumarlo en `src/lib/sitio.mjs`.
@@ -80,4 +80,4 @@ git checkout main && git merge --ff-only muestra && git push origin main
 Si cambió el código o el diseño, y no solo los datos, correr antes `python3 tools/pruebas/pruebas.py --contra main`.
 
 ## Volver atrás
-Cada publicación importante tiene una etiqueta con su fecha (`git tag`). Para deshacer un cambio: `git revert <commit>` y publicar como siempre. Si hay apuro, en Vercel › Deployments se puede volver a la publicación anterior con un botón.
+Para deshacer un cambio: `git revert <commit>` y publicar como siempre. Si hay apuro, en Vercel › Deployments se puede volver a la publicación anterior con un botón.
