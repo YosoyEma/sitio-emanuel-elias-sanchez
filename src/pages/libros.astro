@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import O from '../obras.json';
 import IMP from '../impresos.json';
 import TapasLibros from '../components/TapasLibros.astro';
-import { LIBROS, esLibro } from '../lib/sitio.mjs';
+import { DISPONIBLES, LIBROS, consulta, esLibro } from '../lib/sitio.mjs';
 import { fino, junta } from '../lib/texto.mjs';
 const T = Object.fromEntries((O as any[]).map((o) => [o.id, o.t]));
 const otros = (O as any[]).filter((o) => o.sec === 'Libros' && !esLibro(o.id));
@@ -33,6 +33,7 @@ section.block h2{font-size:clamp(22px,2.6vw,28px);margin:0 0 18px}
 .otros li{padding:12px 0;border-bottom:1px solid var(--line)}
 .otros a{font-family:var(--serif);font-size:20px}
 .otros span{display:block;font-size:14px;color:var(--mute)}
+.otros a.esc{font-family:inherit;font-size:inherit}
 h2[id]{scroll-margin-top:28px}
 .ant{border-top:1px solid var(--line);margin-top:44px;padding-top:32px}
 .ant.franja{border-top:0;padding-bottom:44px}
@@ -96,7 +97,7 @@ h2[id]{scroll-margin-top:28px}
   {otros.length > 0 && (
   <section class="otros" aria-labelledby="h-otros">
     <h2 id="h-otros">Otros manuscritos premiados o finalistas</h2>
-    <ul>{otros.map((o) => <li><a href={`/obras/${o.id}`}>{o.t}</a><span>{junta([o.g, o.r, o.cer])}</span></li>)}</ul>
+    <ul>{otros.map((o) => <li><a href={`/obras/${o.id}`}>{o.t}</a><span>{junta([o.g, o.r, o.cer])}</span>{DISPONIBLES.has(o.id) && <span>Disponible para publicación · <a class="esc" href={consulta(o.t)}>escribir al autor</a></span>}</li>)}</ul>
   </section>)}
 </main>
 </Base>

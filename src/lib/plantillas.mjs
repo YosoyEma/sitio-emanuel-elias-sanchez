@@ -31,7 +31,7 @@ export function inicio(picks) {
     cifras: [[O.length, 'obras'], [paisesDe(O).size, 'países'], [cuenta((o) => o.n !== 'Publicación'), 'premios, menciones y finales'], [cuenta((o) => o.n === 'Primer premio'), 'de ellos, primeros premios']]
       .map(([b, s]) => `<li${s === 'de ellos, primeros premios' ? ' class="n1"' : ''}><b>${b}</b><span>${s}</span></li>`).join(''),
     paises: [...pais].sort((a, b) => b[1] - a[1]).map(([p, n]) => `<li>${esc(p)}<b>${n}</b></li>`).join(''),
-    fragmentos: picks.map((id) => O.find((o) => o.id === id)).map((o) => `<article class="pick"><a href="/obras/${o.id}"><blockquote class="frag">${esc(o.frag)}</blockquote><h3>${esc(o.t)}</h3></a><p>${esc(o.r)} · ${esc(o.lugar || o.pais)}</p></article>`).join(''),
+    fragmentos: picks.map((id) => O.find((o) => o.id === id)).map((o) => `<article class="pick"><a href="/obras/${o.id}"><blockquote class="frag">${esc(o.frag).replace(/\n\n/g, '<span class="aire"></span>')}</blockquote><h3>${esc(o.t)}</h3></a><p>${esc(o.r)} · ${esc(o.lugar || o.pais)}${o.ut === 'obra' ? ' · se\u00a0lee en\u00a0línea' : ''}</p></article>`).join(''),
     // Las cuatro últimas de la página Novedades; si una obra salió dos veces, va lo más nuevo
     novedades: eventos().filter((e, i, E) => !e.mes && E.findIndex((x) => x.href === e.href) === i).slice(0, 4).map((e) => `<li class="${color(e.n)}"><time datetime="${e.f}">${+e.f.slice(8)} ${mes3(e.f)} ${e.f.slice(0, 4)}</time> ${nuevo(e.f)} <a href="${e.href}"${LANG(e)}>${esc(e.t)}</a><p><span class="${color(e.n)}">${esc(e.corto || e.what)}</span> · ${esc((e.donde || e.p).replace(/\.$/, ''))}</p></li>`).join(''),
   };
@@ -89,6 +89,8 @@ export function cyber() {
     novela: `${esc(nov.r)} · ${esc(nov.cer)}`,
     ciclo: rest.map((o) => item(o)).join(''),
     firma: firma.map((o) => item(o)).join(''),
+    // Relato del ciclo que se abre en su página del visor
+    ahora: ((l) => `<span><b>Para empezar ahora:</b> <a href="${ruta(l.o.id)}">${esc(l.o.t)}</a></span> <a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener" aria-label="Leer ${esc(l.o.t)} (se abre en otra pestaña)">Leer ↗</a> <small>${dura(l)}</small>`)(una('ciclo-de-lavado')),
     datos: `<dt>Relatos</dt><dd>${arc.length} en orden de lectura${rest.length ? ` y ${rest.length} más` : ''}</dd><dt>Novela</dt><dd>Sector de sólo lectura (en edición)</dd><dt>Premios</dt><dd>${all.filter((o) => /premio|puesto/i.test(o.r)).length} relatos premiados; el resto, finalistas o publicados</dd><dt>Países</dt><dd>${[...paisesDe(all)].join(', ')}</dd>`,
   };
 }

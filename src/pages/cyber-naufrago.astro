@@ -41,6 +41,7 @@ body.noche{--bg:#070B0A;--ink:#CFE7DF;--mute:#7FA89C;--line:#1F2E2A;--panel:#0E1
 .arc .meta .n1,#nov-rec{color:var(--n1)}.arc .meta .n2{color:var(--n2)}.arc .meta .n3{color:var(--n3)}
 .nov .state{font:13px/1.4 var(--mono);letter-spacing:.05em;text-transform:uppercase;border:1px solid var(--acc);color:var(--acc);display:inline-block;padding:6px 10px;margin:0 0 14px}
 .hero h1{font-family:var(--mono);font-weight:400;letter-spacing:-.04em}
+.ahora{margin:22px 0 0;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;font-size:17px}.ahora b{font-weight:500}.ahora small{font-size:14px;color:var(--mute)}
 .hero .lead{border-left:2px solid var(--acc);padding-left:16px}
 .hero .lead+.lead{border-left:0;padding-left:0}
 `;
@@ -59,6 +60,7 @@ body.noche{--bg:#070B0A;--ink:#CFE7DF;--mute:#7FA89C;--line:#1F2E2A;--panel:#0E1
     <h1>Cyber Náufrago</h1>
     <p class="lead">Una Buenos Aires del futuro próximo, anegada, donde la tecnología tardó décadas en cumplir lo que prometió y las consecuencias las cargaron siempre los mismos.</p>
     <p class="lead">Los relatos comparten protagonista: Emanuel, un programador con una pierna ortopédica. En la mayoría aparece también ARIA, la inteligencia artificial que convive con él. Cada relato se lee por separado; en este orden, forman un arco.</p>
+    <p class="ahora" set:html={d.ahora}></p>
     <dl class="facts" id="facts" set:html={d.datos}></dl>
   </header>
 

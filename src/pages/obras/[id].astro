@@ -3,7 +3,7 @@
 import Base from '../../layouts/Base.astro';
 import O from '../../obras.json';
 import IMP from '../../impresos.json';
-import { ENLACES, FECHAS, SITIO, color, donde, esLibro, fecha, ruta, sinLugar } from '../../lib/sitio.mjs';
+import { DISPONIBLES, ENLACES, FECHAS, SITIO, consulta, color, donde, esLibro, fecha, ruta, sinLugar } from '../../lib/sitio.mjs';
 import { fino, junta } from '../../lib/texto.mjs';
 import { relacionadas, ciclo } from '../../lib/relacionadas.mjs';
 import { salida } from '../../lib/plantillas.mjs';
@@ -37,6 +37,7 @@ const css = `
 .ob .frag{font-size:clamp(21px,2.4vw,28px);line-height:1.42;max-width:34em;text-wrap:pretty}
 .ob .frag.largo{font-size:clamp(19px,1.9vw,22px)}
 .ob .links{margin-top:24px}
+.ob .resp{margin:14px 0 0;font-size:14px;color:var(--mute)}
 .facts{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 16px;font-size:15px;border-top:1px solid var(--line);padding-top:16px}
 .facts dt{color:var(--mute)}
 .facts dd{margin:0}
@@ -99,6 +100,7 @@ const css = `
         {o.url && <a class="btn" href={o.url} target="_blank" rel="noopener">{(ENLACES as any)[o.ut] || 'Ver enlace'} ↗</a>}
         {o.cert && <a class="btn ghost" href={o.cert} target="_blank" rel="noopener">Ver el certificado ↗</a>}
       </div>
+      {o.ut === 'organizador' && <p class="resp">Resultado comunicado por el organizador. <a href="/notas#respaldo">Qué respalda cada dato</a></p>}
     </div>
     <aside>
       <dl class="facts">
@@ -107,6 +109,7 @@ const css = `
         {o.ff ? <><dt>{(FECHAS as any)[o.ft]}</dt><dd>{fecha(o.ff)}</dd></> : null}
         {o.part && <><dt>Participación</dt><dd>{o.part}</dd></>}
         {o.prev && <><dt>Publicación</dt><dd>{o.prev}</dd></>}
+        {DISPONIBLES.has(o.id) && <><dt>Edición</dt><dd>Disponible para publicación · <a href={consulta(o.t)}>escribir al autor</a></dd></>}
         {!sinLugar(o) && <><dt>Lugar</dt><dd>{donde(o)}{o.ded && ' · ubicación deducida'}</dd></>}
       </dl>
       {o.lat != null && <div class="map" role="img" aria-label={`Ubicación: ${donde(o)}`}>

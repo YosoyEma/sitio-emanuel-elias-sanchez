@@ -6,7 +6,7 @@ import TapasLibros from '../components/TapasLibros.astro';
 import Base from '../layouts/Base.astro';
 // Fragmento de la primera pantalla y obras de «Tres fragmentos»
 const portada = (O as any[]).find((o) => o.id === 'hijos-de-algo');
-const d = inicio(['todos-los-que-no-la-tocaron', 'el-cuerpo-se-acuerda', 'ajo-blando']);
+const d = inicio(['todos-los-que-no-la-tocaron', 'talle-unico', 'apagon']);
 // «Empezá por acá»: tres textos que se leen en línea
 const primero = empeza(['el-verde-que-quedo-ciego', 'es-marzo', 'hijos-de-algo']);
 const css = `
@@ -60,7 +60,7 @@ a.book:hover h3{text-decoration:underline}
 
 .picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
 @media(max-width:820px){.picks{grid-template-columns:minmax(0,1fr)}}
-.pick .frag{font-size:17px}
+.pick .frag{font-size:17px}.aire{display:block;height:.4em}
 .pick h3{font-size:19px;margin:14px 0 4px}
 .pick p{margin:0;font-size:14px;color:var(--mute)}
 .pick a{text-decoration:none}.pick a:hover h3{text-decoration:underline}
