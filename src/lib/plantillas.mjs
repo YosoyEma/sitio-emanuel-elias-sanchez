@@ -7,6 +7,8 @@ import { FIRMA, ciclo, relacionadas } from './relacionadas.mjs';
 import { LIBROS, NIVELES, GENEROS, ENLACES, MESES, color, donde, esLibro, fecha, ruta, sinLugar } from './sitio.mjs';
 
 export const esc = (s) => fino(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+// Fragmento: la raya de diálogo no se separa de su palabra al cambiar de renglón
+export const cita = (s) => esc(s).replace(/\S*—\S*/g, '<span class="raya">$&</span>');
 const LANG = (o) => (o.lang ? ` lang="${o.lang}"` : '');
 const mes = (f) => MESES[+f.slice(5, 7) - 1];
 const mes3 = (f) => mes(f).slice(0, 3);
@@ -20,7 +22,7 @@ const nuevo = (f) => `<span class="new" data-f="${f}" hidden>Nuevo</span>`;
 export const fragmento = (id) => {
   const o = O.find((x) => x.id === id);
   if (!o?.frag) throw new Error(`Falta el fragmento de ${id}`);
-  return esc(o.frag);
+  return cita(o.frag);
 };
 
 /* ---------- Inicio ---------- */
@@ -31,7 +33,7 @@ export function inicio(picks) {
     cifras: [[O.length, 'obras'], [paisesDe(O).size, 'países'], [cuenta((o) => o.n !== 'Publicación'), 'premios, menciones y finales'], [cuenta((o) => o.n === 'Primer premio'), 'de ellos, primeros premios']]
       .map(([b, s]) => `<li${s === 'de ellos, primeros premios' ? ' class="n1"' : ''}><b>${b}</b><span>${s}</span></li>`).join(''),
     paises: [...pais].sort((a, b) => b[1] - a[1]).map(([p, n]) => `<li>${esc(p)}<b>${n}</b></li>`).join(''),
-    fragmentos: picks.map((id) => O.find((o) => o.id === id)).map((o) => `<article class="pick"><a href="/obras/${o.id}"><blockquote class="frag">${esc(o.frag).replace(/\n\n/g, '<span class="aire"></span>')}</blockquote><h3>${esc(o.t)}</h3></a><p>${esc(o.r)} · ${esc(o.lugar || o.pais)}${o.ut === 'obra' ? ' · se\u00a0lee en\u00a0línea' : ''}</p></article>`).join(''),
+    fragmentos: picks.map((id) => O.find((o) => o.id === id)).map((o) => `<article class="pick"><a href="/obras/${o.id}"><blockquote class="frag">${cita(o.frag).replace(/\n\n/g, '<span class="aire"></span>')}</blockquote><h3>${esc(o.t)}</h3></a><p>${esc(o.r)} · ${esc(o.lugar || o.pais)}${o.ut === 'obra' ? ' · se\u00a0lee en\u00a0línea' : ''}</p></article>`).join(''),
     // Las cuatro últimas de la página Novedades; si una obra salió dos veces, va lo más nuevo
     novedades: eventos().filter((e, i, E) => !e.mes && E.findIndex((x) => x.href === e.href) === i).slice(0, 4).map((e) => `<li class="${color(e.n)}"><time datetime="${e.f}">${+e.f.slice(8)} ${mes3(e.f)} ${e.f.slice(0, 4)}</time> ${nuevo(e.f)} <a href="${e.href}"${LANG(e)}>${esc(e.t)}</a><p><span class="${color(e.n)}">${esc(e.corto || e.what)}</span> · ${esc((e.donde || e.p).replace(/\.$/, ''))}</p></li>`).join(''),
   };
@@ -73,7 +75,7 @@ export function cyber() {
     <p class="log">${n ? `Registro ${String(n).padStart(2, '0')}` : 'Registro suelto'} · archivado <b>${o.ff ? `${mes3(o.ff)} ${o.ff.slice(0, 4)}` : o.anio}</b></p>
     <h3><a href="/obras/${o.id}">${esc(o.t)}</a></h3>
     <p class="meta"><span class="k ${color(o.n)}">${esc(o.prev && o.r === 'Antología' ? 'Seleccionado para antología' : REC[o.r] || o.r)}</span> · ${esc(o.cer)}${o.inst ? `, ${esc(o.inst)}` : ''}${sinLugar(o) ? '' : ` · ${esc(where(o))}`}</p>
-    ${o.frag ? `<blockquote class="frag">${esc(o.frag)}</blockquote>` : ''}
+    ${o.frag ? `<blockquote class="frag">${cita(o.frag)}</blockquote>` : ''}
     <div class="row">
       ${NOVELA.has(o.id) ? '<span class="tag">Reelaborado en la novela</span>' : ''}
       ${PARALELO.has(o.id) ? '<span class="tag">En un universo paralelo</span>' : ''}
@@ -90,7 +92,7 @@ export function cyber() {
     ciclo: rest.map((o) => item(o)).join(''),
     firma: firma.map((o) => item(o)).join(''),
     // Relato del ciclo que se abre en su página del visor
-    ahora: ((l) => `<span><b>Para empezar ahora:</b> <a href="${ruta(l.o.id)}">${esc(l.o.t)}</a></span> <a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener" aria-label="Leer ${esc(l.o.t)} (se abre en otra pestaña)">Leer ↗</a> <small>${dura(l)}</small>`)(una('ciclo-de-lavado')),
+    ahora: ((l) => `<span><b>Para empezar ahora:</b> <a href="${ruta(l.o.id)}">${esc(l.o.t)}</a></span> <a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener" aria-label="Leer ${esc(l.o.t)} (se abre en otra pestaña)">Leer ↗</a> <small>${dura(l)} · ${esc(l.fmt)}</small>`)(una('ciclo-de-lavado')),
     datos: `<dt>Relatos</dt><dd>${arc.length} en orden de lectura${rest.length ? ` y ${rest.length} más` : ''}</dd><dt>Novela</dt><dd>Sector de sólo lectura (en edición)</dd><dt>Premios</dt><dd>${all.filter((o) => /premio|puesto/i.test(o.r)).length} relatos premiados; el resto, finalistas o publicados</dd><dt>Países</dt><dd>${[...paisesDe(all)].join(', ')}</dd>`,
   };
 }
@@ -100,6 +102,8 @@ const GRUPO = (g) => (/libro|poemario|novela/i.test(g) ? 'Libro' : /cuento/i.tes
 const LEER = { 'hijos-de-algo': 'https://ri.uaemex.mx/bitstream/handle/20.500.11799/144659/Hijos%20de%20algo.pdf?sequence=1&isAllowed=y' };
 // Qué se abre al tocar «Leer». Lo que no se deduce de la dirección va en FORMATO (página: src/impresos.json o la nota de enlaces.tsv).
 const FORMATO = { 'el-que-volvio-del-continente': 'descarga gratuita', 'el-ojo-que-parpadea': 'descarga en PDF, 67 MB', antoce: 'PDF, p. 115', 'ruidos-molestos': 'PDF, p. 43', bye: 'PDF, desde la página del concurso', apagon: 'visor digital: cuento, p. 28; poemas, pp. 5 y 6', 'el-primer-borrador': 'visor digital, p. 5' };
+// En la ficha, cuando el rótulo de Leer en línea habla de dos obras juntas
+const PROPIO = { apagon: 'visor digital, p. 28', 'para-toda-ocasion-y-mejoria': 'visor digital, pp. 5 y 6' };
 const fmt = (o, u) => FORMATO[o.id] || (/calameo|heyzine|cochayuyo/.test(u) ? 'visor digital' : /\.pdf|dropbox|bitstream/.test(u) ? 'PDF' : /instagram/.test(u) ? 'Instagram' : 'página web');
 // Primero lo que se lee sin pasos intermedios; después visores y redes; al final, lo que hay que bajar.
 const PASO = (f) => (f === 'página web' ? 0 : /visor|Instagram/.test(f) ? 1 : 2);
@@ -137,8 +141,11 @@ const SALE = new Map(O.map((o) => {
 }));
 export function salida(o) {
   const l = una(SALE.get(o.id));
-  return { id: l.o.id, t: l.o.t, url: l.url, dato: [l.o.r, dura(l), l.fmt === 'página web' ? '' : l.fmt].filter(Boolean), que: ciclo(o) ? 'Un relato del ciclo' : QUE[l.o.g] };
+  return { id: l.o.id, t: l.o.t, url: l.url, dato: [l.o.r, dura(l), l.fmt === 'página web' ? '' : l.fmt].filter(Boolean), que: ((q) => (o.ut === 'obra' && o.g === l.o.g ? q.replace(/^Un /, 'Otro ') : q))(ciclo(o) ? 'Un relato del ciclo' : QUE[l.o.g]) };
 }
+
+// Lo que se abre con «Leer la obra» en la ficha de una obra que está en línea
+export const comoSeLee = (o) => (o.ut === 'obra' && o.url ? ((l) => [dura(l), l.fmt === 'página web' ? '' : (PROPIO[o.id] || l.fmt)].filter(Boolean))({ o, ...lectura(o) }) : []);
 
 /* ---------- Leer en línea ---------- */
 export function leer() {
@@ -146,8 +153,9 @@ export function leer() {
   const PUB = { 'hijos-de-algo': 'Editorial de la UAEMéx · repositorio institucional', 'inventario-de-lo-que-permanece': 'Sporting Club de les Lletres · edición completa', 'ciclo-de-lavado': '«Mundos de aquí y de allá» · Ghazal Editorial' };
   const rows = O.filter((o) => o.ut === 'obra' && o.url), by = new Map();
   for (const o of rows) {
-    if (!by.has(o.url)) by.set(o.url, { url: o.url, pub: PUB[o.id] || o.cer.replace(/ \(antología\)$/, ''), obras: [], grupos: new Set() });
-    const g = by.get(o.url); g.obras.push(o); g.grupos.add(GRUPO(o.g));
+    const visor = o.url.replace(/(#flipbook-[^/]+)\/\d+\/$/, '$1'); // dos obras del mismo número, cada una con su página, van juntas
+    if (!by.has(visor)) by.set(visor, { url: o.url, pub: PUB[o.id] || o.cer.replace(/ \(antología\)$/, ''), obras: [], grupos: new Set() });
+    const g = by.get(visor); g.obras.push(o); g.grupos.add(GRUPO(o.g));
   }
   for (const g of by.values()) { const l = lectura(g.obras[0]); g.leer = l.url; g.fmt = l.fmt; g.libro = g.grupos.has('Libro'); }
   const G = [...by.values()].sort((a, b) => a.libro - b.libro || PASO(a.fmt) - PASO(b.fmt) || ORDEN.indexOf(GRUPO(a.obras[0].g)) - ORDEN.indexOf(GRUPO(b.obras[0].g)) || (b.obras[0].ff || '').localeCompare(a.obras[0].ff || ''));
@@ -156,7 +164,7 @@ export function leer() {
     return `<li data-g="${[...g.grupos].join('|')}" data-n="${g.obras.length}">
       <p class="pub">${esc(g.pub)} · ${esc(o.pais)}</p>
       <ul class="ts">${g.obras.map((x) => `<li><a href="${ruta(x.id)}">${esc(x.t)}</a><small>${esc(x.g)}${MINUTOS[x.id] ? ` · ${MINUTOS[x.id]}\u00a0min` : ''}</small></li>`).join('')}</ul>
-      ${o.frag ? `<blockquote class="frag">${esc(o.frag).replace(/\n\n/g, '<span class="aire"></span>')}</blockquote>` : ''}
+      ${o.frag ? `<blockquote class="frag">${cita(o.frag).replace(/\n\n/g, '<span class="aire"></span>')}</blockquote>` : ''}
       <div class="row">
         <a class="btn" href="${esc(g.leer)}" target="_blank" rel="noopener">Leer ↗</a>
         <span class="key">${esc(g.fmt)}</span>

@@ -93,7 +93,7 @@ function render(){
   const on=L.querySelector('li.on');if(on)on.scrollIntoView({block:'nearest'});
 }
 function card(o){
-  return `<div class="card"><h3${o.lang?` lang="${o.lang}"`:''}>${esc(o.t)}</h3>${o.frag?`<blockquote class="frag"${o.lang?` lang="${o.lang}"`:''}>${esc(o.frag)}</blockquote>`:''}<p class="k ${NV(o.n)}">${esc(o.r)}${o.ff?` · ${MESC[+o.ff.slice(5,7)-1]} ${o.ff.slice(0,4)}`:o.anio?` · ${o.anio}`:''}</p><p>${esc(o.cer)}${o.inst?` · ${esc(o.inst)}`:''}${o.part?`. ${esc(o.part)}`:''}.</p>
+  return `<div class="card"><h3${o.lang?` lang="${o.lang}"`:''}>${esc(o.t)}</h3>${o.frag?`<blockquote class="frag"${o.lang?` lang="${o.lang}"`:''}>${esc(o.frag).replace(/\S*—\S*/g,'<span class="raya">$&</span>')}</blockquote>`:''}<p class="k ${NV(o.n)}">${esc(o.r)}${o.ff?` · ${MESC[+o.ff.slice(5,7)-1]} ${o.ff.slice(0,4)}`:o.anio?` · ${o.anio}`:''}</p><p>${esc(o.cer)}${o.inst?` · ${esc(o.inst)}`:''}${o.part?`. ${esc(o.part)}`:''}.</p>
   <p class="where">${esc(o.g)} · ${esc(where(o))}${o.cn?(['latencia','endoparasito'].includes(o.id)?' · Firmado como Cyber Náufrago':' · Ciclo Cyber Náufrago'):''}${o.ded?' · Ubicación deducida':''}</p>
   ${o.url?`<p><a href="${esc(o.url)}" target="_blank" rel="noopener">${ENLACES[o.ut]||'Ver enlace'} ↗</a></p>`:''}${o.cert?`<p><a href="${esc(o.cert)}" target="_blank" rel="noopener">Ver el certificado ↗</a></p>`:''}<p><a href="${({'hijos-de-algo':'/libros/hijos-de-algo','inventario-de-lo-que-permanece':'/libros/inventario-de-lo-que-permanece','sector-de-solo-lectura':'/libros/sector-de-solo-lectura','siete-dias-para-no-ser-lobizon':'/libros/siete-dias-para-no-ser-lobizon'})[o.id]||'/obras/'+o.id}"><b>Página de la obra →</b></a></p></div>`;
 }

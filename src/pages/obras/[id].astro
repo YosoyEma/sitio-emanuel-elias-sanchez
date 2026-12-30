@@ -6,7 +6,7 @@ import IMP from '../../impresos.json';
 import { DISPONIBLES, ENLACES, FECHAS, SITIO, consulta, color, donde, esLibro, fecha, ruta, sinLugar } from '../../lib/sitio.mjs';
 import { fino, junta } from '../../lib/texto.mjs';
 import { relacionadas, ciclo } from '../../lib/relacionadas.mjs';
-import { salida } from '../../lib/plantillas.mjs';
+import { cita, comoSeLee, salida } from '../../lib/plantillas.mjs';
 import { punto, W, H } from '../../lib/minimapa.mjs';
 
 // Los cuatro libros no tienen ficha acá: su dirección redirige a /libros/… desde vercel.json
@@ -16,6 +16,7 @@ export function getStaticPaths() {
 const { o } = Astro.props as any;
 const rel = relacionadas(o.id) as any[];
 const sig = salida(o);
+const lee = comoSeLee(o);
 const nivel = color(o.n);
 // Fragmentos extensos o versos largos: cuerpo menor, para no partir las líneas
 const largo = !!o.frag && (o.frag.length > 190 || (o.frag.includes('\n') && o.frag.split('\n').some((l: string) => l.length > 44)));
@@ -95,11 +96,12 @@ const css = `
       <p class="eyebrow">{o.g}{o.cn && <> · <a href="/cyber-naufrago">{ciclo(o) ? 'Ciclo Cyber Náufrago' : 'Firmado como Cyber Náufrago'}</a></>}</p>
       <h1 lang={lang}>{o.t}</h1>
       <p class="rec"><span class:list={["k", nivel]}>{o.r}</span> · {o.anio}</p>
-      {o.frag && <blockquote class:list={['frag', largo && 'largo']} lang={lang}>{o.frag}</blockquote>}
+      {o.frag && <blockquote class:list={['frag', largo && 'largo']} lang={lang} set:html={cita(o.frag)}></blockquote>}
       <div class="links">
         {o.url && <a class="btn" href={o.url} target="_blank" rel="noopener">{(ENLACES as any)[o.ut] || 'Ver enlace'} ↗</a>}
         {o.cert && <a class="btn ghost" href={o.cert} target="_blank" rel="noopener">Ver el certificado ↗</a>}
       </div>
+      {lee.length > 0 && <p class="resp">{junta(lee)}</p>}
       {o.ut === 'organizador' && <p class="resp">Resultado comunicado por el organizador. <a href="/notas#respaldo">Qué respalda cada dato</a></p>}
     </div>
     <aside>

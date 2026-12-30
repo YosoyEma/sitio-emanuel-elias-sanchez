@@ -30,6 +30,7 @@ button,input,select{font:inherit;color:inherit}
 .k{color:var(--acc);font-family:var(--mono);font-size:max(13px,.82em);letter-spacing:.04em}
 .n1{color:var(--n1)}.n2{color:var(--n2)}.n3{color:var(--n3)}
 .frag{margin:0;padding:2px 0 2px 16px;border-left:2px solid var(--acc);white-space:pre-line;font-style:italic;font-family:var(--serif);font-size:20px;line-height:1.5}
+.raya{white-space:nowrap}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:2px;background:var(--ink);color:var(--bg);text-decoration:none;font:13px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
 .links{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 0}
