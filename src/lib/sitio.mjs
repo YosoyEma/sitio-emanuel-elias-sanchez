@@ -33,4 +33,5 @@ export const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'ju
 // Color de cada nivel: n1 ámbar, n2 verde agua, n3 gris
 export const color = (nivel) => (nivel === 'Primer premio' ? 'n1' : nivel === 'Publicación' ? 'n3' : 'n2');
 export const donde = (o) => (o.lugar ? o.lugar + (o.lugar.includes(o.pais) ? '' : ', ' + o.pais) : o.pais === 'Sin dato' ? 'Lugar sin dato' : o.pais + ' (sin ciudad declarada)');
+export const sinLugar = (o) => !o.lugar && o.pais === 'Sin dato'; // no se sabe la sede: fuera del Mapa no se muestra la línea del lugar
 export const fecha = (f) => { const [a, m, d] = f.split('-').map(Number); return `${d} de ${MESES[m - 1]} de ${a}`; };

@@ -4,7 +4,7 @@ import O from '../obras.json';
 import REVISION from '../revision.json';
 import { fino } from './texto.mjs';
 import { FIRMA } from './relacionadas.mjs';
-import { NIVELES, GENEROS, ENLACES, MESES, color, donde, esLibro, fecha, ruta } from './sitio.mjs';
+import { NIVELES, GENEROS, ENLACES, MESES, color, donde, esLibro, fecha, ruta, sinLugar } from './sitio.mjs';
 
 export const esc = (s) => fino(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const LANG = (o) => (o.lang ? ` lang="${o.lang}"` : '');
@@ -28,8 +28,8 @@ export function inicio(picks) {
   const pais = new Map();
   for (const o of O) if (o.pais !== 'Sin dato') pais.set(o.pais, (pais.get(o.pais) || 0) + 1);
   return {
-    cifras: [[O.length, 'obras'], [paisesDe(O).size, 'países'], [cuenta((o) => o.n === 'Primer premio'), 'primeros premios'], [cuenta((o) => o.n !== 'Publicación'), 'premios, menciones y finales']]
-      .map(([b, s]) => `<li${s === 'primeros premios' ? ' class="n1"' : ''}><b>${b}</b><span>${s}</span></li>`).join(''),
+    cifras: [[O.length, 'obras'], [paisesDe(O).size, 'países'], [cuenta((o) => o.n !== 'Publicación'), 'premios, menciones y finales'], [cuenta((o) => o.n === 'Primer premio'), 'de ellos, primeros premios']]
+      .map(([b, s]) => `<li${s === 'de ellos, primeros premios' ? ' class="n1"' : ''}><b>${b}</b><span>${s}</span></li>`).join(''),
     paises: [...pais].sort((a, b) => b[1] - a[1]).map(([p, n]) => `<li>${esc(p)}<b>${n}</b></li>`).join(''),
     fragmentos: picks.map((id) => O.find((o) => o.id === id)).map((o) => `<article class="pick"><a href="/obras/${o.id}"><blockquote class="frag">${esc(o.frag)}</blockquote><h3>${esc(o.t)}</h3></a><p>${esc(o.r)} · ${esc(o.lugar || o.pais)}</p></article>`).join(''),
     // Las cuatro últimas de la página Novedades; si una obra salió dos veces, va lo más nuevo
@@ -72,7 +72,7 @@ export function cyber() {
   const item = (o, n) => `<li><span class="n" aria-hidden="true">${n ? String(n).padStart(2, '0') : '··'}</span><div>
     <p class="log">${n ? `Registro ${String(n).padStart(2, '0')}` : 'Registro suelto'} · archivado <b>${o.ff ? `${mes3(o.ff)} ${o.ff.slice(0, 4)}` : o.anio}</b></p>
     <h3><a href="/obras/${o.id}">${esc(o.t)}</a></h3>
-    <p class="meta"><span class="k ${color(o.n)}">${esc(o.prev && o.r === 'Antología' ? 'Seleccionado para antología' : REC[o.r] || o.r)}</span> · ${esc(o.cer)}${o.inst ? `, ${esc(o.inst)}` : ''} · ${esc(where(o))}</p>
+    <p class="meta"><span class="k ${color(o.n)}">${esc(o.prev && o.r === 'Antología' ? 'Seleccionado para antología' : REC[o.r] || o.r)}</span> · ${esc(o.cer)}${o.inst ? `, ${esc(o.inst)}` : ''}${sinLugar(o) ? '' : ` · ${esc(where(o))}`}</p>
     ${o.frag ? `<blockquote class="frag">${esc(o.frag)}</blockquote>` : ''}
     <div class="row">
       ${NOVELA.has(o.id) ? '<span class="tag">Reelaborado en la novela</span>' : ''}
@@ -96,31 +96,40 @@ export function cyber() {
 /* ---------- Leer en línea ---------- */
 export function leer() {
   const GRUPO = (g) => (/libro|poemario|novela/i.test(g) ? 'Libro' : /cuento/i.test(g) ? 'Cuento' : /poes/i.test(g) ? 'Poesía' : 'Formas breves');
-  const ORDEN = ['Libro', 'Cuento', 'Poesía', 'Formas breves'];
+  const ORDEN = ['Cuento', 'Poesía', 'Formas breves', 'Libro'];
   const LEER = { 'hijos-de-algo': 'https://ri.uaemex.mx/bitstream/handle/20.500.11799/144659/Hijos%20de%20algo.pdf?sequence=1&isAllowed=y' };
   const PUB = { 'hijos-de-algo': 'Editorial de la UAEMéx · repositorio institucional', 'inventario-de-lo-que-permanece': 'Sporting Club de les Lletres · edición completa', 'ciclo-de-lavado': '«Mundos de aquí y de allá» · Ghazal Editorial' };
-  const fmt = (u) => (/calameo|heyzine/.test(u) ? 'visor digital' : /\.pdf|dropbox|bitstream/.test(u) ? 'PDF' : 'página web');
+  // Qué se abre al tocar «Leer». Lo que no se deduce de la dirección va en FORMATO (página: src/impresos.json o la nota de enlaces.tsv).
+  const FORMATO = { 'el-que-volvio-del-continente': 'descarga gratuita', 'el-ojo-que-parpadea': 'descarga en PDF, 67 MB', antoce: 'PDF, p. 115', 'ruidos-molestos': 'PDF, p. 43', bye: 'PDF, desde la página del concurso', apagon: 'visor digital: cuento, p. 28; poemas, pp. 5 y 6', 'el-primer-borrador': 'visor digital, p. 5' };
+  const fmt = (o, u) => FORMATO[o.id] || (/calameo|heyzine|cochayuyo/.test(u) ? 'visor digital' : /\.pdf|dropbox|bitstream/.test(u) ? 'PDF' : /instagram/.test(u) ? 'Instagram' : 'página web');
+  // Primero lo que se lee sin pasos intermedios; después visores y redes; al final, lo que hay que bajar.
+  const PASO = (f) => (f === 'página web' ? 0 : /visor|Instagram/.test(f) ? 1 : 2);
+  // Minutos de lectura de los cuentos: palabras del original de Ema, a 200 por minuto, redondeado. Si falta, no se muestra nada.
+  const MINUTOS = { 'el-verde-que-quedo-ciego': 5, 'ciclo-de-lavado': 5, 'latencia': 6, 'memoria-muscular': 6, 'el-jardin-de-las-plantas-sin-nombre': 6, 'ruidos-molestos': 7, 'el-idioma-de-los-perros': 7, 'el-ojo-que-parpadea': 9, antoce: 12, apagon: 13, 'el-que-volvio-del-continente': 13 };
   const rows = O.filter((o) => o.ut === 'obra' && o.url), by = new Map();
   for (const o of rows) {
     if (!by.has(o.url)) by.set(o.url, { url: o.url, pub: PUB[o.id] || o.cer.replace(/ \(antología\)$/, ''), obras: [], grupos: new Set() });
     const g = by.get(o.url); g.obras.push(o); g.grupos.add(GRUPO(o.g));
   }
-  const G = [...by.values()].sort((a, b) => ORDEN.indexOf(GRUPO(a.obras[0].g)) - ORDEN.indexOf(GRUPO(b.obras[0].g)) || (b.obras[0].ff || '').localeCompare(a.obras[0].ff || ''));
-  return {
-    bajada: `${rows.length} obras que se pueden leer enteras en internet, en ${by.size} publicaciones de ${new Set(rows.map((o) => o.pais)).size} países: revistas, antologías y sitios donde salieron.`,
-    filtros: ['', ...ORDEN.filter((x) => G.some((g) => g.grupos.has(x)))].map((x) => `<button type="button" data-g="${x}" aria-pressed="${x === ''}">${x || 'Todo'}</button>`).join(''),
-    cuenta: `${G.length} ${G.length === 1 ? 'publicación' : 'publicaciones'} · ${rows.length} ${rows.length === 1 ? 'obra' : 'obras'}`,
-    lista: G.map((g) => {
-      const o = g.obras[0], url = LEER[o.id] || g.url;
-      return `<li data-g="${[...g.grupos].join('|')}" data-n="${g.obras.length}">
+  for (const g of by.values()) { g.leer = LEER[g.obras[0].id] || g.url; g.fmt = fmt(g.obras[0], g.leer); g.libro = g.grupos.has('Libro'); }
+  const G = [...by.values()].sort((a, b) => a.libro - b.libro || PASO(a.fmt) - PASO(b.fmt) || ORDEN.indexOf(GRUPO(a.obras[0].g)) - ORDEN.indexOf(GRUPO(b.obras[0].g)) || (b.obras[0].ff || '').localeCompare(a.obras[0].ff || ''));
+  const item = (g) => {
+    const o = g.obras[0];
+    return `<li data-g="${[...g.grupos].join('|')}" data-n="${g.obras.length}">
       <p class="pub">${esc(g.pub)} · ${esc(o.pais)}</p>
-      <ul class="ts">${g.obras.map((x) => `<li><a href="${ruta(x.id)}">${esc(x.t)}</a><small>${esc(x.g)}</small></li>`).join('')}</ul>
+      <ul class="ts">${g.obras.map((x) => `<li><a href="${ruta(x.id)}">${esc(x.t)}</a><small>${esc(x.g)}${MINUTOS[x.id] ? ` · ${MINUTOS[x.id]}\u00a0min` : ''}</small></li>`).join('')}</ul>
       ${o.frag ? `<blockquote class="frag">${esc(o.frag).replace(/\n\n/g, '<span class="aire"></span>')}</blockquote>` : ''}
       <div class="row">
-        <a class="btn" href="${esc(url)}" target="_blank" rel="noopener">Leer ↗</a>
-        <span class="key">${fmt(url)}</span>
+        <a class="btn" href="${esc(g.leer)}" target="_blank" rel="noopener">Leer ↗</a>
+        <span class="key">${esc(g.fmt)}</span>
       </div></li>`;
-    }).join(''),
+  };
+  return {
+    bajada: `${rows.length} obras que se pueden leer enteras en internet, en ${by.size} publicaciones de ${new Set(rows.map((o) => o.pais)).size} países. Primero, las que se abren directo; al final, los libros completos.`,
+    filtros: ['', ...ORDEN.filter((x) => G.some((g) => g.grupos.has(x)))].map((x) => `<button type="button" data-g="${x}" aria-pressed="${x === ''}">${x || 'Todo'}</button>`).join(''),
+    cuenta: `${G.length} ${G.length === 1 ? 'publicación' : 'publicaciones'} · ${rows.length} ${rows.length === 1 ? 'obra' : 'obras'}`,
+    lista: G.filter((g) => !g.libro).map(item).join(''),
+    libros: G.filter((g) => g.libro).map(item).join(''),
   };
 }
 
@@ -138,7 +147,7 @@ function eventos() {
   const verbo = (o) => (o.ft === 'seleccion' ? (o.r === 'Revista' ? 'Seleccionado para la revista' : 'Seleccionado para la antología') : o.n === 'Finalista' ? 'Finalista' : o.r);
   return O.filter((o) => o.ff).map((o) => ({
     f: o.ff, tipo: o.ft === 'seleccion' ? 'pub' : 'premio', big: esLibro(o.id) && o.n === 'Primer premio', t: o.t, n: o.n, lang: o.lang, what: verbo(o), corto: o.ft === 'seleccion' ? 'Seleccionado' : o.r, donde: o.cer,
-    p: `${o.cer}${o.inst && o.n !== 'Publicación' ? `, ${o.inst}` : ''} · ${o.lugar ? o.lugar + ', ' : ''}${o.pais === 'Sin dato' ? 'lugar sin dato' : o.pais}`, href: ruta(o.id), out: o.url, outl: ENLACES[o.ut] || 'Ver enlace',
+    p: `${o.cer}${o.inst && o.n !== 'Publicación' ? `, ${o.inst}` : ''}${sinLugar(o) ? '' : ` · ${o.lugar ? o.lugar + ', ' : ''}${o.pais}`}`, href: ruta(o.id), out: o.url, outl: ENLACES[o.ut] || 'Ver enlace',
   })).concat(EXTRA).sort((a, b) => b.f.localeCompare(a.f) || (!!b.big - !!a.big));
 }
 export function novedades() {

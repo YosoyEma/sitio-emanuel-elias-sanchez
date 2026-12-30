@@ -108,9 +108,9 @@ async def funciones(b, S):
         exige(await g.locator('#feed .ev').count() == q and abs(await g.evaluate('scrollY') - y) < 5, f'Novedades a {w}: al volver conserva filtro y lugar')
         await g.context.close()
 
-        g = await abre(b, S + '/leer', w); n = await g.locator('#list > li').count(); s = 0
-        await g.click('#bar button >> nth=1'); s = await g.locator('#list > li').count(); await g.click('#bar button >> nth=0')
-        exige(0 < s < n and await g.locator('#list > li').count() == n, f'Leer en línea a {w}: filtra y vuelve'); await g.context.close()
+        g = await abre(b, S + '/leer', w); n = await g.locator('.list > li').count(); s = 0
+        await g.click('#bar button >> nth=1'); s = await g.locator('.list > li').count(); oculto = not await g.locator('#libros').is_visible(); await g.click('#bar button >> nth=0')
+        exige(0 < s < n and oculto and await g.locator('#libros').is_visible() and await g.locator('.list > li').count() == n, f'Leer en línea a {w}: filtra y vuelve'); await g.context.close()
 
     g = await abre(b, S + '/obras/trenza-torcida'); await g.click('a[data-lb] >> nth=0'); await g.wait_for_timeout(300); exige(await g.locator('dialog.lb[open] img[src]').count() == 1, 'Ficha: abre el visor')
     await g.keyboard.press('Escape'); exige(await g.locator('dialog.lb[open]').count() == 0, 'Ficha: el visor cierra con Esc'); await g.context.close()

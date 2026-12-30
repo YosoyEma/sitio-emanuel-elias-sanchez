@@ -3,7 +3,7 @@
 import Base from '../../layouts/Base.astro';
 import O from '../../obras.json';
 import IMP from '../../impresos.json';
-import { ENLACES, FECHAS, SITIO, color, donde, esLibro, fecha, ruta } from '../../lib/sitio.mjs';
+import { ENLACES, FECHAS, SITIO, color, donde, esLibro, fecha, ruta, sinLugar } from '../../lib/sitio.mjs';
 import { fino, junta } from '../../lib/texto.mjs';
 import { relacionadas, ciclo } from '../../lib/relacionadas.mjs';
 import { punto, W, H } from '../../lib/minimapa.mjs';
@@ -21,7 +21,7 @@ const [px, py] = o.lat != null ? punto(o.lon, o.lat) : [0, 0];
 const lang = o.lang || undefined;
 const imps = (IMP as any[]).filter((b) => b.obras.some((x: any) => x.id === o.id)).map((imp) => ({ imp, impo: imp.obras.find((x: any) => x.id === o.id) }));
 const imp0 = imps[0]?.imp;
-const desc = `${o.t}, ${o.g.toLowerCase()} de Emanuel Elías Sánchez. ${o.r} · ${o.cer}${o.inst ? ', ' + o.inst : ''}. ${donde(o)}, ${o.anio}.`;
+const desc = `${o.t}, ${o.g.toLowerCase()} de Emanuel Elías Sánchez. ${o.r} · ${o.cer}${o.inst ? ', ' + o.inst : ''}. ${sinLugar(o) ? '' : `${donde(o)}, `}${o.anio}.`;
 const jsonld = {
   '@context': 'https://schema.org', '@type': 'CreativeWork', name: o.t, inLanguage: o.lang || 'es', genre: o.g,
   author: { '@type': 'Person', name: SITIO.autor }, dateCreated: String(o.anio),
@@ -99,7 +99,7 @@ const css = `
         {o.ff ? <><dt>{(FECHAS as any)[o.ft]}</dt><dd>{fecha(o.ff)}</dd></> : null}
         {o.part && <><dt>Participación</dt><dd>{o.part}</dd></>}
         {o.prev && <><dt>Publicación</dt><dd>{o.prev}</dd></>}
-        <dt>Lugar</dt><dd>{donde(o)}{o.ded && ' · ubicación deducida'}</dd>
+        {!sinLugar(o) && <><dt>Lugar</dt><dd>{donde(o)}{o.ded && ' · ubicación deducida'}</dd></>}
       </dl>
       {o.lat != null && <div class="map" role="img" aria-label={`Ubicación: ${donde(o)}`}>
         <img src="/mapa-chico.svg" alt="" width={W} height={H}>

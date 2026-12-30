@@ -13,6 +13,8 @@ const css = `
 .list{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
 @media(max-width:860px){.list{grid-template-columns:minmax(0,1fr)}}
 .list>li{padding:26px 0;border-top:1px solid var(--line);display:flex;flex-direction:column}
+.libros{margin-top:40px}
+.libros h2{font-size:clamp(23px,2.4vw,28px);margin:0}
 .pub{font-size:13px;letter-spacing:.04em;color:var(--mute);margin:0 0 8px}
 .ts{margin:0 0 10px;padding:0;list-style:none}
 .ts li{font-family:var(--serif);font-size:clamp(22px,2.6vw,28px);line-height:1.15;margin:0 0 4px}
@@ -42,5 +44,9 @@ const css = `
   <div class="bar" role="group" aria-label="Filtrar por género" id="bar" set:html={d.filtros}></div>
   <p class="count" id="count" aria-live="polite" set:html={d.cuenta}></p>
   <ul class="list" id="list" set:html={d.lista}></ul>
+  <section class="libros" id="libros" aria-labelledby="h-libros">
+    <h2 id="h-libros">Libros completos</h2>
+    <ul class="list" set:html={d.libros}></ul>
+  </section>
 </main>
 </Base>
