@@ -96,9 +96,10 @@ y la fila no entiende la diferencia.""")
 add("Custodio",N+"custodio.txt","""Un pasillo gris,
 nadie cuenta sus pasos,
 él. De pie. Solo.""")
-add("Aura",N+"aura.txt","""El nervio es más veloz, más verdadero
-que llega antes que toda la conciencia,
-la piel tensa su código severo,""")
+add("Aura",N+"aura.txt","""El cuerpo hace su mapa en el aliento,
+el cuerpo habla en su propia escritura,
+el futuro colapsa en su fractura
+sin dar al pensamiento ni un momento.""")
 add("Te lo digo con las manos",N+"te_lo_digo_con_las_manos.txt","""Vos dejaste la taza en el aire.
 No sonreíste todavía.
 Me hiciste repetirlo,
