@@ -36,6 +36,14 @@ section.block h2{font-size:clamp(23px,2.4vw,28px);margin-bottom:18px}
 .two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px}
 @media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
 .read p{margin:0 0 12px;max-width:52ch}
+.otros-l ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,170px));gap:28px}
+.otros-l a{display:block;text-decoration:none}.otros-l a:hover b{text-decoration:underline}
+.otros-l img{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;display:block;border-radius:3px}
+.otros-l b{display:block;font-family:var(--serif);font-size:18px;font-weight:500;line-height:1.2;margin-top:10px}
+.otros-l span{display:block;font-size:13px;color:var(--mute);margin-top:4px}
+@media(max-width:600px){.otros-l ul{gap:14px}.otros-l b{font-size:16px}
+.bk .cov{max-width:none;min-height:236px;display:flex;gap:14px;align-items:flex-start}.bk .cov>img{width:150px;height:auto}.bk .cov .flip,.bk .cov .tapa{width:150px;flex:none}.bk .cov .flip .hint{display:none}.bk .cov .thumbs{flex-direction:column;margin:0}.bk .cov .thumbs button{flex:none;width:88px}.bk .cov .thumbs button img{width:48px}.bk .cov .note{margin:0}
+.bk{gap:22px}}
 `;
 ---
 <Base {...Astro.props} css={css} jsonld={jsonld} ogImage={`/compartir/${id}.jpg`}><slot /></Base>

@@ -1,0 +1,11 @@
+---
+// Los demás libros, al pie de la página de cada uno
+import { LIBROS, ruta } from '../lib/sitio.mjs';
+const { id } = Astro.props;
+---
+<section class="block otros-l" aria-labelledby="h-otros-l">
+  <h2 id="h-otros-l">Otros libros</h2>
+  <ul>{LIBROS.filter((l: any) => l.id !== id).map((l: any) => (
+    <li><a href={ruta(l.id)}><img src={l.tapa} alt="" width={l.medidas?.[0]} height={l.medidas?.[1]} loading="lazy"><b>{l.t}</b></a><span>{l.ficha.genre}{l.ficha.isbn ? '' : ' · en\u00a0edición'}</span></li>))}
+  </ul>
+</section>

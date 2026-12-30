@@ -1,6 +1,7 @@
 ---
 import { fragmento } from '../../lib/plantillas.mjs';
 import Libro from '../../layouts/Libro.astro';
+import OtrosLibros from '../../components/OtrosLibros.astro';
 ---
 <Libro
   title="Inventario de lo que permanece · Emanuel Elías Sánchez"
@@ -15,7 +16,8 @@ import Libro from '../../layouts/Libro.astro';
       <p class="eyebrow">Poemario · literatura experimental · 2026</p>
       <h1>Inventario de lo que permanece</h1>
       <p class="rec"><span class="k">1.er premio</span> · XV Premio de Literatura Experimental, Sporting Club Russafa – Carlos Moreno Mínguez (València, España).</p>
-      <blockquote class="syn">«Esta obra ha obtenido el primer premio en el XV CERTAMEN DE LITERATURA EXPERIMENTAL, convocado por el Sporting Club Russafa Carlos Moreno Mínguez, y fallado en la ciudad de València (España), en la primavera de 2026.»<small style="display:block;font-size:13px;color:var(--mute);margin-top:6px">De la contratapa</small></blockquote>
+      <blockquote class="epi">«Este libro redacta un duelo con el mismo lenguaje que usa una inmobiliaria para tasar una casa vacía.»<small>Del prólogo</small></blockquote>
+      <p class="syn">Sesenta y cinco poemas forman el expediente de demolición de una casa: el inventario de los muebles, el corte de los servicios, el retiro de los residuos y el derribo, hora por hora. Cada objeto se describe con medidas y fórmulas. Lo que el sistema no puede tasar queda anotado como error.</p>
       <div class="links">
         <a class="btn" href="/lecturas/inventario-de-lo-que-permanece.pdf" target="_blank" rel="noopener">Leer el libro (PDF) ↗</a>
         <a class="btn ghost" href="https://www.todostuslibros.com/libros/inventario-de-lo-que-permanece_978-84-09-89142-9" target="_blank" rel="noopener">Ficha del libro ↗</a>
@@ -42,6 +44,7 @@ import Libro from '../../layouts/Libro.astro';
       <p><a href="/lecturas/inventario-de-lo-que-permanece.pdf" target="_blank" rel="noopener">Leer el PDF completo ↗</a> · 4,6 MB</p>
     </div>
   </section>
+  <OtrosLibros id="inventario-de-lo-que-permanece" />
   <p style="margin:34px 0 0;font-size:15px"><a href="/libros">← Volver a Publicaciones</a></p>
 </main>
 </Libro>

@@ -1,6 +1,7 @@
 ---
 import { fragmento } from '../../lib/plantillas.mjs';
 import Libro from '../../layouts/Libro.astro';
+import OtrosLibros from '../../components/OtrosLibros.astro';
 ---
 <Libro
   title="Sector de sólo lectura · Emanuel Elías Sánchez"
@@ -39,6 +40,7 @@ import Libro from '../../layouts/Libro.astro';
       <p><a href="/obras/despertar">Despertar</a> · <a href="/obras/nueva-venecia">Nueva Venecia</a> · <a href="/obras/arqueologia-recursiva">Arqueología Recursiva</a> · <a href="/obras/lo-que-no-puedo-borrar">Lo que no puedo borrar</a></p>
     </div>
   </section>
+  <OtrosLibros id="sector-de-solo-lectura" />
   <p style="margin:34px 0 0;font-size:15px"><a href="/libros">← Volver a Publicaciones</a></p>
 </main>
 </Libro>
