@@ -3,12 +3,12 @@ import { SITIO } from '../lib/sitio.mjs';
 import Base from '../layouts/Base.astro';
 const css = `
 .sec{border-top:1px solid var(--line);padding:32px 0 8px;margin-top:32px}
-.sec>h2{font-size:clamp(23px,2.4vw,28px);margin:0 0 10px}
+.sec>h2{font-size:var(--t5);margin:0 0 10px}
 .sec>p{max-width:62ch;color:var(--mute);margin:0 0 18px}
 .bio{border:1px solid var(--line);background:var(--panel);padding:18px 20px;margin:0 0 14px;max-width:760px}
 .bio header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:8px}
-.bio h3{margin:0;font:13px/1 var(--mono);text-transform:uppercase;letter-spacing:.05em}
-.bio .wc{font:13px/1 var(--mono);color:var(--mute)}
+.bio h3{margin:0;font:var(--t1)/1 var(--mono);text-transform:uppercase;letter-spacing:.05em}
+.bio .wc{font:var(--t1)/1 var(--mono);color:var(--mute)}
 .bio .cp{margin-left:auto;min-height:36px;padding:0 14px}
 .bio p{margin:0;max-width:66ch}
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px;max-width:900px}
@@ -20,10 +20,10 @@ const css = `
 @media(max-width:760px){.gal.g4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}.gal.g4 .v{order:-1}.gal.g4 .v .fr{aspect-ratio:3/4}}
 .gal .fr{border:1px solid var(--line);background:var(--panel);padding:8px;aspect-ratio:1;display:flex;align-items:center;justify-content:center}
 .gal img{max-width:100%;max-height:100%;display:block}
-.gal figcaption{font-size:14px;line-height:1.5;color:var(--mute);margin-top:8px}
+.gal figcaption{font-size:var(--t2);line-height:1.5;color:var(--mute);margin-top:8px}
 .gal figcaption a{color:var(--ink)}
 .ct{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 18px;max-width:62ch}
-.ct dt{font:13px/1.9 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+.ct dt{font:var(--t1)/1.9 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
 .ct dd{margin:0;overflow-wrap:anywhere}
 `;
 ---

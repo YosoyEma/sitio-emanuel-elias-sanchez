@@ -6,20 +6,20 @@ const d = notas();
 const css = `
 .doc{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:48px;margin-top:36px;border-top:1px solid var(--line);padding-top:32px}
 @media(max-width:860px){.doc{grid-template-columns:minmax(0,1fr);gap:8px}.toc{display:none}}
-.toc{position:sticky;top:24px;align-self:start;font-size:14px}
+.toc{position:sticky;top:24px;align-self:start;font-size:var(--t2)}
 .toc ol{list-style:none;margin:0;padding:0}
 .toc li{padding:5px 0;border-bottom:1px solid var(--line)}
 .toc a{text-decoration:none;color:var(--mute)}.toc a:hover{color:var(--ink)}
 .body section{padding:0 0 34px}
-.body h2{font-size:clamp(23px,2.4vw,28px);margin:0 0 12px}
+.body h2{font-size:var(--t5);margin:0 0 12px}
 .body p,.body li{max-width:64ch}
 .body ul{padding-left:20px}.body li{margin:0 0 6px}
 .nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:18px 0 6px;max-width:720px}
 @media(max-width:600px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .nums div{border-top:2px solid var(--line);padding-top:8px}
-.nums b{display:block;font-family:var(--serif);font-size:34px;line-height:1}
-.nums span{font-size:13px;color:var(--mute)}
-.def{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;margin:14px 0;max-width:680px;font-size:15px}
+.nums b{display:block;font-family:var(--serif);font-size:var(--t6);line-height:1}
+.nums span{font-size:var(--t1);color:var(--mute)}
+.def{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;margin:14px 0;max-width:680px;font-size:var(--t2)}
 .def dt{font-weight:600}.def dd{margin:0}
 .def dd span{color:var(--mute)}
 `;

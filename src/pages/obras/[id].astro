@@ -54,8 +54,8 @@ const jsonld = {
 const css = `
 .ob{padding:30px 0 40px}
 .ob .t{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px}
-.ob h1{font-size:28px;line-height:1.2;letter-spacing:-.01em}
-.ob .t p{margin:0;font-size:17px;color:var(--mute)}
+.ob h1{font-size:var(--t5);line-height:1.2;letter-spacing:-.01em}
+.ob .t p{margin:0;font-size:var(--t3);color:var(--mute)}
 .fr{margin:0;padding:56px 0 60px;font-family:var(--serif);font-size:clamp(var(--min),calc(var(--max)/12.8*1vw),calc(var(--max)*1px));line-height:1.2;letter-spacing:-.02em;text-wrap:pretty}
 .fr p{margin:0;max-width:23em}
 .fr p+p{margin-top:.28em}
@@ -65,21 +65,21 @@ const css = `
 .fr.h p:nth-child(2){padding-left:2.1em}
 .fr.h p:nth-child(3){padding-left:3.9em}
 .ob .links{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin:0 0 20px}
-.ob .links p{margin:0;font-size:15px;color:var(--mute)}
-.ob .dat,.ob .syn{margin:0;max-width:62ch;font-size:17px;color:var(--mute);text-wrap:pretty}
+.ob .links p{margin:0;font-size:var(--t2);color:var(--mute)}
+.ob .dat,.ob .syn{margin:0;max-width:62ch;font-size:var(--t3);color:var(--mute);text-wrap:pretty}
 .ob .dat a{white-space:nowrap}
 .ob .dat+.dat{margin-top:10px}
 .ob .syn{margin:0 0 20px;color:var(--ink)}
-@media(max-width:700px){.ob{padding:22px 0 30px}.ob h1{font-size:24px}.ob .t p{font-size:16px}.fr{padding:32px 0 36px}.fr.h{padding:44px 0 50px;line-height:1.35}.fr.h p:nth-child(2){padding-left:1.4em}.fr.h p:nth-child(3){padding-left:2.4em}}
-.back{display:inline-block;font-size:15px;padding:4px 0}
+@media(max-width:700px){.ob{padding:22px 0 30px}.ob h1{font-size:var(--t5)}.ob .t p{font-size:var(--t3)}.fr{padding:32px 0 36px}.fr.h{padding:44px 0 50px;line-height:1.35}.fr.h p:nth-child(2){padding-left:1.4em}.fr.h p:nth-child(3){padding-left:2.4em}}
+.back{display:inline-block;font-size:var(--t2);padding:4px 0}
 .rel{padding:34px 0 0;border-top:1px solid var(--line);margin-top:40px}
-.rel h2{font-size:clamp(23px,2.4vw,28px);margin-bottom:16px}
+.rel h2{font-size:var(--t5);margin-bottom:16px}
 .rel ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 @media(max-width:860px){.rel ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .rel a{text-decoration:none;display:block}
-.rel b{font-family:var(--serif);font-size:19px;font-weight:500;display:block}
+.rel b{font-family:var(--serif);font-size:var(--t4);font-weight:500;display:block}
 .rel a:hover b{text-decoration:underline}
-.rel span{font-size:13px;color:var(--mute)}
+.rel span{font-size:var(--t1);color:var(--mute)}
 .imp{background:var(--c);color:var(--ct);border-image:conic-gradient(var(--c) 0 0) fill 0//0 100vw;padding:44px 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px 44px;align-items:end}
 .imp a{color:inherit}
 .imp :focus-visible{outline-color:var(--ct)}
@@ -87,19 +87,20 @@ const css = `
 .imp-c a,.pgs a{display:block}
 .imp-c img{width:230px;height:auto;display:block}
 .imp-c .ct img{width:150px}
-.imp h2{font-size:clamp(25px,3.2vw,40px);max-width:18em;overflow-wrap:anywhere}
-.imp-m{margin:8px 0 0;font-size:17px;max-width:52ch}
+.imp h2{font-size:var(--t6);max-width:18em;overflow-wrap:anywhere}
+.imp-m{margin:8px 0 0;font-size:var(--t3);max-width:52ch}
 .pgs{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:14px}
 .pgs img{height:150px;width:auto;display:block;background:#fff}
-.pgs span{display:block;font-size:14px;margin-top:6px}
+.pgs span{display:block;font-size:var(--t2);margin-top:6px}
 @media(max-width:980px){.imp-c img{width:170px}.imp-c .ct img{width:112px}}
-@media(max-width:700px){.imp{padding:28px 0;gap:20px;grid-template-columns:112px minmax(0,1fr);align-items:start}.imp-c img,.imp-c .ct img{width:112px}.imp-c{flex-direction:column;gap:10px;align-items:flex-start}.imp-m{font-size:15px}.pgs{margin-top:16px}.pgs img{height:120px}}
-@media(max-width:360px){.imp h2{font-size:21px;hyphens:auto}}
+@media(max-width:700px){.imp{padding:28px 0;gap:20px;grid-template-columns:112px minmax(0,1fr);align-items:start}.imp-c img,.imp-c .ct img{width:112px}.imp-c{flex-direction:column;gap:10px;align-items:flex-start}.imp-m{font-size:var(--t2)}.pgs{margin-top:16px}.pgs img{height:120px}}
+@media(max-width:700px){.imp h2{font-size:var(--t5)}}
+@media(max-width:360px){.imp h2{font-size:var(--t4);hyphens:auto}}
 @media print{.imp{--c:#fff!important;--ct:#000!important}}
 .sal{border-top:1px solid var(--line);padding-top:26px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px 48px}
-.sal h2{font-size:clamp(23px,2.4vw,28px);margin:0 0 10px}
-.sal .st{margin:0;font-family:var(--serif);font-size:21px;line-height:1.3}
-.sal .sd{margin:4px 0 16px;font-size:14px;color:var(--mute)}
+.sal h2{font-size:var(--t5);margin:0 0 10px}
+.sal .st{margin:0;font-family:var(--serif);font-size:var(--t4);line-height:1.3}
+.sal .sd{margin:4px 0 16px;font-size:var(--t2);color:var(--mute)}
 .sal .sa{margin:0 0 10px;max-width:44ch}
 @media(max-width:860px){.sal{grid-template-columns:minmax(0,1fr)}}
 .imp+.sal{border-top:0;padding-top:36px}
@@ -108,12 +109,12 @@ const css = `
 .lb::backdrop{background:rgba(8,12,13,.94)}
 .lb-f{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:56px 64px 52px}
 .lb img{max-width:100%;max-height:100%;object-fit:contain;display:block;background:#fff;box-shadow:0 6px 40px rgba(0,0,0,.5)}
-.lb button{position:absolute;background:rgba(15,21,23,.85);color:var(--ink);border:1px solid var(--line);font:500 15px/1 var(--mono);cursor:pointer;padding:12px 14px;border-radius:2px}
+.lb button{position:absolute;background:rgba(15,21,23,.85);color:var(--ink);border:1px solid var(--line);font:500 var(--t2)/1 var(--mono);cursor:pointer;padding:12px 14px;border-radius:2px}
 .lb button:hover,.lb button:focus-visible{border-color:var(--acc);color:var(--acc)}
 .lb .x{top:12px;right:12px}
 .lb .pv{left:12px;top:50%;transform:translateY(-50%)}
 .lb .nx{right:12px;top:50%;transform:translateY(-50%)}
-.lb .cap{position:absolute;left:0;right:0;bottom:14px;text-align:center;font:13px/1.4 var(--mono);color:var(--mute)}
+.lb .cap{position:absolute;left:0;right:0;bottom:14px;text-align:center;font:var(--t1)/1.4 var(--mono);color:var(--mute)}
 @media(max-width:600px){.lb-f{padding:52px 8px 64px}.lb .pv,.lb .nx{top:auto;bottom:8px;transform:none}.lb .cap{bottom:22px}}`;
 ---
 <Base title={`${o.t} · Emanuel Elías Sánchez`} description={desc} path={`/obras/${o.id}`} css={css} jsonld={jsonld} scripts={['/js/ficha.js']}>

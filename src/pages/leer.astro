@@ -4,22 +4,22 @@ import Base from '../layouts/Base.astro';
 const d = leer();
 const css = `
 .ix{border-top:1px solid var(--line);margin-top:32px;padding-top:22px;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 14px}
-.ix h2{font-size:28px;margin:0 0 14px}
-.ix .nota{margin:0 0 14px;font-size:15px;color:var(--mute)}
+.ix h2{font-size:var(--t5);margin:0 0 14px}
+.ix .nota{margin:0 0 14px;font-size:var(--t2);color:var(--mute)}
 .list{list-style:none;margin:0;padding:0;width:100%}
 .list>li{display:grid;grid-template-columns:76px minmax(0,4fr) minmax(0,5fr) 112px;gap:0 28px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
 .list img{width:76px;height:108px;object-fit:contain;object-position:left center;display:block}
 .list .sin .q{grid-column:2}
-.list h3{font-size:23px;line-height:1.15}
+.list h3{font-size:var(--t4);line-height:1.15}
 .list h3 a{color:inherit;text-decoration:none}.list h3 a:hover{text-decoration:underline}
-.list .q p{margin:5px 0 0;font-size:14px;line-height:1.45;color:var(--mute)}
-.list blockquote{margin:0;font:italic 17px/1.45 var(--serif);text-wrap:pretty}
+.list .q p{margin:5px 0 0;font-size:var(--t2);line-height:1.45;color:var(--mute)}
+.list blockquote{margin:0;font:italic var(--t3)/1.45 var(--serif);text-wrap:pretty}
 .list blockquote>span{display:block}
 .list .v>span{padding-left:1em;text-indent:-1em}
 .list .d{text-align:right}
-.list .d b{display:block;font-weight:500;font-size:15px;line-height:1;margin-bottom:9px}
+.list .d b{display:block;font-weight:500;font-size:var(--t2);line-height:1;margin-bottom:9px}
 .list .btn{padding:0 14px}
-@media(max-width:860px){.ix h2{font-size:24px}.list>li{grid-template-columns:54px minmax(0,1fr) auto;gap:0 14px;padding:12px 0}.list img{width:54px;height:78px}.list blockquote{display:none}.list h3{font-size:19px}.list .q p{font-size:13px}.list .btn{padding:0 11px}}
+@media(max-width:860px){.ix h2{font-size:var(--t5)}.list>li{grid-template-columns:54px minmax(0,1fr) auto;gap:0 14px;padding:12px 0}.list img{width:54px;height:78px}.list blockquote{display:none}.list h3{font-size:var(--t4)}.list .q p{font-size:var(--t1)}.list .btn{padding:0 11px}}
 `;
 ---
 <Base
