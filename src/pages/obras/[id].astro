@@ -3,7 +3,7 @@
 import Base from '../../layouts/Base.astro';
 import O from '../../obras.json';
 import IMP from '../../impresos.json';
-import { DISPONIBLES, ENLACES, FECHAS, SITIO, consulta, color, donde, esLibro, fecha, ruta, sinLugar } from '../../lib/sitio.mjs';
+import { DISPONIBLES, ENLACES, FECHAS, MANUSCRITOS, SITIO, consulta, color, donde, esLibro, fecha, ruta, sinLugar } from '../../lib/sitio.mjs';
 import { fino, junta } from '../../lib/texto.mjs';
 import { relacionadas, ciclo } from '../../lib/relacionadas.mjs';
 import { cita, comoSeLee, salida } from '../../lib/plantillas.mjs';
@@ -17,6 +17,7 @@ const { o } = Astro.props as any;
 const rel = relacionadas(o.id) as any[];
 const sig = salida(o);
 const lee = comoSeLee(o);
+const man = (MANUSCRITOS as any)[o.id];
 const nivel = color(o.n);
 // Fragmentos extensos o versos largos: cuerpo menor, para no partir las líneas
 const largo = !!o.frag && (o.frag.length > 190 || (o.frag.includes('\n') && o.frag.split('\n').some((l: string) => l.length > 44)));
@@ -37,6 +38,7 @@ const css = `
 .ob .rec{font-size:18px;margin:0 0 26px}
 .ob .frag{font-size:clamp(21px,2.4vw,28px);line-height:1.42;max-width:34em;text-wrap:pretty}
 .ob .frag.largo{font-size:clamp(19px,1.9vw,22px)}
+.ob .syn{margin:26px 0 0;max-width:60ch}
 .ob .links{margin-top:24px}
 .ob .resp{margin:14px 0 0;font-size:14px;color:var(--mute)}
 .facts{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 16px;font-size:15px;border-top:1px solid var(--line);padding-top:16px}
@@ -97,6 +99,7 @@ const css = `
       <h1 lang={lang}>{o.t}</h1>
       <p class="rec"><span class:list={["k", nivel]}>{o.r}</span> · {o.anio}</p>
       {o.frag && <blockquote class:list={['frag', largo && 'largo']} lang={lang} set:html={cita(o.frag)}></blockquote>}
+      {man && <p class="syn">{man.sinopsis}</p>}
       <div class="links">
         {o.url && <a class="btn" href={o.url} target="_blank" rel="noopener">{(ENLACES as any)[o.ut] || 'Ver enlace'} ↗</a>}
         {o.cert && <a class="btn ghost" href={o.cert} target="_blank" rel="noopener">Ver el certificado ↗</a>}
@@ -111,6 +114,7 @@ const css = `
         {o.ff ? <><dt>{(FECHAS as any)[o.ft]}</dt><dd>{fecha(o.ff)}</dd></> : null}
         {o.part && <><dt>Participación</dt><dd>{o.part}</dd></>}
         {o.prev && <><dt>Publicación</dt><dd>{o.prev}</dd></>}
+        {man && <><dt>Extensión</dt><dd>{man.extension}</dd></>}
         {DISPONIBLES.has(o.id) && <><dt>Edición</dt><dd>Disponible para publicación · <a href={consulta(o.t)}>escribir al autor</a></dd></>}
         {!sinLugar(o) && <><dt>Lugar</dt><dd>{donde(o)}{o.ded && ' · ubicación deducida'}</dd></>}
       </dl>
