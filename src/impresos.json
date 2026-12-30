@@ -66,7 +66,7 @@
   "tapa": "/impresos/poemas-en-espera.jpg",
   "mini": "/impresos/poemas-en-espera-mini.jpg",
   "link": {
-   "href": "https://puertablanca.com.ar/libros/",
+   "href": "https://puertablanca.com.ar/",
    "label": "PuertaBlanca"
   },
   "contra": "/impresos/poemas-en-espera-contratapa.jpg",
@@ -116,7 +116,7 @@
   "tapa": "/impresos/rumbos-de-papel.jpg",
   "mini": "/impresos/rumbos-de-papel-mini.jpg",
   "link": {
-   "href": "https://puertablanca.com.ar/libros/",
+   "href": "https://puertablanca.com.ar/",
    "label": "PuertaBlanca"
   },
   "contra": "/impresos/rumbos-de-papel-contratapa.jpg",
@@ -156,7 +156,7 @@
   "tapa": "/impresos/las-horas-del-alba.jpg",
   "mini": "/impresos/las-horas-del-alba-mini.jpg",
   "link": {
-   "href": "https://lahoradelcuento.ar/antologias/",
+   "href": "https://lahoradelcuento.ar/",
    "label": "La Hora del Cuento"
   },
   "contra": "/impresos/las-horas-del-alba-contratapa.jpg",

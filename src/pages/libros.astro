@@ -8,6 +8,9 @@ import { fino, junta } from '../lib/texto.mjs';
 const T = Object.fromEntries((O as any[]).map((o) => [o.id, o.t]));
 const otros = (O as any[]).filter((o) => o.sec === 'Libros' && !esLibro(o.id));
 const ANT = (IMP as any[]).filter((b) => b.tipo !== 'revista');
+// Cuántas antologías muestran páginas en su ficha, en letras hasta doce («ellos»: los libros)
+const fotos = ANT.filter((b) => b.obras.some((x: any) => x.imgs.length)).length;
+const enFotos = ['', 'uno', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez', 'once', 'doce'][fotos] || fotos;
 const REV = (IMP as any[]).filter((b) => b.tipo === 'revista');
 const css = `
 .books{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
@@ -77,7 +80,7 @@ h2[id]{scroll-margin-top:28px}
   </section>)}
   <section class="ant" aria-labelledby="h-ant">
     <h2 id="h-ant">En antologías</h2>
-    <p>Libros colectivos que incluyen textos de Emanuel. Cada tapa lleva a la ficha de la obra; en ocho de ellos, con las páginas fotografiadas.</p>
+    <p>Libros colectivos que incluyen textos de Emanuel. Cada tapa lleva a la ficha de la obra; en {enFotos} de ellos, con las páginas fotografiadas.</p>
     <ul>{ANT.map((b) => (
       <li>
         <a href={`/obras/${b.obras[0].id}`}><img src={b.mini} alt={`Tapa de ${b.t}`} loading="lazy" width="360" height="520"></a>
