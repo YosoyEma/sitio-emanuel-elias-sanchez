@@ -26,6 +26,11 @@ button,input,select{font:inherit;color:inherit}
 .nav .marca{width:200px}.nav .autor{color:var(--mute)}
 
 .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+/* Cabecera de las páginas de lista: título chico y bajada al lado */
+.cab{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:12px 56px;align-items:end;padding:36px 0 4px}
+.cab h1{font-size:40px;line-height:1.05}
+.cab .lead{font-size:18px;line-height:1.5;margin:0;max-width:60ch}
+@media(max-width:860px){.cab{grid-template-columns:minmax(0,1fr);padding-top:26px}.cab h1{font-size:34px}}
 .eyebrow{font:13px/1.4 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--mute);margin:0 0 10px}
 .k{color:var(--acc);font-family:var(--mono);font-size:max(13px,.82em);letter-spacing:.04em}
 .n1{color:var(--n1)}.n2{color:var(--n2)}.n3{color:var(--n3)}

@@ -3,9 +3,6 @@ import { novedades } from '../lib/plantillas.mjs';
 import Base from '../layouts/Base.astro';
 const d = novedades();
 const css = `
-.hero{padding:48px 0 8px;max-width:760px}
-.hero h1{font-size:clamp(42px,6vw,72px);margin:4px 0 18px;line-height:.98}
-.hero .lead{font-size:clamp(18px,2vw,20px);margin:0;max-width:58ch}
 .bar{display:flex;flex-wrap:wrap;gap:8px;margin:30px 0 8px;padding-top:18px;border-top:1px solid var(--line)}
 .bar button{font:13px/1 var(--mono);letter-spacing:.04em;border:1px solid var(--line);background:transparent;color:var(--ink);padding:6px 12px;border-radius:2px;cursor:pointer}
 .bar button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -62,9 +59,11 @@ const css = `
   css={css}
 >
 <main class="wrap" id="main" tabindex="-1">
-  <header class="hero">
-    <p class="eyebrow">Premios, selecciones y libros</p>
-    <h1>Novedades</h1>
+  <header class="cab">
+    <div>
+      <p class="eyebrow">Premios, selecciones y libros</p>
+      <h1>Novedades</h1>
+    </div>
     <p class="lead" id="lead" set:html={d.bajada}></p>
   </header>
   <div class="bar" role="group" aria-label="Filtrar novedades" id="bar" set:html={d.filtros}></div>

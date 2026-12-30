@@ -30,7 +30,7 @@ Sitio estático hecho con Astro 7. Publicado en https://errordelectura.com (Verc
 - `src/lib/plantillas.mjs`: arma, al construir el sitio, todo lo que sale de la base (Inicio, Autor, Notas, Mapa, Leer en línea, Novedades, Cyber Náufrago y los fragmentos de los libros). Las salidas de libros que no están en la base se cargan a mano en `EXTRA`. Las páginas se leen enteras aunque no corra ningún script.
 - `public/js/`: los scripts, que solo suman interacción. `motion.js` (movimientos, menú, cartel «Nuevo» durante 14 días) va en todas las páginas; `mapa.js`, `novedades.js`, `leer.js`, `prensa.js`, `ficha.js` y `cubierta.js`, cada uno en la suya; `comun.js` tiene `esc`, que escapa el texto que el Mapa y las tapas insertan como HTML.
 - `src/pages/*.astro`: cada página, con su texto a la vista. Los textos se corrigen ahí. `src/layouts/Base.astro` es el molde común y `Libro.astro`, el de los cuatro libros. `src/components/OtrosLibros.astro` es el pie de esas cuatro páginas.
-- `src/lib/`: `relacionadas.mjs` (obras relacionadas de cada ficha), `color.mjs` (texto claro u oscuro sobre la franja de cada publicación), `minimapa.mjs` (mapa chico de `/mapa-chico.svg`; ya no lo usa ninguna página) y `texto.mjs` (espacios que no se cortan).
+- `src/lib/`: `relacionadas.mjs` (obras relacionadas de cada ficha), `color.mjs` (texto claro u oscuro sobre la franja de cada publicación) y `texto.mjs` (espacios que no se cortan).
 - `src/layouts/Base.astro`: cabecera, menú, pie y datos para buscadores, comunes a todas las páginas.
 - `public/`: estilos (`estilo.css`), fotos, tapas, certificados, contornos del mapa.
 - `public/documentos/`: la semblanza en PDF que se descarga desde Prensa. Se rehace con cada versión nueva, sin el Anexo ni las convocatorias periódicas.

@@ -4,9 +4,6 @@ import { notas } from '../lib/plantillas.mjs';
 import Base from '../layouts/Base.astro';
 const d = notas();
 const css = `
-.hero{padding:48px 0 8px;max-width:760px}
-.hero h1{font-size:clamp(42px,6vw,72px);margin:4px 0 18px;line-height:.98}
-.hero .lead{font-size:clamp(18px,2vw,20px);margin:0;max-width:60ch}
 .doc{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:48px;margin-top:36px;border-top:1px solid var(--line);padding-top:32px}
 @media(max-width:860px){.doc{grid-template-columns:minmax(0,1fr);gap:8px}.toc{display:none}}
 .toc{position:sticky;top:24px;align-self:start;font-size:14px}
@@ -34,9 +31,11 @@ const css = `
   css={css}
 >
 <main class="wrap" id="main" tabindex="-1">
-  <header class="hero">
-    <p class="eyebrow">Metodología y créditos</p>
-    <h1>Notas</h1>
+  <header class="cab">
+    <div>
+      <p class="eyebrow">Metodología y créditos</p>
+      <h1>Notas</h1>
+    </div>
     <p class="lead">Cómo se armó este sitio: de dónde sale cada dato, qué lo respalda y qué hacer cuando un dato falta.</p>
   </header>
 

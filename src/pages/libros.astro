@@ -22,9 +22,6 @@ const css = `
 .book h3{font-size:20px}
 .book p{margin:0;font-size:14px;color:var(--mute)}
 a.book:hover h3{text-decoration:underline}
-.hero{padding:48px 0 8px;max-width:760px}
-.hero h1{font-size:clamp(42px,6vw,72px);margin:4px 0 18px;line-height:.98}
-.hero .lead{font-size:clamp(18px,2vw,20px);margin:0;max-width:60ch}
 section.block{padding:36px 0 0}
 section.block h2{font-size:clamp(22px,2.6vw,28px);margin:0 0 18px}
 .otros{border-top:1px solid var(--line);margin-top:40px;padding-top:28px}
@@ -37,7 +34,7 @@ section.block h2{font-size:clamp(22px,2.6vw,28px);margin:0 0 18px}
 h2[id]{scroll-margin-top:28px}
 .ant{border-top:1px solid var(--line);margin-top:44px;padding-top:32px}
 .ant.franja{border-top:0;padding-bottom:44px}
-.idx{list-style:none;margin:26px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 26px;font:13px/1.4 var(--mono);letter-spacing:.04em}
+.idx{grid-column:1/-1;list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 26px;font:13px/1.4 var(--mono);letter-spacing:.04em}
 .idx a{display:inline-block;padding:10px 0;text-decoration:none;border-bottom:1px solid var(--line)}.idx a:hover{border-color:var(--ink)}.idx b{font-weight:400;color:var(--mute);margin-left:8px}
 .ant h2{font-size:clamp(22px,2.6vw,28px);margin:0 0 10px}
 .ant>p{margin:0 0 20px;color:var(--mute);max-width:62ch}
@@ -56,9 +53,11 @@ h2[id]{scroll-margin-top:28px}
 ---
 <Base title="Publicaciones · Emanuel Elías Sánchez" description="Publicaciones de Emanuel Elías Sánchez: sus libros, las antologías que incluyen sus textos y las revistas que publicaron sus cuentos y poemas." path="/libros" css={css}>
 <main class="wrap" id="main" tabindex="-1">
-  <header class="hero">
-    <p class="eyebrow">Libros, antologías y revistas</p>
-    <h1>Publicaciones</h1>
+  <header class="cab">
+    <div>
+      <p class="eyebrow">Libros, antologías y revistas</p>
+      <h1>Publicaciones</h1>
+    </div>
     <p class="lead">Dos libros publicados en 2026, dos novelas premiadas que están en edición, y los cuentos y poemas que salieron en antologías y revistas.</p>
     <ul class="idx" aria-label="En esta página">
       <li><a href="#h-pub">Libros <b>{LIBROS.length}</b></a></li>
