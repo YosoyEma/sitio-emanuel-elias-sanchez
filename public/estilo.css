@@ -80,7 +80,10 @@ dt{font-family:var(--mono);font-size:var(--t1);letter-spacing:.04em;text-transfo
 .frag::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--barra);transform-origin:top;animation:grow .9s cubic-bezier(.2,.7,.2,1) .15s both}
 /* La barra crece, y el cursor de Cyber Náufrago titila, cuando su bloque entra en pantalla */
 .rv:not(.rv-in) .frag::before,.rv:not(.rv-in) .cur::after{animation-play-state:paused}
-@media print{.rv,.log{opacity:1!important;transform:none!important;transition:none!important;animation:none!important;clip-path:none!important}.frag::before{animation:none!important}.prog,.where,.rail{display:none!important}}
+@media print{.rv,.log{opacity:1!important;transform:none!important;transition:none!important;animation:none!important;clip-path:none!important}.frag::before{animation:none!important}.prog,.where,.rail,.regla{display:none!important}}
+/* El corte: la pieza de la E está casi en su lugar y se corre. Nunca se ve entera: la línea del corte está desde el principio */
+.primera .nav .marca .corte{animation:corte .48s .35s both}
+@keyframes corte{0%,42%{transform:translateX(-9px);fill:currentColor;animation-timing-function:cubic-bezier(.2,.7,.2,1)}}
 @keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 .nav ul a{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .25s ease,color .2s}
 .nav ul a:hover{text-decoration:none;background-size:100% 1px}

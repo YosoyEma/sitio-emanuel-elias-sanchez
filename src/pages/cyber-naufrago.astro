@@ -41,6 +41,15 @@ body.noche{--bg:#070B0A;--ink:#CFE7DF;--mute:#7FA89C;--line:#1F2E2A;--panel:#0E1
 @keyframes blink{50%{opacity:0}}
 .arc .meta .n1,#nov-rec{color:var(--n1)}.arc .meta .n2{color:var(--n2)}.arc .meta .n3{color:var(--n3)}
 .nov .state{font:var(--t1)/1.4 var(--mono);letter-spacing:.05em;text-transform:uppercase;border:1px solid var(--acc);color:var(--acc);display:inline-block;padding:6px 10px;margin:0 0 14px}
+/* El nivel (nivel.js): regla de agua con una marca por registro. Solo transform y opacity */
+.regla{position:fixed;right:0;top:14vh;bottom:14vh;width:20px;pointer-events:none;opacity:0;transition:opacity .24s}
+.regla.ve{opacity:1}
+.regla .esc{position:absolute;inset:0;border-right:1px solid var(--soft)}
+.regla i{position:absolute;right:0;width:7px;height:1px;background:var(--soft)}
+.regla .agua{position:absolute;right:0;top:0;bottom:0;width:3px;background:var(--acc);transform-origin:bottom;transform:scaleY(0)}
+.regla .sup{position:absolute;inset:0;border-top:1px solid var(--acc);will-change:transform}
+.regla b{position:absolute;right:4px;bottom:100%;font:var(--t1)/1.5 var(--mono);color:var(--acc)}
+@media(min-width:1000px){.regla{right:20px;width:34px}.regla i{width:12px}.regla .agua{width:5px}.regla b{right:9px}}
 .hero h1{font-family:var(--mono);font-weight:400;letter-spacing:-.04em}
 .ahora{margin:22px 0 0;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;font-size:var(--t3)}.ahora b{font-weight:500}.ahora small{font-size:var(--t2);color:var(--mute)}
 .hero .lead{border-left:2px solid var(--acc);padding-left:16px}
@@ -52,6 +61,7 @@ body.noche{--bg:#070B0A;--ink:#CFE7DF;--mute:#7FA89C;--line:#1F2E2A;--panel:#0E1
   description="Ciclo de ciencia ficción de Emanuel Elías Sánchez en una Buenos Aires anegada: diez relatos en orden de lectura y una novela."
   path="/cyber-naufrago"
   bodyClass="noche"
+  scripts={["/js/nivel.js"]}
   css={css}
 >
 <main class="wrap" id="main" tabindex="-1">

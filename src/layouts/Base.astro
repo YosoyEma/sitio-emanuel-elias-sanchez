@@ -71,6 +71,8 @@ const ld = jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [];
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 {[serif, titulos, cursiva, mono].map((f) => <link rel="preload" href={f} as="font" type="font/woff2" crossorigin>)}
+{/* Marca la primera página de la visita, antes de dibujar, para que el corte del logo se vea una sola vez */}
+<script is:inline src="/js/visita.js"></script>
 <link rel="stylesheet" href="/estilo.css">
 {css && <style is:inline set:html={css}></style>}
 {ld.map((o) => <script type="application/ld+json" is:inline set:html={JSON.stringify(o)}></script>)}

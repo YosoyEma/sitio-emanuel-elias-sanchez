@@ -101,7 +101,7 @@ function card(o){
   <p class="where">${esc(o.g)} · ${esc(where(o))}${o.cn?(['latencia','endoparasito'].includes(o.id)?' · Firmado como Cyber Náufrago':' · Ciclo Cyber Náufrago'):''}${o.ded?' · Ubicación deducida':''}</p>
   ${o.url?`<p><a href="${esc(o.url)}" target="_blank" rel="noopener">${ENLACES[o.ut]||'Ver enlace'} ↗</a></p>`:''}${o.cert?`<p><a href="${esc(o.cert)}" target="_blank" rel="noopener">Ver el certificado ↗</a></p>`:''}<p><a href="${({'hijos-de-algo':'/libros/hijos-de-algo','inventario-de-lo-que-permanece':'/libros/inventario-de-lo-que-permanece','sector-de-solo-lectura':'/libros/sector-de-solo-lectura','siete-dias-para-no-ser-lobizon':'/libros/siete-dias-para-no-ser-lobizon'})[o.id]||'/obras/'+o.id}"><b>Página de la obra →</b></a></p></div>`;
 }
-function fly(p){if(VIEW==='plano'){flatTo(p);return}if(!G)return;G.pointOfView(p?{lat:p.lat,lng:p.lng,altitude:p.m&&p.m.length>1?Math.min(1.1,Math.max(.22,($('#globe').clientHeight/2)*Math.PI/180/Math.tan(25*Math.PI/180)*ancho(p.m)/260)):1.1}:{lat:3,lng:-38,altitude:1.95},1200)}
+function fly(p){if(VIEW==='plano'){flatTo(p);return}if(!G)return;G.pointOfView(p?{lat:p.lat,lng:p.lng,altitude:p.m&&p.m.length>1?Math.min(1.1,Math.max(.22,($('#globe').clientHeight/2)*Math.PI/180/Math.tan(25*Math.PI/180)*ancho(p.m)/260)):1.1}:{lat:3,lng:-38,altitude:1.95},matchMedia('(prefers-reduced-motion:reduce)').matches?0:1200)}
 function select(id){
   S.sel=S.sel===id?'':id;lleva=true;
   const o=O.find(x=>x.id===S.sel);
@@ -193,7 +193,7 @@ function setView(v){
   VIEW=v;try{localStorage.setItem('mapa-vista',v)}catch(e){}
   $('#globe').hidden=v!=='globo';$('#flat').hidden=v!=='plano';$('#stage').classList.toggle('plano',v==='plano');
   document.querySelectorAll('#view button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
-  if(v==='globo'){if(!G)initGlobe();else{const el=$('#globe');G.width(el.clientWidth).height(el.clientHeight)}}
+  if(v==='globo'){if(!G)initGlobe();else{G.resumeAnimation();const el=$('#globe');G.width(el.clientWidth).height(el.clientHeight)}}
   render();
 }
 function tint(){const m=G.globeMaterial();m.color.set('#000');if(m.emissive)m.emissive.set(css('--globe'));m.shininess=0}
@@ -224,6 +224,8 @@ function initGlobe(){
   /* Al acercar o alejar, los grupos se arman de nuevo */
   let tz=0;G.onZoom(()=>{if(tz)return;tz=setTimeout(()=>{tz=0;if(Math.abs(G.pointOfView().altitude/altG-1)>.08)pintaGlobo()},140)});
   fly(null);
+  /* Si el globo no se ve (la lista en pantalla o el mapa plano elegido), deja de dibujarse; sigue apenas antes de volver a verse */
+  new IntersectionObserver(es=>{es.at(-1).isIntersecting?G.resumeAnimation():G.pauseAnimation()},{rootMargin:'200px'}).observe(el);
 }
 
 /* Pone los controles según el estado */

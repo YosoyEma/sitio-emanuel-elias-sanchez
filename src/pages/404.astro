@@ -1,6 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
+import Marca from '../components/Marca.astro';
 const css = `.nf{padding:72px 0 96px;max-width:640px}
+.nf .marca{width:132px;margin:0 0 32px}
+.nf .corte{animation:corte .48s .35s both}
+.primera .nav .marca .corte{animation:none}
 .nf h1{font-size:var(--t7);margin:4px 0 18px;line-height:1}
 .nf .lead{font-size:var(--t4);margin:0 0 28px}
 .nf ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
@@ -10,6 +14,7 @@ const css = `.nf{padding:72px 0 96px;max-width:640px}
 <Base title="Página no encontrada · Emanuel Elías Sánchez" description="La dirección no existe en el sitio de Emanuel Elías Sánchez." path="/404" css={css}>
 <main class="wrap" id="main" tabindex="-1">
   <div class="nf">
+  <Marca letra oculto />
   <p class="eyebrow">Error 404</p>
   <h1>Esta página no existe</h1>
   <p class="lead">Puede que la dirección esté mal escrita o que haya cambiado.</p>
