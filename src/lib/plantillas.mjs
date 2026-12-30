@@ -26,13 +26,14 @@ export const fragmento = (id) => {
 };
 
 /* ---------- Inicio ---------- */
-export function inicio() {
+export function inicio(picks) {
   const pais = new Map();
   for (const o of O) if (o.pais !== 'Sin dato') pais.set(o.pais, (pais.get(o.pais) || 0) + 1);
   return {
     cifras: [[O.length, 'obras'], [paisesDe(O).size, 'países'], [cuenta((o) => o.n !== 'Publicación'), 'premios, menciones y finales'], [cuenta((o) => o.n === 'Primer premio'), 'de ellos, primeros premios']]
       .map(([b, s]) => `<li${s === 'de ellos, primeros premios' ? ' class="n1"' : ''}><b>${b}</b><span>${s}</span></li>`).join(''),
     paises: [...pais].sort((a, b) => b[1] - a[1]).map(([p, n]) => `<li><a href="/mapa?pais=${encodeURIComponent(p)}">${esc(p)} <b>${n}</b></a></li>`).join(''),
+    fragmentos: picks.map((id) => O.find((o) => o.id === id)).map((o) => `<article class="pick"><a href="/obras/${o.id}"><blockquote class="frag">${cita(o.frag).replace(/\n\n/g, '<span class="aire"></span>')}</blockquote><h3>${esc(o.t)}</h3></a><p>${esc(o.r)} · ${esc(o.lugar || o.pais)}${o.ut === 'obra' ? ' · se\u00a0lee en\u00a0línea' : ''}</p></article>`).join(''),
     // Las cuatro últimas de la página Novedades; si una obra salió dos veces, va lo más nuevo
     novedades: eventos().filter((e, i, E) => !e.mes && E.findIndex((x) => x.href === e.href) === i).slice(0, 4).map((e) => `<li class="${color(e.n)}"><time datetime="${e.f}">${+e.f.slice(8)} ${mes3(e.f)} ${e.f.slice(0, 4)}</time> ${nuevo(e.f)} <a href="${e.href}"${LANG(e)}>${esc(e.t)}</a><p><span class="${color(e.n)}">${esc(e.corto || e.what)}</span> · ${esc((e.donde || e.p).replace(/\.$/, ''))}</p></li>`).join(''),
   };
@@ -120,17 +121,10 @@ const QUE = { Cuento: 'Un cuento', 'Poesía': 'Un poema', Microrrelato: 'Un micr
 const dura = (l) => (l.min ? `${l.min}\u00a0min` : LIBROS.find((b) => b.id === l.o.id)?.ficha.numberOfPages ? `${LIBROS.find((b) => b.id === l.o.id).ficha.numberOfPages}\u00a0páginas` : '');
 
 /* ---------- Inicio: «Empezá por acá» ---------- */
-// Dos textos para leer enteros, con su fragmento en grande y el botón; debajo, tres fragmentos más chicos (los elige index.astro)
-const cuerpo = (o) => o.frag.split(/\n+/).map((l) => `<span${/\n/.test(o.frag) && !/\n\n/.test(o.frag) ? ' class="v"' : ''}>${cita(l)}</span>`).join('');
-export const empeza = (ids) => ids.map(una).map((l) => `<li><blockquote><a href="${ruta(l.o.id)}">${cuerpo(l.o)}</a></blockquote>
+export const empeza = (ids) => ids.map(una).map((l) => `<li><p class="q">${[QUE[l.o.g] || l.o.g, dura(l), l.fmt === 'página web' ? '' : esc(l.fmt)].filter(Boolean).join(' · ')}</p>
   <h3><a href="${ruta(l.o.id)}">${esc(l.o.t)}</a></h3>
-  <p>${[QUE[l.o.g] || l.o.g, dura(l), l.fmt === 'página web' ? '' : esc(l.fmt)].filter(Boolean).join(', ')}. <span class="${color(l.o.n)}">${esc(l.o.r)}</span>, ${esc(l.o.lugar || l.o.pais)}</p>
+  <p class="r"><span class="${color(l.o.n)}">${esc(l.o.r)}</span> · ${esc(l.o.lugar || l.o.pais)}</p>
   <a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener" aria-label="Leer ${esc(l.o.t)} (se abre en otra pestaña)">Leer ↗</a></li>`).join('');
-export const fragmentos = (ids) => ids.map((id) => O.find((o) => o.id === id)).map((o) => `<li><blockquote><a href="${ruta(o.id)}">${cuerpo(o)}</a></blockquote>
-  <h3><a href="${ruta(o.id)}">${esc(o.t)}</a></h3>
-  <p>${QUE[o.g] || o.g}. <span class="${color(o.n)}">${esc(o.r)}</span>, ${esc(o.lugar || o.pais)}${o.ut === 'obra' ? '. Se\u00a0lee en\u00a0línea' : ''}</p></li>`).join('');
-// El libro de la primera pantalla: qué se abre y cuánto tiene
-export const abre = (id) => { const l = una(id); return { url: l.url, como: [dura(l), l.fmt].filter(Boolean).join(', ') }; };
 
 /* ---------- Fichas: qué leer completo ---------- */
 // Textos que se abren directo, en una página web. En las fichas del ciclo, un relato del ciclo. Se reparten entre las fichas en el orden de la base.
