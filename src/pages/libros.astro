@@ -61,7 +61,7 @@ h2[id]{scroll-margin-top:28px}
       <p class="eyebrow">Libros, antologías y revistas</p>
       <h1>Publicaciones</h1>
     </div>
-    <p class="lead">Dos libros publicados en 2026, dos novelas premiadas que están en edición, y los cuentos y poemas que salieron en antologías y revistas.</p>
+    <p class="lead">Dos libros publicados en 2026, dos novelas premiadas que están en edición, y los cuentos, los poemas y el ensayo que salieron en antologías y revistas.</p>
     <ul class="idx" aria-label="En esta página">
       <li><a href="#h-pub">Libros <b>{LIBROS.length}</b></a></li>
       {otros.length > 0 && <li><a href="#h-otros">Otros manuscritos <b>{otros.length}</b></a></li>}
@@ -91,7 +91,7 @@ h2[id]{scroll-margin-top:28px}
   </section>
   <section class="ant franja" aria-labelledby="h-rev">
     <h2 id="h-rev">En revistas</h2>
-    <p>Números con cuentos y poemas del autor. Cada tapa lleva a la ficha de la obra, con el enlace a la revista.</p>
+    <p>Números con cuentos, poemas y un ensayo del autor. Cada tapa lleva a la ficha de la obra, con el enlace a la revista.</p>
     <ul class="rev">{REV.map((b) => (
       <li>
         <a href={`/obras/${b.obras[0].id}`}><img src={b.mini} alt={`Tapa de ${b.t}`} loading="lazy" width="360" height="504"></a>

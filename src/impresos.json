@@ -533,6 +533,24 @@
   "contraMini": "/impresos/narra-karcelona-contratapa-mini.webp"
  },
  {
+  "id": "fluctuaciones-1",
+  "color": "#05122D",
+  "tipo": "revista",
+  "t": "Fluctuaciones n.º 1",
+  "sub": "Revista de ciencias sociales y humanidades",
+  "ed": "Barranquilla, Colombia",
+  "extra": "2026 · Publicación continua",
+  "obras": [
+   {
+    "id": "programar-medir-competir",
+    "pags": "",
+    "imgs": []
+   }
+  ],
+  "tapa": "/impresos/fluctuaciones-1.jpg",
+  "mini": "/impresos/fluctuaciones-1-mini.webp"
+ },
+ {
   "id": "explorando-3",
   "color": "#A49886",
   "tipo": "revista",
