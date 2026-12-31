@@ -1,11 +1,11 @@
 """Pruebas en navegador del sitio armado. Se corren antes de publicar un cambio de código o de diseño.
 
   npm run build
-  python3 tools/pruebas/pruebas.py                  funcionamiento, sin JavaScript, anchos, accesibilidad y saltos
+  python3 tools/pruebas/pruebas.py                  funcionamiento, sin JavaScript, anchos, accesibilidad, saltos y velocidad
   python3 tools/pruebas/pruebas.py --contra main    además compara cada página con otra versión, en texto y en imagen
 
 Requiere tools/requirements.txt. No prueba enlaces a otros sitios, ni teléfonos reales, ni el sitio publicado."""
-import argparse, asyncio, http.server, io, json, os, pathlib, re, shutil, subprocess, sys, tempfile, threading
+import argparse, asyncio, brotli, functools, http.server, io, json, os, pathlib, re, shutil, subprocess, sys, tempfile, threading
 from PIL import Image, ImageChops
 from playwright.async_api import async_playwright
 
@@ -16,14 +16,20 @@ def exige(ok, que):
     print(('  ✓ ' if ok else '  ✗ ') + que)
     if not ok: fallas.append(que)
 
+@functools.lru_cache(None)
+def comprimido(q, _): return brotli.compress(pathlib.Path(q).read_bytes(), quality=3)  # el mismo peso que entrega Vercel
 def servidor(raiz, vercel):
-    """Sirve una carpeta como lo hace Vercel: sin .html, con redirecciones y encabezados de vercel.json."""
+    """Sirve una carpeta como lo hace Vercel: sin .html, comprimida, con redirecciones y encabezados de vercel.json."""
     class S(http.server.SimpleHTTPRequestHandler):
         def do_GET(s):
             c = s.path.split('?')[0]
             for r in vercel.get('redirects', []):
                 if 'has' not in r and r['source'] == c:
                     s.send_response(308); s.send_header('Location', r['destination']); s.end_headers(); return
+            q = s.translate_path(s.path)
+            if os.path.isdir(q): q = os.path.join(q, 'index.html')
+            if os.path.isfile(q) and re.search(r'\.(html|css|js|json|svg|xml)$', q) and os.path.getsize(q) > 1024 and 'br' in s.headers.get('Accept-Encoding', ''):
+                b = comprimido(q, os.path.getmtime(q)); s.send_response(200); s.send_header('Content-Type', s.guess_type(q)); s.send_header('Content-Encoding', 'br'); s.send_header('Content-Length', str(len(b))); s.end_headers(); s.wfile.write(b); return
             super().do_GET()
         def translate_path(s, c):
             q = super().translate_path(c)
@@ -111,6 +117,19 @@ async def funciones(b, S):
         g = await abre(b, S + '/leer', w); n = await g.locator('.list > li').count(); m = await g.eval_on_selector_all('.ix:first-of-type .d b', 'e => e.map(x => parseInt(x.textContent))')
         exige(n > 0 and n == await g.locator('.list .btn:visible').count() and len(m) > 0 and m == sorted(m), f'Leer en línea a {w}: {n} obras con su botón y los cuentos por minutos'); await g.context.close()
 
+    c = await b.new_context(viewport={'width': 390, 'height': 480}, is_mobile=True, has_touch=True); g = await abre(b, S + '/mapa?vista=plano', ctx=c); await g.wait_for_selector('#sellos .st')
+    await g.fill('#fq', 'perros'); await g.click('#fver'); await g.wait_for_timeout(300); y = (await g.locator('#list').bounding_box())['y']; exige(0 <= y + 1 < 300, 'Mapa del celular: «Ver la obra» lleva a la lista')
+    await g.evaluate('scrollTo(0,0)'); await g.set_viewport_size({'width': 390, 'height': 844}); r = await g.locator('#flat').bounding_box(); x, y = r['x'] + r['width'] / 2, r['y'] + r['height'] / 2; s = await c.new_cdp_session(g)
+    async def dedos(*pasos):
+        for i, p in enumerate(pasos): await s.send('Input.dispatchTouchEvent', {'type': 'touchStart' if i == 0 else 'touchMove', 'touchPoints': [{'x': a, 'y': q, 'id': n} for n, (a, q) in enumerate(p)]}); await g.wait_for_timeout(20)
+        await s.send('Input.dispatchTouchEvent', {'type': 'touchEnd', 'touchPoints': []}); await g.wait_for_timeout(600)
+    caja = "document.querySelector('#flat svg').getAttribute('viewBox')"; v = await g.evaluate(caja)
+    await dedos(*[[(x - 40 - i * 7, y), (x + 40 + i * 7, y)] for i in range(10)]); v2 = await g.evaluate(caja); exige(v2 != v and await g.evaluate('scrollY') == 0, 'Mapa plano: con dos dedos se acerca')
+    await dedos(*[[(x - 60, y - 60 + i * 6), (x + 60, y - 60 + i * 6)] for i in range(10)]); exige(await g.evaluate(caja) != v2 and await g.evaluate('scrollY') == 0, 'Mapa plano: con dos dedos se mueve')
+    await dedos(*[[(x, y + 90 - i * 20)] for i in range(11)]); exige(await g.evaluate('scrollY') > 100, 'Mapa plano: con un dedo baja la página'); await c.close()
+    g = await abre(b, S + '/mapa?vista=plano'); await g.wait_for_selector('#sellos .st'); await g.locator('#flat').hover(); v = await g.evaluate(caja); await g.mouse.wheel(0, 200); await g.wait_for_timeout(300); exige(await g.evaluate('scrollY') > 100 and await g.evaluate(caja) == v, 'Mapa plano: la rueda baja la página')
+    await g.evaluate('scrollTo(0,0)'); await g.locator('#flat').hover(); await g.keyboard.down('Control'); await g.mouse.wheel(0, -200); await g.keyboard.up('Control'); await g.wait_for_timeout(300); exige(await g.evaluate(caja) != v, 'Mapa plano: Ctrl y la rueda lo acercan'); await g.context.close()
+    g = await abre(b, S + '/novedades', 390); await g.click('#bar button >> nth=1'); exige('Premios y finales: ' in await g.inner_text('#aviso'), 'Novedades: avisa al lector de pantalla cuántas quedan'); await g.context.close()
     g = await abre(b, S + '/obras/trenza-torcida'); await g.click('a[data-lb] >> nth=0'); await g.wait_for_timeout(300); exige(await g.locator('dialog.lb[open] img[src]').count() == 1, 'Ficha: abre el visor')
     await g.keyboard.press('Escape'); exige(await g.locator('dialog.lb[open]').count() == 0, 'Ficha: el visor cierra con Esc'); await g.context.close()
     g = await abre(b, S + '/libros', 390); await g.click('.ant .ob a >> nth=0'); await g.wait_for_selector('a[data-lb]'); u = g.url; await g.click('a[data-lb] >> nth=0'); await g.go_back(); await g.wait_for_timeout(300)
@@ -138,6 +157,9 @@ async def funciones(b, S):
 
 async def sin_scripts(b, S):
     print('\nSi falla la carga')
+    for corta in ('**/obras.json', '**/assets/mapa.*'):
+        g = await abre(b, S + '/mapa', 390, corta=corta); await g.wait_for_timeout(900)
+        exige(await g.locator('#falla:visible').count() == 1 and await g.locator('.filters:visible, #stage:visible').count() == 0 and await g.locator('#list a.f').count() > 100, f'Mapa sin {corta[3:]}: avisa y deja la lista'); await g.context.close()
     for u in PRINCIPALES[:9]:
         r = []
         for js, corta in ((True, None), (True, '**/obras.json'), (False, None)):
@@ -168,12 +190,34 @@ async def accesibilidad(b, S):
             if u == 'mapa': v = [x for x in v if not x.startswith('target-size')]
             if v: mal.append(f"/{u} a {w}: {', '.join(v)}")
     exige(not mal, f'{len(PRINCIPALES)} páginas sin errores ' + '; '.join(mal)); mal = []
-    for u in PRINCIPALES[:-1]:
-        g = await b.new_page(viewport={'width': 412, 'height': 823})
+    for u, w in [(u, w) for u in PRINCIPALES[:-1] for w in (412, 1280)]:
+        g = await b.new_page(viewport={'width': w, 'height': 823})
         await g.add_init_script("window.CLS=0;new PerformanceObserver(l=>l.getEntries().forEach(e=>CLS+=e.value)).observe({type:'layout-shift',buffered:true})")
         await g.goto(f'{S}/{u}'); await g.wait_for_timeout(1500); x = await g.evaluate('CLS'); await g.close()
-        if x > .1: mal.append(f'/{u} ({x:.2f})')
-    exige(not mal, 'ninguna página se corre al cargar en el celular ' + ', '.join(mal))
+        if x > .1: mal.append(f'/{u} a {w} ({x:.2f})')
+    exige(not mal, 'ninguna página se corre al cargar ' + ', '.join(mal))
+
+# Presupuesto de velocidad (Ema, 30/12/2026). Primera visita a 390 px, con mala señal: 1,6 Mb/s, 300 ms de ida y vuelta, procesador 6 veces más lento
+PESO, PESO_DE = 300, {'leer': 550, 'libros': 550, 'mapa': 775}   # KB
+PRINCIPAL, MENU = 2.5, 1.5                                       # segundos
+MARGEN = .3                                                      # el servidor de pruebas no usa HTTP/2, como Vercel, y el menú responde algo después
+async def velocidad(b, S):
+    print('\nVelocidad, con mala señal'); mal = []; lento = []
+    async def carga(u):
+        c = await b.new_context(viewport={'width': 390, 'height': 844}, device_scale_factor=3, is_mobile=True, has_touch=True); g = await c.new_page(); s = await c.new_cdp_session(g); kb = [0]
+        s.on('Network.loadingFinished', lambda e: kb.__setitem__(0, kb[0] + e['encodedDataLength'] / 1024))
+        await s.send('Network.enable'); await s.send('Network.emulateNetworkConditions', {'offline': False, 'latency': 300, 'downloadThroughput': 200000, 'uploadThroughput': 93750, 'connectionType': 'cellular3g'}); await s.send('Emulation.setCPUThrottlingRate', {'rate': 6})
+        await g.add_init_script("window.LCP=0;window.MENU=0;new PerformanceObserver(l=>l.getEntries().forEach(e=>LCP=e.startTime)).observe({type:'largest-contentful-paint',buffered:true});{const a=EventTarget.prototype.addEventListener;EventTarget.prototype.addEventListener=function(t,...r){if(t==='click'&&this.classList?.contains('nav-t'))MENU||=performance.now();return a.call(this,t,...r)}}")
+        await g.goto(f'{S}/{u}', timeout=90000); await g.wait_for_timeout(2500); r = [kb[0], *(x / 1000 for x in await g.evaluate('[LCP, MENU]'))]; await c.close(); return r
+    for u in PRINCIPALES:
+        r = await carga(u); tope = PESO_DE.get(u, PESO)
+        if r[1] > PRINCIPAL or r[2] > MENU + MARGEN: r = [sorted(x)[1] for x in zip(r, await carga(u), await carga(u))]  # los tiempos varían: decide la del medio de tres
+        print(f'    /{u}: {r[0]:.0f} KB de {tope}; lo principal, {r[1]:.1f} s; el menú, {r[2]:.1f} s')
+        if r[0] > tope: mal.append(f'/{u} ({r[0]:.0f} KB de {tope})')
+        if r[1] > PRINCIPAL or r[2] > MENU + MARGEN: lento.append(f'/{u}')
+    exige(not mal, 'ninguna página pesa más de lo acordado ' + ', '.join(mal))
+    # Los tiempos dependen de la computadora donde corre la prueba: avisan, no frenan
+    print(f"  {'! tarda más de lo acordado (' + str(PRINCIPAL) + ' s lo principal, ' + str(MENU) + ' s el menú): ' + ', '.join(lento) if lento else '✓ lo principal y el menú, dentro de los tiempos acordados'}")
 
 async def main(ref):
     dist = R / 'dist'
@@ -185,7 +229,7 @@ async def main(ref):
         try:
             if ref:
                 d = otra_version(ref, tmp); await comparar(b, servidor(d / 'dist', json.loads((d / 'vercel.json').read_text())), S, (lista(d / 'dist'), lista(dist)))
-            await funciones(b, S); await sin_scripts(b, S); await anchos(b, S, sorted(lista(dist))); await accesibilidad(b, S)
+            await funciones(b, S); await sin_scripts(b, S); await anchos(b, S, sorted(lista(dist))); await accesibilidad(b, S); await velocidad(b, S)
         finally:
             await b.close()
             if ref: subprocess.run(['git', 'worktree', 'remove', '--force', str(pathlib.Path(tmp) / 'otra')], cwd=R)

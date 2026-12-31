@@ -7,7 +7,7 @@ const d = mapa();
 const css = `
 header{max-width:1240px;margin:0 auto;padding:22px 20px 8px;display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;justify-content:space-between}
 header h1{font-size:var(--t6);margin-bottom:10px}
-header p{margin:0;color:var(--mute);max-width:46ch}
+header p{margin:0;color:var(--mute);max-width:23em}
 #cnt{font:var(--t1)/1.4 var(--mono);letter-spacing:.04em}
 #cnt b{color:var(--ink);font-weight:500}
 header #cnt{max-width:none}
@@ -20,7 +20,7 @@ main{max-width:1240px;margin:0 auto;padding:8px 20px 40px;display:grid;grid-temp
 #legend svg{vertical-align:-3px;margin-right:6px}
 #flat{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:52px 0 var(--leg,48px)}
 #flat[hidden],#globe[hidden]{display:none}
-#flat svg{touch-action:none;cursor:grab}#flat svg:active{cursor:grabbing}
+#flat svg{touch-action:pan-y;cursor:grab}#flat svg:active{cursor:grabbing}
 #zoom{position:absolute;right:12px;top:56px;display:none;flex-direction:column;border:1px solid var(--ink);border-radius:2px;background:var(--bg)}
 #stage.plano #zoom{display:flex}
 #zoom button{border:0;background:transparent;width:36px;height:36px;font:var(--t3)/1 var(--mono);cursor:pointer}#zoom button+button{border-top:1px solid var(--line)}#zoom button[aria-disabled=true]{opacity:.35}
@@ -47,19 +47,22 @@ main{max-width:1240px;margin:0 auto;padding:8px 20px 40px;display:grid;grid-temp
   .filters{grid-column:1/-1;border-bottom:1px solid var(--line);padding:6px 0 16px;display:grid;gap:12px;justify-items:start}
   .f1,.fpanel{width:100%}
   .f1{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
-  .f1 #fq{flex:1 1 200px;min-width:0;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:2px;background:var(--bg);font-size:var(--t3)}
+  .f1 #fq::placeholder{color:var(--mute);opacity:1}
+  .f1 #fq{flex:1 1 200px;min-width:0;min-height:44px;padding:0 12px;border:1px solid var(--soft);border-radius:2px;background:var(--bg);font-size:var(--t3)}
   .f1 .mas::after{content:"+";margin-left:8px}.f1 .mas[aria-expanded=true]::after{content:"−"}
   .f1 .mas{min-height:44px;border-color:var(--ink)}
   .ch{display:none}
   .fpanel{display:grid;gap:12px}.fpanel[hidden]{display:none}
   .tres{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.5fr);gap:10px;max-width:820px}
-  .tres select{width:100%;min-height:44px;padding:0 8px;text-overflow:ellipsis;border:1px solid var(--line);border-radius:2px;background:var(--bg);font-size:var(--t3)}
-  #flimpia{border:0;background:none;padding:0;min-height:32px;font:var(--t1)/1 var(--mono);letter-spacing:.04em;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+  .tres select{width:100%;min-height:44px;padding:0 8px;text-overflow:ellipsis;border:1px solid var(--soft);border-radius:2px;background:var(--bg);font-size:var(--t3)}
+  .f3{display:flex;gap:22px}.f3:not(:has(>:not([hidden]))){display:none}
+  @media(min-width:821px){#fver{display:none}.f3:has(#flimpia[hidden]){display:none}}
+  .f3 button{border:0;background:none;padding:0;min-height:32px;font:var(--t1)/1 var(--mono);letter-spacing:.04em;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
   @media(max-width:820px){.lg{display:none}.ch{display:inline}.filters #fn{display:none}.filters.abierto #fn{display:flex;order:3;width:100%}.f1 #fq{flex:1 1 0}}
   @media(max-width:680px){.tres{grid-template-columns:minmax(0,1fr)}}
   .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
   .row>span{font:var(--t1)/1.4 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--mute);width:100%}
-  .chip{min-height:36px;padding:0 12px;border:1px solid var(--line);border-radius:2px;background:transparent;cursor:pointer;font:var(--t1)/1 var(--mono);letter-spacing:.04em}
+  .chip{min-height:36px;padding:0 12px;border:1px solid var(--soft);border-radius:2px;background:transparent;cursor:pointer;font:var(--t1)/1 var(--mono);letter-spacing:.04em}
   .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
   #place{display:flex;gap:8px;align-items:center;font-size:var(--t2)}
   #place button{border:0;background:none;color:var(--acc);cursor:pointer;min-height:36px;text-decoration:underline}
@@ -83,6 +86,10 @@ main{max-width:1240px;margin:0 auto;padding:8px 20px 40px;display:grid;grid-temp
     .card a{color:var(--ink)}
     .card .where{color:var(--mute);font:var(--t1)/1.5 var(--mono)}
     .card .frag{font-size:var(--t3);margin:10px 0 12px;padding:2px 0 2px 16px;white-space:pre-line;font-style:italic;line-height:1.5}
+    /* Si el mapa no se puede cargar: un aviso, la lista y ningún control que no responda */
+    #falla{display:none;grid-column:1/-1;margin:0;color:var(--mute)}
+    .sin-mapa #falla{display:block}.sin-mapa :is(.filters,#stage,.con-mapa){display:none}.sin-mapa main{grid-template-columns:minmax(0,1fr)}
+    @media(forced-colors:active){#stage,#list .dot,.probe{forced-color-adjust:none}#view button[aria-pressed=true]{background:var(--ink);color:var(--bg)}}
     .empty{padding:20px 4px;color:var(--mute)}
     
 `;
@@ -92,13 +99,14 @@ main{max-width:1240px;margin:0 auto;padding:8px 20px 40px;display:grid;grid-temp
   description="Mapa de obra de Emanuel Elías Sánchez: cuentos, poemas y libros en el lugar donde fueron premiados o publicados, con un fragmento de cada uno."
   path="/mapa"
   foot={`<p>Cuando la institución no declara ciudad, el punto va en el centro aproximado del país. Las obras sin lugar declarado aparecen solo en la lista.</p>`}
+  menuPrimero
   scripts={[...librerias.map((l) => l.ruta), "/js/comun.js", "/js/mapa.js"]}
   css={css}
 >
 <header>
   <div>
     <h1>Mapa de obra</h1>
-    <p>Cuentos, poemas y libros en el lugar donde fueron premiados o publicados. Tocá un sello del mapa o una obra de la lista.</p>
+    <p>Cuentos, poemas y libros en el lugar donde fueron premiados o publicados.<span class="con-mapa"> Tocá un sello del mapa o una obra de la lista.</span></p>
   </div>
   <p id="cnt" set:html={d.cuenta}></p><p class="sr" id="cntsr" aria-live="polite"></p>
 </header>
@@ -119,8 +127,9 @@ main{max-width:1240px;margin:0 auto;padding:8px 20px 40px;display:grid;grid-temp
       </div>
       <div class="row"><button class="chip" id="fc" type="button" aria-pressed="false">Ciclo Cyber Náufrago</button><button class="chip" id="fl" type="button" aria-pressed="false">Se puede leer en línea</button></div>
     </div>
-    <button id="flimpia" type="button" hidden>Limpiar filtros</button>
+    <div class="f3"><button id="flimpia" type="button" hidden>Limpiar filtros</button><button id="fver" type="button" hidden></button></div>
   </div>
+  <p id="falla" role="status">No se pudo cargar el mapa. Las obras están en la lista.</p>
   <section id="stage" aria-label="Mapa con los lugares de cada reconocimiento">
     <div id="globe"></div>
     <div id="flat" hidden></div>

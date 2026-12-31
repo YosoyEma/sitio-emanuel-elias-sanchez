@@ -46,10 +46,11 @@ function scan(root,inicial){
     const r=el.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0){setTimeout(()=>{reserva(el,v);tween(el,0,v,1700)},150)}else{reserva(el,v);el.textContent='0';io.observe(el)}});
 }
 
-/* Enlaces que abren otra pestaña: flecha visible y aviso para el lector de pantalla */
+/* Enlaces que abren otra pestaña: flecha visible y aviso para el lector de pantalla. Los de las páginas ya vienen escritos
+   (src/middleware.js); acá se completan los que arma el Mapa */
 function ext(root){
   const ls=root.matches?.('a[target=_blank]')?[root]:[];root.querySelectorAll?.('a[target=_blank]').forEach(a=>ls.push(a));
-  for(const a of ls){if(a.dataset.ext)continue;a.dataset.ext=1;
+  for(const a of ls){if('ext' in a.dataset)continue;a.dataset.ext=1;
     const w=document.createTreeWalker(a,NodeFilter.SHOW_TEXT);const tn=[];while(w.nextNode())tn.push(w.currentNode);
     let has=false;for(const t of tn){if(!t.textContent.includes('↗'))continue;has=true;
       const parts=t.textContent.split('↗');const f=document.createDocumentFragment();
@@ -85,6 +86,9 @@ if(nt){const close=()=>{nav.classList.remove('open');nt.setAttribute('aria-expan
   nt.addEventListener('click',()=>{const o=!nav.classList.contains('open');nav.classList.toggle('open',o);nt.setAttribute('aria-expanded',o)});
   addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){close();nt.focus()}});
   nav.querySelectorAll('ul a').forEach(a=>a.addEventListener('click',close));}
+
+/* Si el script del Mapa no llega, se avisa y quedan la lista y sus enlaces */
+if(document.querySelector('#stage'))addEventListener('load',()=>{if(!window.MAPA)document.body.classList.add('sin-mapa')});
 
 window.M={tween,still,seen,mark};
 })();

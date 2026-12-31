@@ -14,19 +14,19 @@
      {
       "n": 87,
       "img": "/impresos/donde-nacen-las-historias-p87.jpg",
-      "mini": "/impresos/donde-nacen-las-historias-p87-mini.jpg"
+      "mini": "/impresos/donde-nacen-las-historias-p87-mini.webp"
      }
     ]
    }
   ],
   "tapa": "/impresos/donde-nacen-las-historias.jpg",
-  "mini": "/impresos/donde-nacen-las-historias-mini.jpg",
+  "mini": "/impresos/donde-nacen-las-historias-mini.webp",
   "link": {
    "href": "https://www.artliterum.com/",
    "label": "Art Literum"
   },
   "contra": "/impresos/donde-nacen-las-historias-contratapa.jpg",
-  "contraMini": "/impresos/donde-nacen-las-historias-contratapa-mini.jpg"
+  "contraMini": "/impresos/donde-nacen-las-historias-contratapa-mini.webp"
  },
  {
   "id": "poemas-en-espera",
@@ -43,34 +43,34 @@
      {
       "n": 43,
       "img": "/impresos/poemas-en-espera-p43.jpg",
-      "mini": "/impresos/poemas-en-espera-p43-mini.jpg"
+      "mini": "/impresos/poemas-en-espera-p43-mini.webp"
      },
      {
       "n": 44,
       "img": "/impresos/poemas-en-espera-p44.jpg",
-      "mini": "/impresos/poemas-en-espera-p44-mini.jpg"
+      "mini": "/impresos/poemas-en-espera-p44-mini.webp"
      },
      {
       "n": 45,
       "img": "/impresos/poemas-en-espera-p45.jpg",
-      "mini": "/impresos/poemas-en-espera-p45-mini.jpg"
+      "mini": "/impresos/poemas-en-espera-p45-mini.webp"
      },
      {
       "n": 46,
       "img": "/impresos/poemas-en-espera-p46.jpg",
-      "mini": "/impresos/poemas-en-espera-p46-mini.jpg"
+      "mini": "/impresos/poemas-en-espera-p46-mini.webp"
      }
     ]
    }
   ],
   "tapa": "/impresos/poemas-en-espera.jpg",
-  "mini": "/impresos/poemas-en-espera-mini.jpg",
+  "mini": "/impresos/poemas-en-espera-mini.webp",
   "link": {
    "href": "https://puertablanca.com.ar/",
    "label": "PuertaBlanca"
   },
   "contra": "/impresos/poemas-en-espera-contratapa.jpg",
-  "contraMini": "/impresos/poemas-en-espera-contratapa-mini.jpg"
+  "contraMini": "/impresos/poemas-en-espera-contratapa-mini.webp"
  },
  {
   "id": "rumbos-de-papel",
@@ -87,12 +87,12 @@
      {
       "n": 31,
       "img": "/impresos/rumbos-de-papel-p31.jpg",
-      "mini": "/impresos/rumbos-de-papel-p31-mini.jpg"
+      "mini": "/impresos/rumbos-de-papel-p31-mini.webp"
      },
      {
       "n": 32,
       "img": "/impresos/rumbos-de-papel-p32.jpg",
-      "mini": "/impresos/rumbos-de-papel-p32-mini.jpg"
+      "mini": "/impresos/rumbos-de-papel-p32-mini.webp"
      }
     ]
    },
@@ -103,24 +103,24 @@
      {
       "n": 33,
       "img": "/impresos/rumbos-de-papel-p33.jpg",
-      "mini": "/impresos/rumbos-de-papel-p33-mini.jpg"
+      "mini": "/impresos/rumbos-de-papel-p33-mini.webp"
      },
      {
       "n": 34,
       "img": "/impresos/rumbos-de-papel-p34.jpg",
-      "mini": "/impresos/rumbos-de-papel-p34-mini.jpg"
+      "mini": "/impresos/rumbos-de-papel-p34-mini.webp"
      }
     ]
    }
   ],
   "tapa": "/impresos/rumbos-de-papel.jpg",
-  "mini": "/impresos/rumbos-de-papel-mini.jpg",
+  "mini": "/impresos/rumbos-de-papel-mini.webp",
   "link": {
    "href": "https://puertablanca.com.ar/",
    "label": "PuertaBlanca"
   },
   "contra": "/impresos/rumbos-de-papel-contratapa.jpg",
-  "contraMini": "/impresos/rumbos-de-papel-contratapa-mini.jpg"
+  "contraMini": "/impresos/rumbos-de-papel-contratapa-mini.webp"
  },
  {
   "id": "las-horas-del-alba",
@@ -137,7 +137,7 @@
      {
       "n": 35,
       "img": "/impresos/las-horas-del-alba-p35.jpg",
-      "mini": "/impresos/las-horas-del-alba-p35-mini.jpg"
+      "mini": "/impresos/las-horas-del-alba-p35-mini.webp"
      }
     ]
    },
@@ -148,19 +148,19 @@
      {
       "n": 36,
       "img": "/impresos/las-horas-del-alba-p36.jpg",
-      "mini": "/impresos/las-horas-del-alba-p36-mini.jpg"
+      "mini": "/impresos/las-horas-del-alba-p36-mini.webp"
      }
     ]
    }
   ],
   "tapa": "/impresos/las-horas-del-alba.jpg",
-  "mini": "/impresos/las-horas-del-alba-mini.jpg",
+  "mini": "/impresos/las-horas-del-alba-mini.webp",
   "link": {
    "href": "https://lahoradelcuento.ar/",
    "label": "La Hora del Cuento"
   },
   "contra": "/impresos/las-horas-del-alba-contratapa.jpg",
-  "contraMini": "/impresos/las-horas-del-alba-contratapa-mini.jpg"
+  "contraMini": "/impresos/las-horas-del-alba-contratapa-mini.webp"
  },
  {
   "id": "amores-naufragos",
@@ -177,7 +177,7 @@
      {
       "n": 31,
       "img": "/impresos/amores-naufragos-p31.jpg",
-      "mini": "/impresos/amores-naufragos-p31-mini.jpg"
+      "mini": "/impresos/amores-naufragos-p31-mini.webp"
      }
     ]
    },
@@ -188,19 +188,19 @@
      {
       "n": 32,
       "img": "/impresos/amores-naufragos-p32.jpg",
-      "mini": "/impresos/amores-naufragos-p32-mini.jpg"
+      "mini": "/impresos/amores-naufragos-p32-mini.webp"
      }
     ]
    }
   ],
   "tapa": "/impresos/amores-naufragos.jpg",
-  "mini": "/impresos/amores-naufragos-mini.jpg",
+  "mini": "/impresos/amores-naufragos-mini.webp",
   "link": {
    "href": "https://lahoradelcuento.ar/",
    "label": "La Hora del Cuento"
   },
   "contra": "/impresos/amores-naufragos-contratapa.jpg",
-  "contraMini": "/impresos/amores-naufragos-contratapa-mini.jpg"
+  "contraMini": "/impresos/amores-naufragos-contratapa-mini.webp"
  },
  {
   "id": "poemas-para-el-camino",
@@ -217,24 +217,24 @@
      {
       "n": 31,
       "img": "/impresos/poemas-para-el-camino-p31.jpg",
-      "mini": "/impresos/poemas-para-el-camino-p31-mini.jpg"
+      "mini": "/impresos/poemas-para-el-camino-p31-mini.webp"
      },
      {
       "n": 32,
       "img": "/impresos/poemas-para-el-camino-p32.jpg",
-      "mini": "/impresos/poemas-para-el-camino-p32-mini.jpg"
+      "mini": "/impresos/poemas-para-el-camino-p32-mini.webp"
      }
     ]
    }
   ],
   "tapa": "/impresos/poemas-para-el-camino.jpg",
-  "mini": "/impresos/poemas-para-el-camino-mini.jpg",
+  "mini": "/impresos/poemas-para-el-camino-mini.webp",
   "link": {
    "href": "https://lahoradelcuento.ar/",
    "label": "La Hora del Cuento"
   },
   "contra": "/impresos/poemas-para-el-camino-contratapa.jpg",
-  "contraMini": "/impresos/poemas-para-el-camino-contratapa-mini.jpg"
+  "contraMini": "/impresos/poemas-para-el-camino-contratapa-mini.webp"
  },
  {
   "id": "breve-90-cuentos-argentinos",
@@ -251,13 +251,13 @@
      {
       "n": 33,
       "img": "/impresos/breve-p33.jpg",
-      "mini": "/impresos/breve-p33-mini.jpg"
+      "mini": "/impresos/breve-p33-mini.webp"
      }
     ]
    }
   ],
   "tapa": "/impresos/breve-90-cuentos-argentinos.jpg",
-  "mini": "/impresos/breve-90-cuentos-argentinos-mini.jpg",
+  "mini": "/impresos/breve-90-cuentos-argentinos-mini.webp",
   "link": {
    "href": "https://www.instagram.com/camalote.ed/",
    "label": "Camalote (Instagram)"
@@ -267,7 +267,7 @@
    "label": "Catálogo de Camalote (PDF)"
   },
   "contra": "/impresos/breve-90-cuentos-argentinos-contratapa.jpg",
-  "contraMini": "/impresos/breve-90-cuentos-argentinos-contratapa-mini.jpg"
+  "contraMini": "/impresos/breve-90-cuentos-argentinos-contratapa-mini.webp"
  },
  {
   "id": "antologia-de-terror-conurbano",
@@ -284,34 +284,34 @@
      {
       "n": 19,
       "img": "/impresos/antologia-de-terror-conurbano-p19.jpg",
-      "mini": "/impresos/antologia-de-terror-conurbano-p19-mini.jpg"
+      "mini": "/impresos/antologia-de-terror-conurbano-p19-mini.webp"
      },
      {
       "n": 20,
       "img": "/impresos/antologia-de-terror-conurbano-p20.jpg",
-      "mini": "/impresos/antologia-de-terror-conurbano-p20-mini.jpg"
+      "mini": "/impresos/antologia-de-terror-conurbano-p20-mini.webp"
      },
      {
       "n": 21,
       "img": "/impresos/antologia-de-terror-conurbano-p21.jpg",
-      "mini": "/impresos/antologia-de-terror-conurbano-p21-mini.jpg"
+      "mini": "/impresos/antologia-de-terror-conurbano-p21-mini.webp"
      },
      {
       "n": 22,
       "img": "/impresos/antologia-de-terror-conurbano-p22.jpg",
-      "mini": "/impresos/antologia-de-terror-conurbano-p22-mini.jpg"
+      "mini": "/impresos/antologia-de-terror-conurbano-p22-mini.webp"
      }
     ]
    }
   ],
   "tapa": "/impresos/antologia-de-terror-conurbano.jpg",
-  "mini": "/impresos/antologia-de-terror-conurbano-mini.jpg",
+  "mini": "/impresos/antologia-de-terror-conurbano-mini.webp",
   "link": {
    "href": "https://www.instagram.com/p/DfHrRPPERil/",
    "label": "Obrador Editorial Artesanal"
   },
   "contra": "/impresos/antologia-de-terror-conurbano-contratapa.jpg",
-  "contraMini": "/impresos/antologia-de-terror-conurbano-contratapa-mini.jpg"
+  "contraMini": "/impresos/antologia-de-terror-conurbano-contratapa-mini.webp"
  },
  {
   "id": "antologia-capparelli-2026",
@@ -329,7 +329,7 @@
    }
   ],
   "tapa": "/impresos/antologia-capparelli-2026.jpg",
-  "mini": "/impresos/antologia-capparelli-2026-mini.jpg"
+  "mini": "/impresos/antologia-capparelli-2026-mini.webp"
  },
  {
   "id": "iii-premio-memoria-escolar-rural",
@@ -347,7 +347,7 @@
    }
   ],
   "tapa": "/impresos/iii-premio-memoria-escolar-rural.jpg",
-  "mini": "/impresos/iii-premio-memoria-escolar-rural-mini.jpg"
+  "mini": "/impresos/iii-premio-memoria-escolar-rural-mini.webp"
  },
  {
   "id": "un-eclipse-mil-historias",
@@ -365,15 +365,15 @@
      {
       "n": 13,
       "img": "/impresos/un-eclipse-mil-historias-p13.jpg",
-      "mini": "/impresos/un-eclipse-mil-historias-p13-mini.jpg"
+      "mini": "/impresos/un-eclipse-mil-historias-p13-mini.webp"
      }
     ]
    }
   ],
   "tapa": "/impresos/un-eclipse-mil-historias.jpg",
-  "mini": "/impresos/un-eclipse-mil-historias-mini.jpg",
+  "mini": "/impresos/un-eclipse-mil-historias-mini.webp",
   "contra": "/impresos/un-eclipse-mil-historias-contratapa.jpg",
-  "contraMini": "/impresos/un-eclipse-mil-historias-contratapa-mini.jpg"
+  "contraMini": "/impresos/un-eclipse-mil-historias-contratapa-mini.webp"
  },
  {
   "id": "la-barricada",
@@ -391,7 +391,7 @@
    }
   ],
   "tapa": "/impresos/la-barricada.jpg",
-  "mini": "/impresos/la-barricada-mini.jpg"
+  "mini": "/impresos/la-barricada-mini.webp"
  },
  {
   "id": "flores-en-la-acera",
@@ -409,7 +409,7 @@
    }
   ],
   "tapa": "/impresos/flores-en-la-acera.jpg",
-  "mini": "/impresos/flores-en-la-acera-mini.jpg"
+  "mini": "/impresos/flores-en-la-acera-mini.webp"
  },
  {
   "id": "mundos-de-aqui-y-de-alla",
@@ -431,7 +431,7 @@
    }
   ],
   "tapa": "/impresos/mundos-de-aqui-y-de-alla.jpg",
-  "mini": "/impresos/mundos-de-aqui-y-de-alla-mini.jpg"
+  "mini": "/impresos/mundos-de-aqui-y-de-alla-mini.webp"
  },
  {
   "id": "ficciones",
@@ -454,7 +454,7 @@
    }
   ],
   "tapa": "/impresos/ficciones.jpg",
-  "mini": "/impresos/ficciones-mini.jpg"
+  "mini": "/impresos/ficciones-mini.webp"
  },
  {
   "id": "90-anos-de-memoria-y-relatos",
@@ -472,7 +472,7 @@
    }
   ],
   "tapa": "/impresos/90-anos-de-memoria-y-relatos.jpg",
-  "mini": "/impresos/90-anos-de-memoria-y-relatos-mini.jpg"
+  "mini": "/impresos/90-anos-de-memoria-y-relatos-mini.webp"
  },
  {
   "id": "huellas-de-mujer-2",
@@ -490,9 +490,9 @@
    }
   ],
   "tapa": "/impresos/huellas-de-mujer-2.jpg",
-  "mini": "/impresos/huellas-de-mujer-2-mini.jpg",
+  "mini": "/impresos/huellas-de-mujer-2-mini.webp",
   "contra": "/impresos/huellas-de-mujer-2-contratapa.jpg",
-  "contraMini": "/impresos/huellas-de-mujer-2-contratapa-mini.jpg"
+  "contraMini": "/impresos/huellas-de-mujer-2-contratapa-mini.webp"
  },
  {
   "id": "di-lo-que-quieres-decir-2026",
@@ -510,7 +510,7 @@
    }
   ],
   "tapa": "/impresos/di-lo-que-quieres-decir-2026.jpg",
-  "mini": "/impresos/di-lo-que-quieres-decir-2026-mini.jpg"
+  "mini": "/impresos/di-lo-que-quieres-decir-2026-mini.webp"
  },
  {
   "id": "narra-karcelona",
@@ -528,9 +528,9 @@
    }
   ],
   "tapa": "/impresos/narra-karcelona.jpg",
-  "mini": "/impresos/narra-karcelona-mini.jpg",
+  "mini": "/impresos/narra-karcelona-mini.webp",
   "contra": "/impresos/narra-karcelona-contratapa.jpg",
-  "contraMini": "/impresos/narra-karcelona-contratapa-mini.jpg"
+  "contraMini": "/impresos/narra-karcelona-contratapa-mini.webp"
  },
  {
   "id": "explorando-3",
@@ -548,7 +548,7 @@
    }
   ],
   "tapa": "/impresos/explorando-3.jpg",
-  "mini": "/impresos/explorando-3-mini.jpg"
+  "mini": "/impresos/explorando-3-mini.webp"
  },
  {
   "id": "pactum-in-sulfur-we-trust",
@@ -566,7 +566,7 @@
    }
   ],
   "tapa": "/impresos/pactum-in-sulfur-we-trust.jpg",
-  "mini": "/impresos/pactum-in-sulfur-we-trust-mini.jpg",
+  "mini": "/impresos/pactum-in-sulfur-we-trust-mini.webp",
   "link": {
    "label": "Calaméo",
    "href": "https://www.calameo.com/read/007505240803be825eacc?page=22"
@@ -594,7 +594,7 @@
    }
   ],
   "tapa": "/impresos/el-cochayuyo-2.jpg",
-  "mini": "/impresos/el-cochayuyo-2-mini.jpg"
+  "mini": "/impresos/el-cochayuyo-2-mini.webp"
  },
  {
   "id": "letraheridos-48",
@@ -612,7 +612,7 @@
    }
   ],
   "tapa": "/impresos/letraheridos-48.jpg",
-  "mini": "/impresos/letraheridos-48-mini.jpg"
+  "mini": "/impresos/letraheridos-48-mini.webp"
  },
  {
   "id": "el-nahual-errante-23",
@@ -630,7 +630,7 @@
    }
   ],
   "tapa": "/impresos/el-nahual-errante-23.jpg",
-  "mini": "/impresos/el-nahual-errante-23-mini.jpg"
+  "mini": "/impresos/el-nahual-errante-23-mini.webp"
  },
  {
   "id": "pactum-fleshunger",
@@ -653,7 +653,7 @@
    }
   ],
   "tapa": "/impresos/pactum-fleshunger.jpg",
-  "mini": "/impresos/pactum-fleshunger-mini.jpg"
+  "mini": "/impresos/pactum-fleshunger-mini.webp"
  },
  {
   "id": "en-sentido-figurado-131",
@@ -671,7 +671,7 @@
    }
   ],
   "tapa": "/impresos/en-sentido-figurado-131.jpg",
-  "mini": "/impresos/en-sentido-figurado-131-mini.jpg"
+  "mini": "/impresos/en-sentido-figurado-131-mini.webp"
  },
  {
   "id": "mordedor-10",
@@ -689,7 +689,7 @@
    }
   ],
   "tapa": "/impresos/mordedor-10.jpg",
-  "mini": "/impresos/mordedor-10-mini.jpg"
+  "mini": "/impresos/mordedor-10-mini.webp"
  },
  {
   "id": "el-cochayuyo-1",
@@ -707,7 +707,7 @@
    }
   ],
   "tapa": "/impresos/el-cochayuyo-1.jpg",
-  "mini": "/impresos/el-cochayuyo-1-mini.jpg"
+  "mini": "/impresos/el-cochayuyo-1-mini.webp"
  },
  {
   "id": "dogevena-silentia",
@@ -725,7 +725,7 @@
    }
   ],
   "tapa": "/impresos/dogevena-silentia.jpg",
-  "mini": "/impresos/dogevena-silentia-mini.jpg"
+  "mini": "/impresos/dogevena-silentia-mini.webp"
  },
  {
   "id": "gaceta-queer-12",
@@ -743,7 +743,7 @@
    }
   ],
   "tapa": "/impresos/gaceta-queer-12.jpg",
-  "mini": "/impresos/gaceta-queer-12-mini.jpg"
+  "mini": "/impresos/gaceta-queer-12-mini.webp"
  },
  {
   "id": "koma-1",
@@ -761,7 +761,7 @@
    }
   ],
   "tapa": "/impresos/koma-1.jpg",
-  "mini": "/impresos/koma-1-mini.jpg"
+  "mini": "/impresos/koma-1-mini.webp"
  },
  {
   "id": "pactum-war-post-mortem",
@@ -784,7 +784,7 @@
    }
   ],
   "tapa": "/impresos/pactum-war-post-mortem.jpg",
-  "mini": "/impresos/pactum-war-post-mortem-mini.jpg",
+  "mini": "/impresos/pactum-war-post-mortem-mini.webp",
   "link": {
    "label": "Calaméo",
    "href": "https://www.calameo.com/read/007505240a6a26b5a68f7"
@@ -806,6 +806,6 @@
    }
   ],
   "tapa": "/impresos/distancia-6.jpg",
-  "mini": "/impresos/distancia-6-mini.jpg"
+  "mini": "/impresos/distancia-6-mini.webp"
  }
 ]

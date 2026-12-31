@@ -4,13 +4,13 @@ import Base from '../layouts/Base.astro';
 const css = `
 .sec{border-top:1px solid var(--line);padding:32px 0 8px;margin-top:32px}
 .sec>h2{font-size:var(--t5);margin:0 0 10px}
-.sec>p{max-width:62ch;color:var(--mute);margin:0 0 18px}
+.sec>p{max-width:31em;color:var(--mute);margin:0 0 18px}
 .bio{border:1px solid var(--line);background:var(--panel);padding:18px 20px;margin:0 0 14px;max-width:760px}
 .bio header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:8px}
 .bio h3{margin:0;font:var(--t1)/1 var(--mono);text-transform:uppercase;letter-spacing:.05em}
 .bio .wc{font:var(--t1)/1 var(--mono);color:var(--mute)}
 .bio .cp{margin-left:auto;min-height:36px;padding:0 14px}
-.bio p{margin:0;max-width:66ch}
+.bio p{margin:0;max-width:33em}
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px;max-width:900px}
 .gal figure{margin:0}
 .gal.g4{display:flex;gap:18px;max-width:none;align-items:flex-start}
@@ -22,7 +22,7 @@ const css = `
 .gal img{max-width:100%;max-height:100%;display:block}
 .gal figcaption{font-size:var(--t2);line-height:1.5;color:var(--mute);margin-top:8px}
 .gal figcaption a{color:var(--ink)}
-.ct{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 18px;max-width:62ch}
+.ct{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 18px;max-width:31em}
 .ct dt{font:var(--t1)/1.9 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
 .ct dd{margin:0;overflow-wrap:anywhere}
 `;
@@ -64,13 +64,13 @@ const css = `
     <h2 id="h-fotos">Fotos</h2>
     <p>Uso libre para difusión. Fotógrafo: Luis Quiroz; su nombre va en el crédito de cada foto.</p>
     <div class="gal g4">
-      <figure class="f v" style="--r:0.7783"><div class="fr"><img src="/fotos/prensa-remera-vertical-600.jpg" alt="Emanuel Elías Sánchez con remera negra, retrato vertical" loading="lazy"></div>
+      <figure class="f v" style="--r:0.7783"><div class="fr"><img src="/fotos/prensa-remera-vertical-600.webp" alt="Emanuel Elías Sánchez con remera negra, retrato vertical" loading="lazy"></div>
         <figcaption>Remera · vertical · Fotógrafo: Luis Quiroz · <a href="/fotos/emanuel-elias-sanchez-remera-vertical.jpg" download>Descargar JPG (2,0 MB)</a></figcaption></figure>
-      <figure class="f" style="--r:1.5000"><div class="fr"><img src="/fotos/prensa-remera-horizontal-600.jpg" alt="Emanuel Elías Sánchez con remera negra, retrato horizontal" loading="lazy"></div>
+      <figure class="f" style="--r:1.5000"><div class="fr"><img src="/fotos/prensa-remera-horizontal-600.webp" alt="Emanuel Elías Sánchez con remera negra, retrato horizontal" loading="lazy"></div>
         <figcaption>Remera · horizontal · Fotógrafo: Luis Quiroz · <a href="/fotos/emanuel-elias-sanchez-remera-horizontal.jpg" download>Descargar JPG (4,9 MB)</a></figcaption></figure>
-      <figure class="f v" style="--r:0.6667"><div class="fr"><img src="/fotos/prensa-traje-vertical-600.jpg" alt="Emanuel Elías Sánchez de traje azul, retrato vertical" loading="lazy"></div>
+      <figure class="f v" style="--r:0.6667"><div class="fr"><img src="/fotos/prensa-traje-vertical-600.webp" alt="Emanuel Elías Sánchez de traje azul, retrato vertical" loading="lazy"></div>
         <figcaption>Traje · vertical · Fotógrafo: Luis Quiroz · <a href="/fotos/emanuel-elias-sanchez-traje-vertical.jpg" download>Descargar JPG (7,4 MB)</a></figcaption></figure>
-      <figure class="f" style="--r:1.5000"><div class="fr"><img src="/fotos/prensa-traje-horizontal-600.jpg" alt="Emanuel Elías Sánchez de traje azul, retrato horizontal" loading="lazy"></div>
+      <figure class="f" style="--r:1.5000"><div class="fr"><img src="/fotos/prensa-traje-horizontal-600.webp" alt="Emanuel Elías Sánchez de traje azul, retrato horizontal" loading="lazy"></div>
         <figcaption>Traje · horizontal · Fotógrafo: Luis Quiroz · <a href="/fotos/emanuel-elias-sanchez-traje-horizontal.jpg" download>Descargar JPG (6,9 MB)</a></figcaption></figure>
     </div>
   </section>
@@ -79,9 +79,9 @@ const css = `
     <h2 id="h-tapas">Tapas</h2>
     <p>Libros publicados. Las tapas de <i>Sector de sólo lectura</i> y <i>Siete días para no ser lobizón</i> se suman cuando salgan.</p>
     <div class="gal">
-      <figure><div class="fr"><img src="/tapas/hijos-de-algo.webp" alt="Tapa de Hijos de algo" loading="lazy"></div>
+      <figure><div class="fr"><img src="/tapas/hijos-de-algo-520.webp" alt="Tapa de Hijos de algo" loading="lazy"></div>
         <figcaption><i>Hijos de algo</i> · Editorial de la UAEMéx, 2026 · ISBN 978-968-9796-11-4 · <a href="/tapas/hijos-de-algo.jpg" download>Tapa</a> · <a href="/tapas/hijos-de-algo-contratapa.jpg" download>Contratapa</a></figcaption></figure>
-      <figure><div class="fr"><img src="/tapas/inventario-de-lo-que-permanece.webp" alt="Tapa de Inventario de lo que permanece" loading="lazy"></div>
+      <figure><div class="fr"><img src="/tapas/inventario-de-lo-que-permanece-520.webp" alt="Tapa de Inventario de lo que permanece" loading="lazy"></div>
         <figcaption><i>Inventario de lo que permanece</i> · 2026 · <a href="/tapas/inventario-de-lo-que-permanece.jpg" download>Tapa</a> · <a href="/tapas/inventario-de-lo-que-permanece-contratapa.jpg" download>Contratapa</a></figcaption></figure>
     </div>
   </section>

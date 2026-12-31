@@ -1,4 +1,5 @@
 {
+window.MAPA=true;
 const $=s=>document.querySelector(s);
 const {NIVELES:NIV,ENLACES}=JSON.parse($('#mapa-datos').textContent);
 const RANK={'Primer premio':0,'Premio':1,'Mención':1,'Finalista':1,'Publicación':2};
@@ -9,7 +10,7 @@ const CORTA=12,movil=matchMedia('(max-width:820px)');
 /* S.place guarda uno o varios lugares (los de un grupo), separados por | */
 const enLugar=k=>S.place.split('|').includes(k);
 
-const probe=document.createElement('i');probe.hidden=true;document.body.append(probe);
+const probe=document.createElement('i');probe.hidden=true;probe.className='probe';document.body.append(probe);
 const css=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color};
 const col=r=>[css('--n1'),css('--n2'),css('--soft')][r];
 
@@ -75,6 +76,8 @@ function render(){
   clearTimeout(window._cst);window._cst=setTimeout(()=>{$('#cntsr').textContent=`${vis.length} de ${O.length} obras, ${pl(P.length,'lugar','lugares')}, ${pl(paises.size,'país','países')}`},400);
   {const b=$('#cnt b');if(window.M&&b){if(window._cv==null&&M.seen('cifras:mapa'))b.textContent=vis.length;else M.tween(b,window._cv??0,vis.length,window._cv==null?1500:380);if(window._cv==null)M.mark('cifras:mapa')}window._cv=vis.length}
   const nf=ocultos();$('#fnum').textContent=nf?` (${nf})`:'';$('#flimpia').hidden=!nf&&!S.n.length&&!S.q;
+  /* En el celular la lista queda debajo del globo: al buscar se ofrece ir hasta ella */
+  $('#fver').hidden=!S.q||!vis.length;$('#fver').textContent=vis.length===1?'Ver la obra ↓':`Ver las ${vis.length} obras ↓`;
   const plc=$('#place'),foco=document.activeElement?.closest?.('#list button[data-id]')?.dataset.id;
   if(S.place){const m=P.filter(x=>enLugar(x.k)),p=m.length>1?{name:nombre(m)}:m[0];plc.hidden=false;plc.innerHTML=`<span>En <b>${esc(p?p.name:'')}</b></span><button type="button" id="clrp">Quitar lugar</button>`;$('#clrp').onclick=()=>{S.place='';fly(null);render();$('#list').focus({preventScroll:true})}}
   else plc.hidden=true;
@@ -133,7 +136,7 @@ function drawFlat(P){
   const NS=' vector-effect="non-scaling-stroke"';
   const arcs=P.map((p,i)=>`<path class="ar" style="--d:${Math.min(i,40)*25}ms" d="${path({type:'LineString',coordinates:[[MERLO.lng,MERLO.lat],[p.lng,p.lat]]})}" fill="none" stroke="var(--arc)" stroke-width="1"${NS}/>`).join('');
   const[mx,my]=pr([MERLO.lng,MERLO.lat]);const mm=`<g class="mm" data-x="${mx.toFixed(1)}" data-y="${my.toFixed(1)}" aria-hidden="true"><rect x="${-3*k}" y="${-3*k}" width="${6*k}" height="${6*k}" fill="var(--ink)"/><text x="${-25*k}" y="${4*k}" text-anchor="end" font-family="var(--mono)" font-size="${12*k}" letter-spacing=".05em" fill="var(--ink)">MERLO</text></g>`;
-  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="Mapa plano, proyección Equal Earth. Se puede acercar con la rueda del mouse, pellizcando o con los botones más y menos."><path d="${path(d3.geoGraticule10())}" fill="none" stroke="var(--line)" stroke-width=".6"${NS}/><path d="${path(GEO)}" fill="none" stroke="var(--land)" stroke-width=".9"${NS}/>${arcs}${mm}<g id="sellos"></g></svg>`;
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="Mapa plano, proyección Equal Earth. Se puede acercar con Ctrl y la rueda del mouse, con dos dedos o con los botones más y menos."><path d="${path(d3.geoGraticule10())}" fill="none" stroke="var(--line)" stroke-width=".6"${NS}/><path d="${path(GEO)}" fill="none" stroke="var(--land)" stroke-width=".9"${NS}/>${arcs}${mm}<g id="sellos"></g></svg>`;
   sellosFlat();
 }
 /* Escala de los sellos según el acercamiento */
@@ -173,15 +176,18 @@ function flatTo(p,z=4){
 }
 function svgPt(svg,cx,cy){const m=svg.getScreenCTM();if(!m)return null;const pt=svg.createSVGPoint();pt.x=cx;pt.y=cy;return pt.matrixTransform(m.inverse())}
 function flatGestures(){
-  const el=$('#flat');let ptrs=new Map(),last=null,moved=0;reagrupa.ocupado=()=>ptrs.size>0;
-  el.addEventListener('wheel',e=>{const svg=el.querySelector('svg');if(!svg)return;e.preventDefault();const p=svgPt(svg,e.clientX,e.clientY);if(p)zoomAt(e.deltaY<0?1.2:1/1.2,p.x,p.y)},{passive:false});
+  const el=$('#flat');let ptrs=new Map(),last=null,moved=0;
+  /* Un dedo hacia arriba o abajo baja la página (touch-action, en mapa.astro); con dos, se mueve y se acerca el mapa */
+  el.addEventListener('touchmove',e=>{if(e.touches.length>1&&e.cancelable)e.preventDefault()},{passive:false});reagrupa.ocupado=()=>ptrs.size>0;
+  /* La rueda baja la página; con Ctrl (o Cmd), acerca el mapa */
+  el.addEventListener('wheel',e=>{const svg=el.querySelector('svg');if(!svg||!(e.ctrlKey||e.metaKey))return;e.preventDefault();const p=svgPt(svg,e.clientX,e.clientY);if(p)zoomAt(e.deltaY<0?1.2:1/1.2,p.x,p.y)},{passive:false});
   el.addEventListener('pointerdown',e=>{if(e.button>0)return;ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=0;last=null;});
   el.addEventListener('pointermove',e=>{
     if(!ptrs.has(e.pointerId))return;const svg=el.querySelector('svg');if(!svg)return;
     const prev=ptrs.get(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
     const rect=svg.getBoundingClientRect();const u=Math.max(FZ.w/rect.width,FZ.h/rect.height);
     if(ptrs.size===1){const dx=e.clientX-prev.x,dy=e.clientY-prev.y;moved+=Math.abs(dx)+Math.abs(dy);if(moved>4){el.setPointerCapture(e.pointerId);FZ.x-=dx*u;FZ.y-=dy*u;clampFZ();applyFZ()}}
-    else if(ptrs.size===2){const[a,b]=[...ptrs.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);if(last){const c=svgPt(svg,(a.x+b.x)/2,(a.y+b.y)/2);if(c)zoomAt(d/last,c.x,c.y)}last=d;moved=99}
+    else if(ptrs.size===2){const[a,b]=[...ptrs.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);if(last){FZ.x-=(e.clientX-prev.x)/2*u;FZ.y-=(e.clientY-prev.y)/2*u;clampFZ();const c=svgPt(svg,(a.x+b.x)/2,(a.y+b.y)/2);if(c)zoomAt(d/last,c.x,c.y)}last=d;moved=99}
   });
   const up=e=>{ptrs.delete(e.pointerId);if(ptrs.size<2)last=null;if(!ptrs.size)reagrupa()};
   el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
@@ -241,6 +247,8 @@ function boot(){
   chips('#fg','g');chips('#fn','n');
   $('#list').tabIndex=-1;
   S.q=$('#fq').value.trim(); /* lo que se haya escrito mientras el mapa cargaba */
+  $('#fver').onclick=()=>{$('#fq').blur();$('#side').scrollIntoView();$('#list').focus({preventScroll:true})};
+  $('#fq').onkeydown=e=>{if(e.key==='Enter'&&movil.matches&&!$('#fver').hidden)$('#fver').click()};
   $('#fp').onchange=e=>{S.p=e.target.value;S.place='';render()};
   $('#fq').oninput=e=>{S.q=e.target.value.trim();render()};
   $('#fc').onclick=e=>{S.cn=!S.cn;e.target.setAttribute('aria-pressed',S.cn);render()};
@@ -262,11 +270,12 @@ function boot(){
   if(!window.Globe)v='plano';
   VIEW=v||'globo';
   $('#globe').hidden=VIEW!=='globo';$('#flat').hidden=VIEW!=='plano';$('#stage').classList.toggle('plano',VIEW==='plano');flatGestures();document.querySelectorAll('#view button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===VIEW));
-  if(VIEW==='globo')initGlobe();
+  /* Sin gráficos 3D en el equipo, el globo no se puede armar: queda el mapa plano */
+  if(VIEW==='globo')try{initGlobe()}catch(e){G=null;window.Globe=null;$('#view').hidden=true;setView('plano')}
   const h=location.hash.slice(1);if(h&&O.some(o=>o.id===h))select(h);else render();
   addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h!==S.sel&&O.some(o=>o.id===h))select(h)});
 }
 
 const MESC=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
-Promise.all([fetch('/obras.json').then(r=>r.json()),fetch('/paises.json').then(r=>r.json()).catch(()=>null)]).then(([d,g])=>{O=d;GEO=g;boot()}).catch(()=>{}); /* Si los datos no cargan, queda la lista que ya viene escrita en la página */
+Promise.all([fetch('/obras.json').then(r=>r.json()),fetch('/paises.json').then(r=>r.json()).catch(()=>null)]).then(([d,g])=>{O=d;GEO=g;boot()}).catch(()=>document.body.classList.add('sin-mapa')); /* Si los datos no cargan, se avisa y queda la lista que ya viene escrita en la página */
 }

@@ -71,18 +71,18 @@ const css = `
 .ob .t{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px}
 .ob h1{font-size:var(--t5);line-height:1.2;letter-spacing:-.01em}
 .ob .t p{margin:0;font-size:var(--t3);color:var(--mute)}
-.fr{margin:0;padding:56px 0 60px;font-family:var(--serif);font-size:clamp(var(--min),calc(var(--max)/12.8*1vw),calc(var(--max)*1px));line-height:1.2;letter-spacing:-.02em;text-wrap:pretty}
+.fr{margin:0;padding:56px 0 60px;font-family:var(--serif);font-size:clamp(var(--min),calc(var(--max)/12.8*1vw),calc(var(--max)*.0625rem));line-height:1.2;letter-spacing:-.02em;text-wrap:pretty}
 .fr p{margin:0;max-width:23em}
 .fr p+p{margin-top:.28em}
 .fr.v{line-height:1.28;letter-spacing:-.015em}
 .fr.v p{max-width:none;padding-left:1em;text-indent:-1em;margin:0}
-.fr.h{font-size:clamp(29px,6.9vw,88px);line-height:1.18}
+.fr.h{font-size:clamp(1.8125rem,6.9vw,5.5rem);line-height:1.18}
 .fr.h p:nth-child(2){padding-left:2.1em}
 .fr.h p:nth-child(3){padding-left:3.9em}
 .ob .links{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin:0 0 20px}
 .ob .links p{margin:0;font-size:var(--t2);color:var(--mute)}
-.ob .dat,.ob .syn{margin:0;max-width:62ch;font-size:var(--t3);color:var(--mute);text-wrap:pretty}
-.ob .dat a{white-space:nowrap}
+.ob .dat,.ob .syn{margin:0;max-width:31em;font-size:var(--t3);color:var(--mute);text-wrap:pretty}
+.ob .dat a{display:inline-block}
 .ob .dat+.dat{margin-top:10px}
 .ob .syn{margin:0 0 20px;color:var(--ink)}
 @media(max-width:700px){.ob{padding:22px 0 30px}.ob h1{font-size:var(--t5)}.ob .t p{font-size:var(--t3)}.fr{padding:32px 0 36px}.fr.h{padding:44px 0 50px;line-height:1.35}.fr.h p:nth-child(2){padding-left:1.4em}.fr.h p:nth-child(3){padding-left:2.4em}}
@@ -103,7 +103,7 @@ const css = `
 .imp-c img{width:230px;height:auto;display:block}
 .imp-c .ct img{width:150px}
 .imp h2{font-size:var(--t6);max-width:18em;overflow-wrap:anywhere}
-.imp-m{margin:8px 0 0;font-size:var(--t3);max-width:52ch}
+.imp-m{margin:8px 0 0;font-size:var(--t3);max-width:26em}
 .pgs{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:14px}
 .pgs img{height:150px;width:auto;display:block;background:#fff}
 .pgs span{display:block;font-size:var(--t2);margin-top:6px}
@@ -116,7 +116,7 @@ const css = `
 .sal h2{font-size:var(--t5);margin:0 0 10px}
 .sal .st{margin:0;font-family:var(--serif);font-size:var(--t4);line-height:1.3}
 .sal .sd{margin:4px 0 16px;font-size:var(--t2);color:var(--mute)}
-.sal .sa{margin:0 0 10px;max-width:44ch}
+.sal .sa{margin:0 0 10px;max-width:22em}
 @media(max-width:860px){.sal{grid-template-columns:minmax(0,1fr)}}
 .imp+.sal{border-top:0;padding-top:36px}
 .volver{margin:34px 0 0}
@@ -136,7 +136,7 @@ const css = `
 <main class="wrap" id="main" tabindex="-1">
   <article class="ob">
     <div class="t"><h1 lang={lang}>{o.t}</h1><p>{o.g}, {o.anio}{o.cn && <> · <a href="/cyber-naufrago">{ciclo(o) ? 'Ciclo Cyber Náufrago' : 'Firmado como Cyber Náufrago'}</a></>}</p></div>
-    {o.frag && <blockquote class:list={['fr', verso && 'v', haiku && 'h']} lang={lang} style={`--max:${cuerpo};--min:${chico}px`}>{lineas.map((l) => <p set:html={cita(l)} />)}</blockquote>}
+    {o.frag && <blockquote class:list={['fr', verso && 'v', haiku && 'h']} lang={lang} style={`--max:${cuerpo};--min:${chico / 16}rem`}>{lineas.map((l) => <p set:html={cita(l)} />)}</blockquote>}
     {man && <p class="syn">{man.sinopsis}</p>}
     {(o.url || o.cert) && <div class="links">
       {o.url && <a class:list={["btn", o.ut !== 'obra' && 'ghost']} href={o.url} target="_blank" rel="noopener">{(ENLACES as any)[o.ut] || 'Ver enlace'} ↗</a>}

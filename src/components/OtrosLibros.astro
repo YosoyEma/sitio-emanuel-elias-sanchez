@@ -1,6 +1,6 @@
 ---
 // Los demás libros y una línea sobre el autor, al pie de la página de cada libro
-import { LIBROS, ruta } from '../lib/sitio.mjs';
+import { LIBROS, chica, ruta } from '../lib/sitio.mjs';
 import OBRAS from '../obras.json';
 const enLinea = (id: string) => (OBRAS as any[]).find((o) => o.id === id)?.ut === 'obra';
 const { id } = Astro.props;
@@ -9,12 +9,12 @@ const { id } = Astro.props;
 <section class="otros-l" aria-labelledby="h-otros-l">
   <h2 id="h-otros-l">Otros libros</h2>
   <ul>{LIBROS.filter((l: any) => l.id !== id).map((l: any) => (
-    <li><a href={ruta(l.id)}><img src={l.tapa} alt="" width={l.medidas?.[0]} height={l.medidas?.[1]} loading="lazy"><b>{l.t}</b></a><span>{l.ficha.genre}{l.ficha.isbn ? '' : ' · en\u00a0edición'}{enLinea(l.id) && ' · se\u00a0lee en\u00a0línea'}</span></li>))}
+    <li><a href={ruta(l.id)}><img src={chica(l.tapa)} alt="" width={l.medidas?.[0]} height={l.medidas?.[1]} loading="lazy"><b>{l.t}</b></a><span>{l.ficha.genre}{l.ficha.isbn ? '' : ' · en\u00a0edición'}{enLinea(l.id) && ' · se\u00a0lee en\u00a0línea'}</span></li>))}
   </ul>
 </section>
 <section aria-labelledby="h-aut-l">
   <h2 id="h-aut-l">El autor</h2>
-  <p style="margin:0 0 10px;max-width:60ch">Emanuel Elías Sánchez escribe narrativa, poesía y microficción. Vive en Merlo, Buenos Aires.</p>
+  <p style="margin:0 0 10px;max-width:30em">Emanuel Elías Sánchez escribe narrativa, poesía y microficción. Vive en Merlo, Buenos Aires.</p>
   <a href="/autor">Más sobre el autor →</a>
 </section>
 </div>

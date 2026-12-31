@@ -20,7 +20,9 @@ function abrir(m,si){const x=MS.find(x=>x.m===m);if(!x||x.b.hidden)return;pinta(
 function estadoTodos(){$('#todos').textContent=$('#feed .cerrado')?'Abrir todos los meses':'Cerrar los meses anteriores'}
 feed.addEventListener('click',e=>{const b=e.target.closest('.desp');if(b){abrir(b.closest('.month'),b.getAttribute('aria-expanded')!=='true');railSpy()}});
 $('#todos').onclick=()=>{const si=!!$('#feed .cerrado');[...feed.children].forEach(m=>abrir(m,si));railSpy()};
-bar.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;F=b.dataset.k;prensados();render()});
+bar.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;F=b.dataset.k;prensados();render();
+  /* Aviso para el lector de pantalla */
+  const n=feed.querySelectorAll('.ev').length;$('#aviso').textContent=`${b.textContent}: ${cuantas(n,'novedad','novedades')}`});
 const prensados=()=>bar.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===F));
 addEventListener('pagehide',()=>{try{sessionStorage.setItem('novedades',JSON.stringify({F,abr:[...ABR],y:Math.round(scrollY)}))}catch(e){}});
 
@@ -32,9 +34,6 @@ function railSpy(){
   const ms=[...feed.children];if(!ms.length)return;
   let cur=0;ms.forEach((m,i)=>{if(m.getBoundingClientRect().top<innerHeight*.35)cur=i});
   document.querySelectorAll('#rail a').forEach(a=>a.setAttribute('aria-current',+a.dataset.i===cur));
-  const lab=ms[cur].dataset.label.split(' '),h=document.documentElement.scrollHeight-innerHeight;
-  const pct=h>0?Math.round(Math.min(1,scrollY/h)*100):0;
-  $('#wtxt').innerHTML=`${lab[0].slice(0,3)} ${lab[2]} · <b>${pct}%</b>`;
   const w=$('#where'),on=scrollY>innerHeight*.8;w.classList.toggle('off',!on);w.setAttribute('aria-hidden',!on);$('#wtop').tabIndex=on?0:-1;
 }
 let rt=0,fin=0;addEventListener('scroll',()=>{const t=Date.now();if(t-rt>60){rt=t;railSpy()}clearTimeout(fin);fin=setTimeout(railSpy,120)},{passive:true});

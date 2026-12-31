@@ -20,6 +20,8 @@ export const LIBROS = [
   { id: 'siete-dias-para-no-ser-lobizon', t: 'Siete días para no ser lobizón', tapa: '/tapas/siete-dias-para-no-ser-lobizon-provisoria.webp', alt: 'Tapa provisoria de Siete días para no ser lobizón', medidas: [800, 1200], linea: 'Novela breve infantil · I Premio Lumpi de Literatura Infantil\u00a0· En\u00a0edición',
     ficha: { genre: 'Novela breve infantil', publisher: 'Lumpi Press' } },
 ];
+// Tapa de 520 px de ancho, para donde se ve chica (la hace tools/tapas/livianas.py)
+export const chica = (tapa) => tapa.replace(/\.webp$/, '-520.webp');
 // Manuscritos que Ema confirmó libres para publicar (30/12/2026). Al firmar un contrato, sacar el id.
 export const DISPONIBLES = new Set(['la-daga-de-tugia', 'errores-de-redondeo']);
 // Sinopsis y extensión de los manuscritos libres, aprobadas por Ema (30/12/2026). La extensión sale de los archivos V7 de Drive.

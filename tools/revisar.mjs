@@ -13,6 +13,7 @@ import { contraste, tinta } from '../src/lib/color.mjs';
 const RAIZ = fileURLToPath(new URL('..', import.meta.url));
 const lee = (p) => readFileSync(join(RAIZ, p), 'utf8');
 const errores = [];
+const avisos = [];
 const mal = (donde, que) => errores.push(`${donde}: ${que}`);
 const O = JSON.parse(lee('src/obras.json'));
 const IDS = new Set(O.map((o) => o.id));
@@ -70,6 +71,10 @@ function sitio() {
   }
   const fichas = [...P.keys()].filter((r) => r.startsWith('/obras/')).length;
   if (fichas !== O.length - LIBROS.length) mal('sitio', `hay ${fichas} fichas y deberían ser ${O.length - LIBROS.length}`);
+
+  // Letras fuera del juego latino que carga Base.astro: se verían con la letra del teléfono. No frena la publicación
+  const LATINO = /[^\u0000-\u00FF\u0131\u0152\u0153\u02BB\u02BC\u02C6\u02DA\u02DC\u2000-\u206F\u20AC\u2122\u2190-\u21FF\u2212\u2215\u2900-\u297F\uFEFF\uFFFD]/g;
+  for (const o of O) { const x = [...new Set([o.t, o.frag, o.cer, o.inst].join(' ').match(LATINO) ?? [])]; if (x.length) avisos.push(`obra «${o.id}»: ${x.join(' ')} no está en las letras del sitio; sumar en Base.astro el juego latin-ext de la letra que haga falta, con su unicode-range`); }
 
   const titulos = new Map();
   for (const [ruta, { h, ids }] of P) {
@@ -135,4 +140,5 @@ if (errores.length) {
   console.error(`\n✗ Revisión (${que}): ${errores.length} ${errores.length === 1 ? 'problema' : 'problemas'}. No se publica.\n` + errores.slice(0, 60).map((x) => '  - ' + x).join('\n') + '\n');
   process.exit(1);
 }
+for (const a of avisos) console.warn('  ! ' + a);
 console.log(`✓ Revisión (${que}): sin problemas.`);

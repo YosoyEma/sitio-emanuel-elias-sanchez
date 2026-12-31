@@ -1,11 +1,11 @@
 ---
 // Los libros con su tapa, en Inicio y en Publicaciones
-import { LIBROS, ruta } from '../lib/sitio.mjs';
+import { LIBROS, chica, ruta } from '../lib/sitio.mjs';
 ---
 <div class="books">
   {LIBROS.map((l: any) => (
     <a class="book" href={ruta(l.id)}>
-      <div class="cover img"><img src={l.tapa} alt={l.alt} width={l.medidas?.[0]} height={l.medidas?.[1]}></div>
+      <div class="cover img"><img src={l.tapa} srcset={`${chica(l.tapa)} 520w, ${l.tapa} 760w`} sizes="(max-width:980px) 44vw, 284px" alt={l.alt} width={l.medidas?.[0]} height={l.medidas?.[1]}></div>
       <h3>{l.t}</h3>
       <p>{l.linea}</p>
     </a>))}
