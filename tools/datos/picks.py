@@ -264,3 +264,4 @@ add("En cómodas cuotas",B+"en-comodas-cuotas.txt","""A Claudio le llevó un rat
 add("Agua a la cabeza",B+"agua-a-la-cabeza.txt","""—Acá la gente me trae lo que soñó. Lo tuyo te lo dice la máquina. —Se calza la birome detrás de la oreja—. Eso es laburo, pibe. Laburo no tomo.""")
 add("El pirata sabía",B+"el-pirata-sabia.txt","""Ceferino llevaba cuatrocientos once entierros: las lágrimas le llegaban al segundo minuto, con la uña del pulgar clavada en la palma.""")
 add("Ciclo de lavado","","""Algún algoritmo decidió que hoy toca promocionar cruceros por el Caribe: palmeras holográficas flotando sobre el agua sucia de Buenos Aires, mientras el termómetro de la cocina marca seis grados.""")
+add("Programar, medir, competir","","""Al conjunto de esas tablas lo llamo grilla: un calendario de fechas pensado para publicar. La grilla ordena por día y no distingue entre duelo y festejo.""")

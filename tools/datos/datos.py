@@ -24,6 +24,7 @@ L = {
  "Mar del Plata":(-38.00,-57.56,"Argentina",1),"Fonfría (Zamora)":(41.62,-6.13,"España",1),
  "Nueva York":(40.71,-74.01,"Estados Unidos",1),"San Juan":(-31.54,-68.52,"Argentina",1),
  "Resistencia (Chaco)":(-27.45,-58.99,"Argentina",1),"Córdoba (Andalucía)":(37.89,-4.78,"España",1),"José León Suárez":(-34.53,-58.58,"Argentina",1),"Bogotá":(4.71,-74.07,"Colombia",1),"Alcalá de Henares":(40.48,-3.36,"España",1),"Ciudad de México":(19.43,-99.13,"México",1),"Santiago de Chile":(-33.45,-70.67,"Chile",1),"Río Cuarto":(-33.13,-64.35,"Argentina",1),"Tampa":(27.95,-82.46,"Estados Unidos",1),"Cali":(3.45,-76.53,"Colombia",1),
+ "Barranquilla":(10.97,-74.80,"Colombia",1),
  # solo país (centro aproximado)
  "Colombia":(4.6,-74.1,"Colombia",0),"Argentina":(-34.0,-63.0,"Argentina",0),
  "Chile":(-33.4,-70.6,"Chile",0),"México":(23.0,-102.0,"México",0),
@@ -144,6 +145,7 @@ O = [
 ("Tres haikus en «Poemas en espera»","Haiku y formas breves",PU,"Antología","PuertaBlanca Ediciones.","Río Cuarto","Poesía",0,""),
 ("Nenito","Poesía",PU,"Antología","«Mientras algo comienza» · Trazo Lunar Editora.","Río Cuarto","Poesía",0,""),
 ("Diez poemas","Poesía",PU,"Revista","Revista digital Flor de Ave.","Buenos Aires","Poesía",0,""),
+("Programar, medir, competir","Ensayo",PU,"Revista","Fluctuaciones. Revista de ciencias sociales y humanidades n.º 1.","Barranquilla","Ensayo",0,""),
 ]
 
 def slug(s):

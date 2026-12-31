@@ -112,4 +112,5 @@ C = {
 "tres-haikus-en-poemas-en-espera": ("Antología «Poemas en espera» (Colección Aura)", "PuertaBlanca Ediciones", "2026-07-04", "seleccion", "", None),
 "nenito": ("Antología «Mientras algo comienza»", "Trazo Lunar Editora", "2026-11-19", "seleccion", "", None),
 "diez-poemas": ("Revista digital Flor de Ave", "", "", "", "", None),
+"programar-medir-competir": ("Revista Fluctuaciones n.º 1", "", "2026-12-30", "publicacion", "", None),
 }

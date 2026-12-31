@@ -16,12 +16,12 @@ El **id** es el título en minúsculas, sin tildes ni signos y con guiones: «En
    | Lugar | Qué va |
    |---|---|
    | 1 | Título. Si se repite, con aclaración: «Fe de erratas (Trazo Lunar)» |
-   | 2 | Género: Libro de relatos, Novela, Poemario, Cuento, Microrrelato, Poesía, Haiku y formas breves, Otras formas |
+   | 2 | Género: Libro de relatos, Novela, Poemario, Cuento, Microrrelato, Poesía, Haiku y formas breves, Ensayo, Otras formas |
    | 3 | Nivel: `P1` primer premio, `PR` otro premio, `ME` mención, `FI` finalista, `PU` publicación |
    | 4 | Reconocimiento, como se lee: «2.º premio». En publicaciones: «Antología» o «Revista» |
    | 5 | Descripción completa del certamen |
    | 6 | Ciudad o país, tal como está en `L`. Vacío si no se sabe |
-   | 7 | Sección: Libros, Premios, Cyber Náufrago, Narrativa o Poesía |
+   | 7 | Sección: Libros, Premios, Cyber Náufrago, Narrativa, Poesía o Ensayo |
    | 8 | `CN` si es del ciclo o va firmada como Cyber Náufrago; si no, `0` |
    | 9 | Vacío: el enlace va en `enlaces.tsv` |
 2. **Lugar nuevo:** agregarlo en `L`, arriba en el mismo archivo: latitud, longitud, país y `1` si es la ciudad exacta o `0` si solo se conoce el país. Si se dedujo, sumar el id a `DED`.

@@ -102,7 +102,7 @@ export function cyber() {
 }
 
 /* ---------- Lecturas: qué se abre y cuánto dura ---------- */
-const GRUPO = (g) => (/libro|poemario|novela/i.test(g) ? 'Libro' : /cuento/i.test(g) ? 'Cuento' : /poes/i.test(g) ? 'Poesía' : 'Formas breves');
+const GRUPO = (g) => (/libro|poemario|novela/i.test(g) ? 'Libro' : /cuento/i.test(g) ? 'Cuento' : /poes/i.test(g) ? 'Poesía' : /ensayo/i.test(g) ? 'Ensayo' : 'Formas breves');
 const LEER = { 'hijos-de-algo': 'https://ri.uaemex.mx/bitstream/handle/20.500.11799/144659/Hijos%20de%20algo.pdf?sequence=1&isAllowed=y' };
 // Qué se abre al tocar «Leer». Lo que no se deduce de la dirección va en FORMATO (página: src/impresos.json o la nota de enlaces.tsv).
 const FORMATO = { 'el-que-volvio-del-continente': 'descarga gratuita', 'el-ojo-que-parpadea': 'descarga en PDF, 67 MB', antoce: 'PDF, p. 115', 'ruidos-molestos': 'PDF, p. 43', bye: 'PDF, desde la página del concurso', 'es-marzo': 'tercer poema de la página', apagon: 'visor digital, p. 28', 'para-toda-ocasion-y-mejoria': 'visor digital, pp. 5 y 6', 'el-primer-borrador': 'visor digital, p. 5', endoparasito: 'visor digital, p. 16' };
@@ -168,7 +168,7 @@ export function leer() {
       <blockquote${verso(o.frag) ? ' class="v"' : ''}>${o.frag.split(/\n+/).map((x) => `<span>${cita(x)}</span>`).join('')}</blockquote>
       <div class="d">${d ? `<b>${d}</b>` : ''}<a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener" aria-label="Leer ${esc(o.t)} (se abre en otra pestaña)">Leer ↗</a></div></li>`;
   };
-  const GRUPOS = [['Cuento', 'Cuentos', 'del más corto al más largo'], ['Poesía', 'Poemas', ''], ['Formas breves', 'Formas breves', 'microrrelatos y haikus'], ['Libro', 'Libros completos', '']];
+  const GRUPOS = [['Cuento', 'Cuentos', 'del más corto al más largo'], ['Poesía', 'Poemas', ''], ['Formas breves', 'Formas breves', 'microrrelatos y haikus'], ['Ensayo', 'Ensayo', ''], ['Libro', 'Libros completos', '']];
   return {
     bajada: `${rows.length} obras completas, en ${salidas} publicaciones de ${new Set(rows.map(({ o }) => o.pais)).size} países. Primero los cuentos; al final, los libros.`,
     total: rows.length,
