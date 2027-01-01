@@ -22,9 +22,9 @@ export const LIBROS = [
 ];
 // Tapa de 520 px de ancho, para donde se ve chica (la hace tools/tapas/livianas.py)
 export const chica = (tapa) => tapa.replace(/\.webp$/, '-520.webp');
-// Manuscritos que Ema confirmó libres para publicar. Si uno se compromete, sacar el id. La daga de Tugia salió el 1/1/2027 por decisión de Ema.
-export const DISPONIBLES = new Set(['errores-de-redondeo']);
-// Sinopsis y extensión de los manuscritos, aprobadas por Ema (30/12/2026). La extensión sale de los archivos V7 de Drive.
+// Manuscritos que Ema confirmó libres para publicar (30/12/2026). Al firmar un contrato, sacar el id.
+export const DISPONIBLES = new Set(['la-daga-de-tugia', 'errores-de-redondeo']);
+// Sinopsis y extensión de los manuscritos libres, aprobadas por Ema (30/12/2026). La extensión sale de los archivos V7 de Drive.
 export const MANUSCRITOS = {
   'la-daga-de-tugia': { extension: 'Unas 99.000 palabras, 30 capítulos', sinopsis: 'En el siglo IV a.\u00a0C., una herrera ibera forja en secreto una daga con el hierro de un meteorito, y el mérito se lo lleva otro. En 1809, durante el sitio de Gerona, el arma llega a manos del capitán Quesada, y un agente de Napoleón la quiere para París. Dos siglos después, sus descendientes todavía la guardan en un arcón.' },
   'errores-de-redondeo': { extension: '66 poemas', sinopsis: 'Sesenta y seis poemas sobre una pareja que se separa y una familia que calla sus deudas. Se reparten los cubiertos, la casa y una botella de aceite que no se puede partir. Al comienzo, la balanza de un aeropuerto le borra cuatrocientos gramos a una valija; cerca del final, los deja.' },
