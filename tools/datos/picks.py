@@ -7,8 +7,7 @@ hoja atrapada en el aire
 sin tocar el suelo.
 Un árbol me detuvo.
 No hablamos. Fue suficiente.""")
-add("Devolución",B+"devolucion.txt","""—Cuarenta años de retraso. Son catorce mil seiscientos euros.
-La anciana asintió despacio, como si ya lo supiera.""")
+add("Devolución",B+"devolucion.txt","""—Esa línea se llama raya —dijo Nchama—. De la raya sale todo.""")
 add("Bruxismo",B+"bruxismo.txt","""La mandíbula es un archivo sin clasificar.
 En ella constan: el año del despido,
 la noche en que no llamé,
